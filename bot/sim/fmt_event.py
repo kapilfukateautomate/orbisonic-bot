@@ -244,7 +244,11 @@ def level_clock(n, P, start=0.8, end=0.86, morph=0.7, ease=1.0, speedup=None):
 
     def done(k):                     # when level k is complete
         return float(edges[k - 1] + (edges[k] - edges[k - 1]) * morph)
+
+    def mid(k):                      # the middle of level k's change: where its sound goes
+        return float(edges[k - 1] + (edges[k] - edges[k - 1]) * morph * 0.5)
     at.done = done
+    at.mid = mid
     return edges, at
 
 

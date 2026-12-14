@@ -16,11 +16,11 @@ STYLE "neon" (the default from 8 Dec 2026, from the sound research): EVERY MOVE 
   panned by x, and the scale climbs ~6 semitones over the build (a sense of progress);
 - one calm held pad (root, fifth, ninth: never changes, so no note can clash with it) that
   swells with the build;
-- "chime": one step complete, a bright glass ding (pitch climbs step by step); "tick": one
-  soft wooden tick for a small event. From 12 Dec 2026 (owner) every daily video uses only
-  ticks + chimes, no pad;
-- "rush": silent (the old rising whoosh into the loop was the "huge sound before the end");
-- "burst" (the drawing completes): the top chime, softer than a step chime; no ending bell.
+- from 14 Dec 2026 (owner) every video: no music, no pad; "chime" = a step changes: one soft
+  warm water drop (pitch climbs step by step); "tick" = a small move: a tiny quiet drop;
+  melody notes are drops too. NEVER glass dings, bells or wooden ticks again ("very hard to
+  listen");
+- "rush" and "burst" are silent: no whoosh, no bell at the payoff or the end.
 STYLE "piano" (the previous default, owner's choice for the satisfying format): calm piano + soft
 pads, chords I V vi IV every PIANO_BAR seconds, a pentatonic melody that gets busier as the
 video builds, the scene's notes as soft piano notes, no risers or booms, and a rolled home
@@ -62,7 +62,8 @@ PENTA = (0, 2, 4, 7, 9)     # major pentatonic: every note sounds calm
 NEON_KEYS = [7, 5, 9, 2]    # D4, C4, E4, A3 (semitones above G3)
 NEON_STEPS = 12             # pitch 0..1 spans 13 pentatonic steps (~2.6 octaves)
 NEON_CLIMB = 3              # the scale climbs 3 pentatonic steps (~6 semitones) over the build
-BURST_CHIME = 0.6           # the payoff is the top chime, softer than a step (owner: no big end sound)
+STEP_DROP = 0.10            # a step's water drop
+MOVE_DROP = 0.03            # a small move's drop: much quieter than a step
 
 
 class Song:
@@ -314,6 +315,16 @@ def _marimba(hz, sr=SR, length=1.2):
     return wav * np.minimum(t / 0.0015, 1)
 
 
+def _drop(hz, sr=SR, length=0.6, decay=0.16, rise=0.5, attack=0.006):
+    """A soft water drop ("bloop"): a pure tone that glides up a little and fades fast. Smooth
+    attack, no metallic partials, no click (owner, 14 Dec 2026: soft sounds only)."""
+    t = np.arange(int(sr * length)) / sr
+    f = hz * (1 + rise * (1 - np.exp(-t / 0.05)))
+    phase = 2 * np.pi * np.cumsum(f) / sr
+    env = (1 - np.exp(-t / attack)) * np.exp(-t / decay)
+    return (np.sin(phase) + 0.15 * np.sin(2 * phase)) * env
+
+
 def _fm_bell(hz, sr=SR, length=4.5, ratio=1.4):
     """A glassy FM bell for the completion chord."""
     t = np.arange(int(sr * length)) / sr
@@ -407,8 +418,8 @@ def mix(events, duration, sr=SR, music=None):
             pan = 0.15 + 0.7 * pan                                 # never hard left/right
         np.add.at(imp_l, idx, amp * np.cos(pan * np.pi / 2))
         np.add.at(imp_r, idx, amp * np.sin(pan * np.pi / 2))
-        if song.style == "neon":
-            wav = _marimba(_hz(semis), sr) * 0.30
+        if song.style == "neon":                                   # a soft drop on the song's pitch
+            wav = _drop(_hz(semis), sr, 0.8, decay=0.25, rise=0.15) * 0.30
         elif song.style == "piano":
             wav = _piano_tone(_hz(semis), sr, 2.0, 0.6) * 0.35
         else:
@@ -418,20 +429,19 @@ def mix(events, duration, sr=SR, music=None):
 
     if song.style == "neon":
         mono = _neon_pad(song, n, sr) if (music or {}).get("pad", True) else np.zeros(n)
-        # owner, 12 Dec 2026: only these sound effects, and no big sound before the end: the
-        # "rush" (the loop whoosh) is silent, the payoff is one more soft chime, no ending bell
+        # owner, 14 Dec 2026: the glass ding + wooden tick were "very hard to listen" (never use
+        # them again). Now only soft rounded water drops; "burst" (payoff) and "rush" (loop) are
+        # SILENT: no bell or whoosh at the end.
         for e in events:
             if not 0 <= e.t < duration:
                 continue
-            if e.kind in ("chime", "burst"):                   # a step (or the whole) complete: a glass ding
-                pitch, amp = (e.pitch, e.strength) if e.kind == "chime" else (1.0, BURST_CHIME)
-                idx = int(round(float(np.clip(pitch, 0, 1)) * 9))
-                semis = song.key + 12 + 12 * (idx // 5) + PENTA[idx % 5]
-                at = int(e.t * sr)
-                _place(mono, at, _fm_bell(_hz(semis), sr, 1.6, ratio=3.5) * 0.07 * amp)
-                _place(mono, at, _marimba(_hz(semis + 12), sr, 0.4) * 0.05 * amp)
-            elif e.kind == "tick":                             # a small event: one soft wooden tick
-                _place(mono, int(e.t * sr), _marimba(_hz(song.key + 19), sr, 0.18) * 0.022 * (0.5 + 0.5 * e.strength))
+            if e.kind == "chime":                              # a step changes: one warm low drop
+                idx = int(round(float(np.clip(e.pitch, 0, 1)) * 9))
+                semis = song.key - 5 + 12 * (idx // 5) + PENTA[idx % 5]
+                _place(mono, int(e.t * sr), _drop(_hz(semis), sr) * STEP_DROP * e.strength)
+            elif e.kind == "tick":                             # a small move: a tiny quiet drop
+                _place(mono, int(e.t * sr), _drop(_hz(song.key + 12), sr, 0.2, decay=0.035, rise=0.8)
+                       * MOVE_DROP * (0.5 + 0.5 * e.strength))
         events = []
     elif song.style == "piano":
         mono = _piano(song, n, sr)

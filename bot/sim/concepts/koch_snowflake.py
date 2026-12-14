@@ -54,7 +54,7 @@ def build(recipe, w, h, fps):
     show = fmt_event.Show(
         question="Push out the middle of every side. Forever?",
         draw=draw, counter=counter, payoff=at.done(L),
-        chimes=[at.done(k) for k in range(1, L)], music=False,
+        chimes=[at.mid(k) for k in range(1, L + 1)], music=False,
         answer="An endless edge around a finite area.",
         answer_counter="the Koch snowflake (1904)",
         levels=[0.0] + [at.done(k) for k in range(1, L + 1)])

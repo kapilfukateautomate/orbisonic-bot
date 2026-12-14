@@ -32,6 +32,9 @@ def test_pythagoras_counter_says_one_square_one_level():
 
 def test_speedup_clock_makes_every_step_shorter_than_the_last():
     edges, at = fmt_event.level_clock(20, 22.0, end=0.88, speedup=0.2)
+    for k in range(1, 21):                       # the step sound sits inside the change itself
+        assert edges[k - 1] < at.mid(k) < at.done(k)
+        assert at(at.mid(k)) == (k, pytest.approx(0.5))
     d = np.diff(edges)
     assert len(d) == 20 and (np.diff(d) < 0).all()
     assert d[-1] / d[0] == pytest.approx(0.2)
@@ -48,7 +51,8 @@ def test_owner_fractals_more_steps_faster_chimes_and_no_music(name, steps, count
     sc = concepts.build(r, W, H, FPS)
     kinds = [e.kind for e in sc.events]
     assert "note" not in kinds                                  # no music notes
-    assert kinds.count("chime") == steps - 1 and kinds.count("burst") == 1
+    # owner, 14 Dec 2026: one step sound for every step, played WHILE that step changes
+    assert kinds.count("chime") == steps and kinds.count("burst") == 1
     assert sc.music["pad"] is False
     chimes = [e.t for e in sc.events if e.kind == "chime"]
     assert (np.diff(np.diff(chimes)) < 0).all()                  # faster step by step
@@ -174,22 +178,35 @@ def test_a_chime_after_every_finished_step_and_right_wording(name):
     assert "1 cells" not in first and "1 holes" not in first
 
 
-def test_no_big_sound_at_the_end():
-    # owner, 12 Dec 2026: "just before the video ends there is a huge sound effect, cut it".
-    # The loop whoosh and the low ending bell are gone, and the payoff is one more chime,
-    # never louder than the step chimes.
+def test_no_sound_at_the_payoff_or_the_end():
+    # owner, 12 + 14 Dec 2026: no big sound before the end, and "remove the last bell like
+    # sound". The payoff, the loop and the ending make no sound at all.
     from bot.sim.scene import Event
-    sr = sound.SR
-    ev = [Event(0.3, "chime", 1.0, 0.5, 1.0), Event(2.3, "burst", 0.0, 0.5, 1.0),
-          Event(5.95, "rush", 0.0, 0.5, 1.0)]
+    ev = [Event(2.3, "burst", 0.0, 0.5, 1.0), Event(5.95, "rush", 0.0, 0.5, 1.0)]
     out = sound.mix(ev, 6.0, music={"style": "neon", "pad": False, "rush": 0.0, "complete": 0.0,
                                     "sections": [(0, 2.3, 1, 1.0), (2.3, 6.0, 4, 1.0)]})
-    peak = np.abs(out).max()
-    step = np.abs(out[int(0.3 * sr):int(2.2 * sr)]).max()
-    payoff = np.abs(out[int(2.3 * sr):int(4.2 * sr)]).max()
-    assert payoff > 0.2 * step                                         # the payoff still dings
-    assert payoff <= 1.1 * step                                        # ... like a step chime, no big chord
-    assert np.abs(out[int(5.0 * sr):]).max() < 0.05 * peak            # silent into the loop
+    assert np.abs(out).max() == 0
+
+
+@pytest.mark.parametrize("kind", ["chime", "tick"])
+def test_new_sounds_are_soft_not_glassy(kind):
+    # owner, 14 Dec 2026: the glass ding + wooden tick were "very hard to listen", never again.
+    # The new step / move sounds are soft rounded drops: almost nothing above 4 kHz (no metal,
+    # no click).
+    from bot.sim.scene import Event
+    sr = sound.SR
+    out = sound.mix([Event(0.2, kind, 0.7, 0.5, 1.0)], 1.5,
+                    music={"style": "neon", "pad": False, "sections": [(0, 1.5, 1, 1.0)]})
+    mono = out.mean(1)
+    assert np.abs(mono).max() > 0.1
+    power = np.abs(np.fft.rfft(mono)) ** 2
+    hz = np.fft.rfftfreq(len(mono), 1 / sr)
+    assert power[hz > 4000].sum() < 0.03 * power.sum()
+
+
+def test_master_loudness_is_gentle():
+    from bot import render
+    assert render.LOUDNESS_I <= -16                               # softer than the old -14 LUFS
 
 
 def test_rush_alone_is_silent():

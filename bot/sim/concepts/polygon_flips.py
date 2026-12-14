@@ -113,7 +113,7 @@ def build(recipe, w, h, fps):
     show = fmt_event.Show(
         question="Every flip leaves a copy. What shape grows?",
         draw=draw, counter=counter, payoff=at.done(L),
-        chimes=[at.done(k) for k in range(1, L)], music=False,
+        chimes=[at.mid(k) for k in range(1, L + 1)], music=False,
         answer="Seven always fit in one: the Gosper island.",
         answer_counter=f"{7 ** L:,} hexagons, one fractal coast",
         levels=[0.0] + [at.done(k) for k in range(1, L + 1)])

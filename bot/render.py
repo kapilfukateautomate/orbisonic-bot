@@ -32,6 +32,7 @@ YELLOW = theme.COUNTER           # the counter colour (the palette's neon; see P
 TRAIL_HALF_LIFE = 20.0          # seconds until an old line is half as bright
 EXPOSURE = 1.6
 ENCODE_CRF = "17"             # x264 quality (lower = sharper)
+LOUDNESS_I = -18              # LUFS: gentle (owner, 14 Dec 2026: the sounds were hard to listen to)
 WHITE_POINT = 4.0               # HDR level that maps to full brightness
 CORE_FROM = 1.6                 # HDR level where a neon core starts turning white
 CORE_MAX = 0.30                 # how white the hottest core gets (the colour stays strong neon)
@@ -226,7 +227,7 @@ def render_video(scene, wav_path, out_mp4, w, h, preview_path=None):
            "-i", wav_path,
            "-c:v", "libx264", "-preset", "medium", "-tune", "animation", "-crf", ENCODE_CRF,
            "-pix_fmt", "yuv420p",
-           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+           "-af", f"loudnorm=I={LOUDNESS_I}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-shortest", "-movflags", "+faststart", out_mp4]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = scene.n_frames
