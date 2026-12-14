@@ -1,0 +1,9 @@
+{
+  "concept": "koch_snowflake",
+  "seed": 435321,
+  "duration_s": 22,
+  "palette": "synth",
+  "levels": 8,
+  "turn": 0.5236,
+  "title": "Koch Snowflake: 196,608 Sides From A Triangle"
+}
