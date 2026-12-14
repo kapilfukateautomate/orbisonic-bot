@@ -399,7 +399,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-14 09:33 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-14 19:30 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
@@ -413,6 +413,7 @@ _Refreshed automatically 2026-12-14 09:33 UTC. Do not edit this part by hand._
 - 0014_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
 - 0015_koch_snowflake — koch_snowflake — Koch Snowflake: 196,608 Sides From A Triangle
 - 0016_billiards — billiards — Why A Table's Shape Creates Chaos
+- 0017_chladni — chladni — Sound Turns Sand Into This Pattern
 
 **Last uploads (recipes/done):**
 
@@ -425,6 +426,7 @@ _Refreshed automatically 2026-12-14 09:33 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- df8d37d 2026-12-14 Daily Short: update recipe queue
 - 9d1fca4 2026-12-14 Merge remote-tracking branch 'origin/main' into sound3
 - cead2c9 2026-12-14 MEMORY: public repo + new soft drop sound rules (14 Dec)
 - 223e7fc 2026-12-14 Sound: soft water drops instead of glass dings/ticks, step sound in the middle of each change, no end bell (owner, 14 Dec)
@@ -433,11 +435,12 @@ _Refreshed automatically 2026-12-14 09:33 UTC. Do not edit this part by hand._
 
 **Branches:**
 
-- main — 9d1fca4 2026-12-14 Merge remote-tracking branch 'origin/main' into sound3
+- main — df8d37d 2026-12-14 Daily Short: update recipe queue
 
 **Recent workflow runs:**
 
-- 2026-12-14T09:33 Tests (main) — 
+- 2026-12-14T13:13 Daily Short (main) — success
+- 2026-12-14T09:33 Tests (main) — success
 - 2026-12-14T09:24 Make test video (sound3) — success
 - 2026-12-14T09:24 Tests (sound3) — success
 - 2026-12-14T08:59 Daily Short (main) — success
