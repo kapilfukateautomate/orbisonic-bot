@@ -399,7 +399,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-14 09:24 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-14 09:33 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
@@ -425,18 +425,21 @@ _Refreshed automatically 2026-12-14 09:24 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 9d1fca4 2026-12-14 Merge remote-tracking branch 'origin/main' into sound3
+- cead2c9 2026-12-14 MEMORY: public repo + new soft drop sound rules (14 Dec)
+- 223e7fc 2026-12-14 Sound: soft water drops instead of glass dings/ticks, step sound in the middle of each change, no end bell (owner, 14 Dec)
 - 37ce082 2026-12-14 Daily Short: update recipe queue
 - c239aa9 2026-12-14 Orbisonic bot (public, clean history)
 
 **Branches:**
 
-- main — 37ce082 2026-12-14 Daily Short: update recipe queue
-- sound3 — 1 commits not on main — 223e7fc 2026-12-14 Sound: soft water drops instead of glass dings/ticks, step sound in the middle of each change, no end bell (owner, 14 Dec)
+- main — 9d1fca4 2026-12-14 Merge remote-tracking branch 'origin/main' into sound3
 
 **Recent workflow runs:**
 
-- 2026-12-14T09:24 Make test video (sound3) — 
-- 2026-12-14T09:24 Tests (sound3) — 
+- 2026-12-14T09:33 Tests (main) — 
+- 2026-12-14T09:24 Make test video (sound3) — success
+- 2026-12-14T09:24 Tests (sound3) — success
 - 2026-12-14T08:59 Daily Short (main) — success
 - 2026-12-14T08:54 Tests (main) — success
 <!-- AUTO:END -->
