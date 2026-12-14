@@ -399,67 +399,44 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-11 14:31 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-14 09:24 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
-- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race
+- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
 - **All concepts in code** (34): billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum, doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph, hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle, pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot, ulam_primes
 
 **Queue (next videos, in order):**
 
-- 0010_planet_orbits — planet_orbits — 
-- 0011_harmonograph — harmonograph — 
-- 0012_sunflower — sunflower — 
-- 0013_chladni — chladni — Cymatics: Sand Finds The Silent Lines
-- 0014_times_table — times_table — Multiplication Circle With 300 Dots
-- 0015_double_pendulum — double_pendulum — Double Pendulum: Tiny Change, Total Chaos
+- 0011_shape_cages — shape_cages — Spinning Shapes Escape: Every Run Is New
+- 0012_polygon_flips — polygon_flips — Hexagon Fractal: Every Flip Leaves A Copy
+- 0013_pendulum_wave — pendulum_wave — Pendulum Wave: From Chaos Back To Order
+- 0014_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
+- 0015_koch_snowflake — koch_snowflake — Koch Snowflake: 196,608 Sides From A Triangle
+- 0016_billiards — billiards — Why A Table's Shape Creates Chaos
 
 **Last uploads (recipes/done):**
 
-- 0005_galton_board — galton_board — https://youtu.be/075rkeyhzbc
 - 0006_torus_knot — torus_knot — https://youtu.be/9SDHhbhW4Zc
 - 0007_snowflake — snowflake — https://youtu.be/UqnVqtCnMcQ
 - 0008_fourier_draw — fourier_draw — https://youtu.be/mPaG6y8-erQ
 - 0009_lorenz — lorenz — https://youtu.be/uCbJAZryxVI
+- 0010_hilbert_line — hilbert_line — https://youtu.be/36wxt3puIBw
 - test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
 
 **Recent commits on main:**
 
-- b532f7c 2026-12-11 Merge commit '447ba84d099bde99da5e20bfa3add34730f63e10' into main
-- 447ba84 2026-12-11 doubling_race into ACTIVE (owner approved its test video)
-- 883e6af 2026-12-11 series2: gate_maze 12-16 gates, faster each gate, zoom-out camera that keeps every finished level
-- ccb7096 2026-12-11 series2: caustic_cup light from 1-3 sides, 2-4 reflections, brighter with a glow-up at the end
-- ebacf13 2026-12-11 series2: polygon_flips colours while hexagons shrink
-- d90ab37 2026-12-11 Merge remote-tracking branch 'origin/main' into series2
-- 80a2c6b 2026-12-11 series2: ring gaps lined up in one exit lane (color_race, melody_escape, shape_cages); shape_cages always escapes
-- 2249d35 2026-12-11 Merge remote-tracking branch 'origin/main' into series2
-- 50ac6a8 2026-12-11 series2: no music in any series-2 video, chime per finished step, soft ticks; polygon_flips big coloured island
-- 1b4c2c9 2026-12-11 Merge remote-tracking branch 'origin/main' into series2
+- 37ce082 2026-12-14 Daily Short: update recipe queue
+- c239aa9 2026-12-14 Orbisonic bot (public, clean history)
 
 **Branches:**
 
-- apollonian — 3 commits not on main — 86ad499 2026-12-09 apollonian: own camera (no auto zoom), ~1,000 circles, big circle from frame one; fmt: build.own_camera opt-out
-- chladni — 0 commits not on main — d3c4c63 2026-12-08 merge main (auto MEMORY.md)
-- drive-del — 0 commits not on main — 4e8b663 2026-12-09 merge main (auto MEMORY.md)
-- drop-galton — 0 commits not on main — 18fa6a0 2026-12-09 merge main (auto MEMORY.md)
-- drop-sandpile — 0 commits not on main — 65d5aff 2026-12-08 merge main (auto MEMORY.md)
-- main — 3d97f74 2026-12-11 Update MEMORY.md (auto)
-- next — 102 commits not on main — 94d1a2e 2026-12-08 Merge main into next
-- no3d — 0 commits not on main — e3e4b37 2026-12-11 Merge remote-tracking branch 'origin/main' into no3d
-- sat — 124 commits not on main — 00b9a1d 2026-12-08 merge main (auto MEMORY.md) into sat
-- seo-2pm — 0 commits not on main — d89e375 2026-12-09 merge main (auto MEMORY.md)
-- series2 — 3 commits not on main — e038db4 2026-12-11 series2: softer payoff flash (no solid disc); escaped ball held right at the last ring
+- main — 37ce082 2026-12-14 Daily Short: update recipe queue
+- sound3 — 1 commits not on main — 223e7fc 2026-12-14 Sound: soft water drops instead of glass dings/ticks, step sound in the middle of each change, no end bell (owner, 14 Dec)
 
 **Recent workflow runs:**
 
-- 2026-12-11T14:31 Tests (series2) — 
-- 2026-12-11T14:28 Tests (series2) — 
-- 2026-12-11T14:28 Make test video (series2) — 
-- 2026-12-11T14:28 Make test video (series2) — 
-- 2026-12-11T14:23 Tests (series2) — success
-- 2026-12-11T14:19 Tests (main) — success
-- 2026-12-11T14:19 Make test video (series2) — success
-- 2026-12-11T14:18 Make test video (series2) — 
-- 2026-12-11T14:16 Tests (series2) — success
-- 2026-12-11T14:13 Tests (series2) — success
+- 2026-12-14T09:24 Make test video (sound3) — 
+- 2026-12-14T09:24 Tests (sound3) — 
+- 2026-12-14T08:59 Daily Short (main) — success
+- 2026-12-14T08:54 Tests (main) — success
 <!-- AUTO:END -->
