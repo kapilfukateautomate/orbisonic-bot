@@ -30,10 +30,11 @@ Run `git pull` there to refresh it.
 - The theme is **neon on deep night** (owner, 8 Dec; was Ice & silver): a dark navy-purple
   background (never pure black), one of 6 neon palettes per video (cyber, synth, toxic, electric,
   sunset, aurora), strong colour with only the hottest spots white (`bot/sim/theme.py`).
-- The sound is style "neon" (`bot/sound.py`), from 12 Dec 2026 the same for EVERY video (owner):
-  no music, a soft wooden tick for every move, a glass chime when each step finishes (pitch
-  climbing), a soft top chime at the payoff, and NO big sound at the end (no whoosh, no ending
-  bell). melody_escape alone keeps its song notes. Loudness -14 LUFS.
+- The sound is style "neon" (`bot/sound.py`), from 14 Dec 2026 the same for EVERY video (owner):
+  no music; soft rounded WATER DROPS only: a warm low drop as each step changes (in the MIDDLE
+  of the change, `at.mid(k)`, pitch climbing), a tiny quiet drop for small moves. SILENT payoff,
+  loop and ending (no bell, no whoosh). NEVER glass dings, bells, chimes or wooden ticks again
+  (owner: "very hard to listen"). melody_escape plays its song as drops. Loudness -18 LUFS.
 - Each video is 32 s at 1440×2560, 60 fps.
 - The repo is private. Everything runs in GitHub Actions on this account's own minutes.
 - **Daily Short** workflow (cron 05:30 and 11:30 UTC):
@@ -308,6 +309,17 @@ Run `git pull` there to refresh it.
   then the payoff chime). Tests: test_no_big_sound_at_the_end, test_rush_alone_is_silent,
   test_every_move_ticks_and_every_step_chimes_no_music. Merged to main without a test run
   (Actions blocked by billing): check the first Tests run once billing works.
+- **14 Dec 2026: repo made PUBLIC** (free Actions minutes; the account's billing had failed).
+  One clean commit, old branches and run logs deleted, personal details removed; the sister
+  channel's Drive folder name is the SHARED_QUOTA_FOLDER secret. Full old history: private
+  backup repo. 372 tests passed; daily upload worked again (14 Dec, published right away).
+- **14 Dec 2026: owner on the ticks + glass chimes: "change the sound effect entirely, don't use
+  this kind of sounds again, very hard to listen"; the sound came BEFORE the shape change; and
+  "remove the last bell like sound".** Why early: the step chime fired when a step had finished,
+  then the next change started after a hold, so the ding seemed to announce it. Now: `_drop()`
+  water drops (pure tone, small upward glide, 6 ms soft attack, <3% energy above 4 kHz: tested),
+  step drop at `at.mid(k)` = the middle of each change (dragon, koch, polygon_flips, hilbert,
+  sierpinski, pythagoras; every step incl. the last), "burst" + "rush" silent, loudness -18 LUFS.
 
 ## Open items (next steps)
 
