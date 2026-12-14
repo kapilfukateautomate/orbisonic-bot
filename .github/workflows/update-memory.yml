@@ -1,0 +1,72 @@
+name: Update MEMORY.md
+
+# Keeps the AUTO part of MEMORY.md (the handoff file) in step with the project.
+# Runs after every push (any branch), once a day, and from the button.
+# It always edits MEMORY.md on main. It never touches anything else.
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["MEMORY.md"]
+  schedule:
+    - cron: "15 18 * * *"     # 11:45 PM India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: update-memory
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Gather branches and recent runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' || true
+          {
+            echo 'BRANCHES<<EOF'
+            for b in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | grep -v -e '^origin$' -e 'origin/HEAD'); do
+              name=${b#origin/}
+              when=$(git log -1 --date=short --format='%h %ad %s' "$b")
+              if [ "$name" = main ]; then echo "- main — $when"
+              else echo "- $name — $(git rev-list --count origin/main.."$b") commits not on main — $when"; fi
+            done
+            echo 'EOF'
+            echo 'RUNS<<EOF'
+            gh run list -R "$GITHUB_REPOSITORY" -L 25 \
+              --json workflowName,conclusion,status,createdAt,headBranch \
+              --jq '.[] | select(.workflowName != "Update MEMORY.md") | "- \(.createdAt[:16]) \(.workflowName) (\(.headBranch)) — \(.conclusion // .status)"' \
+              | head -10 || true
+            echo 'EOF'
+          } >> "$GITHUB_ENV"
+
+      - name: Refresh the AUTO part
+        env:
+          UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED }}
+        run: |
+          if [ -f bot/memory_auto.py ]; then python bot/memory_auto.py; else echo "No updater on main yet."; fi
+
+      - name: Save to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MEMORY.md
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git commit -q -m "Update MEMORY.md (auto)"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::warning::Could not push MEMORY.md; the next run will try again."

@@ -1,0 +1,75 @@
+# One Orbisonic Short a day, made a day ahead and scheduled to go public at 2:00 PM India time
+# (bot/schedule.py). Two scheduled tries a day: the second only works if the first one did
+# not fill the slot (GitHub sometimes starts runs late or skips them).
+#
+# SAFETY SWITCH: the scheduled runs do nothing until the repo variable UPLOAD_ENABLED is
+# "true" (Settings → Secrets and variables → Actions → Variables). See SETUP.md.
+# The "Run workflow" button always makes ONE video (public at the next 2:00 PM, or right now).
+name: Daily Short
+
+on:
+  schedule:
+    - cron: "30 5 * * *"      # 11:00 AM India time (books today's 2:00 PM)
+    - cron: "30 11 * * *"     # 5:00 PM India time (books tomorrow's 2:00 PM: a day ahead)
+  workflow_dispatch:
+    inputs:
+      when:
+        description: "When should the video go public?"
+        type: choice
+        options: [next 2:00 PM India time, right now]
+        default: next 2:00 PM India time
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    # Scheduled runs only when switched on; the button always works (one video by hand).
+    if: vars.UPLOAD_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ./.github/actions/setup-bot
+
+      - name: Make today's video and upload it to Orbisonic
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN_DRIVE: ${{ secrets.GOOGLE_REFRESH_TOKEN_DRIVE }}
+          SHARED_QUOTA_FOLDER: ${{ secrets.SHARED_QUOTA_FOLDER }}
+          GOOGLE_REFRESH_TOKEN_YT: ${{ secrets.GOOGLE_REFRESH_TOKEN_YT }}
+          PYTHONUNBUFFERED: "1"
+          # Book the next empty 2:00 PM slot, unless the button asked for "right now".
+          PUBLISH_SLOT: ${{ (github.event_name == 'schedule' || inputs.when != 'right now') && 'ahead' || '' }}
+        run: python -m bot.daily
+
+      - name: Save the recipe queue on main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A recipes/
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git commit -m "Daily Short: update recipe queue"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Could not save the recipe queue on main."
+          exit 1
+
+      - name: Free Drive space (videos already on YouTube, older than 3 days)
+        if: always()
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN_DRIVE: ${{ secrets.GOOGLE_REFRESH_TOKEN_DRIVE }}
+          SHARED_QUOTA_FOLDER: ${{ secrets.SHARED_QUOTA_FOLDER }}
+        run: python -m bot.cleanup || echo "::warning::Drive cleanup failed; it runs again next time."

@@ -1,0 +1,20 @@
+# Runs the unit tests on every push and pull request (no secrets, no uploads).
+# Only failures on main count as a failed run; work branches never send failure emails.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bot
+      - name: Run tests
+        # On main a failure fails the run (and emails the owner). On work branches (test-first
+        # runs, where failing first is expected) the result is only printed: no failure email.
+        run: python -m pytest -q || [ "${{ github.ref_name }}" != "main" ]

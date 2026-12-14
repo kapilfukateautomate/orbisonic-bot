@@ -1,0 +1,8 @@
+# Pinned so every run behaves the same.
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+pillow==11.2.1
+google-api-python-client==2.170.0
+google-auth==2.40.2
+requests==2.32.3
+pytest==8.3.5

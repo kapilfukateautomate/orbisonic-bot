@@ -1,0 +1,15 @@
+{
+  "concept": "fourier_draw",
+  "seed": 174943,
+  "duration_s": 32,
+  "palette": "toxic",
+  "shape": "infinity",
+  "rounds": [
+    2,
+    5,
+    15,
+    60
+  ],
+  "answer": "Any drawing is just circles spinning.",
+  "youtube_video_id": "mPaG6y8-erQ"
+}

@@ -1,0 +1,58 @@
+"""When each Orbisonic video goes public: one slot a day, 2:00 PM India time (owner, 9 Dec 2026;
+was 6:30 PM). the sister channel uses 1 PM and 8 PM India time.
+
+Videos are made a DAY AHEAD: GitHub sometimes starts scheduled runs late or skips them, but
+YouTube publishes a scheduled video at the exact minute. A scheduled run (PUBLISH_SLOT=ahead)
+looks at the slots in the next 24 hours, asks YouTube which already have a video waiting and
+fills the earliest empty one. When every slot has its video, the run stops calmly.
+Runs started by hand ("Run workflow") have no slot: their video is public immediately.
+"""
+
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+SLOTS = {"ist1400": ("Asia/Kolkata", 14, 0)}
+AHEAD = "ahead"
+MIN_LEAD = dt.timedelta(minutes=10)     # YouTube needs the publish time to be in the future
+LOOKAHEAD = dt.timedelta(hours=24)      # "ahead" runs fill empty slots up to 1 day away
+RENDER_TIME = dt.timedelta(minutes=40)  # slot must still be ahead after rendering + uploading
+SAME_SLOT = dt.timedelta(minutes=30)    # a video scheduled this close to a slot fills it
+
+BOOKED = []    # slots booked by this run (YouTube's upload list can lag a few minutes)
+
+
+def slot_times(start, end):
+    """Every slot time after start and up to end (aware datetimes), earliest first."""
+    out = set()
+    day = (start - dt.timedelta(days=1)).date()
+    while day <= (end + dt.timedelta(days=1)).date():
+        for zone, hour, minute in SLOTS.values():
+            when = dt.datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZoneInfo(zone))
+            if start < when <= end:
+                out.add(when.astimezone(dt.timezone.utc))
+        day += dt.timedelta(days=1)
+    return sorted(out)
+
+
+def free_slots(taken, now=None):
+    """Slots in the next LOOKAHEAD that no scheduled video fills yet, earliest first."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    taken = list(taken) + BOOKED
+    return [s for s in slot_times(now + RENDER_TIME, now + LOOKAHEAD)
+            if not any(abs(s - t) < SAME_SLOT for t in taken)]
+
+
+def next_free_slot(taken, now=None):
+    """Earliest empty slot in the next 24 hours, or None = the schedule is full."""
+    slots = free_slots(taken, now)
+    return slots[0] if slots else None
+
+
+def still_ahead(when, now=None):
+    """when, or None (= public now) if it has passed while the video was being made."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if when is None or when < now + MIN_LEAD:
+        if when is not None:
+            print("The booked slot has passed while the video was being made — public now.")
+        return None
+    return when

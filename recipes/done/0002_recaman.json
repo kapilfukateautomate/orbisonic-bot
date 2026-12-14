@@ -1,0 +1,31 @@
+{
+  "concept": "recaman",
+  "seed": 608055,
+  "duration_s": 40,
+  "palette": "arctic",
+  "steps": 300,
+  "first_up": false,
+  "answer": "852,655 has never appeared, even after 10\u00b2\u00b3\u2070 steps.",
+  "title": "The Simple Math Rule Nobody Can Solve \ud83e\udd2f",
+  "description": "One simple rule, 300 jumps, and a maths mystery nobody has solved.\n\nThe rule (Recam\u00e1n's sequence): start at 0. On step n, jump BACK n if you land on a new number above 0. If not, jump FORWARD n. Every jump is drawn as a half circle.\n\nThe mystery: the sequence has been computed for 10^230 steps, and the number 852,655 has still never appeared. Does every number show up in the end? Nobody knows. It is an open problem (OEIS A005132).\n\nDo you think 852,655 ever appears? Comment yes or no \ud83d\udc47\n\nMade with code. Original music.",
+  "hashtags": "#shorts #math #satisfying #recaman #mathvisualization #unsolved #numbers",
+  "tags": [
+    "recaman sequence",
+    "recaman's sequence",
+    "math",
+    "maths",
+    "unsolved math problem",
+    "math mystery",
+    "math visualization",
+    "math animation",
+    "number sequence",
+    "satisfying math",
+    "oddly satisfying",
+    "math shorts",
+    "math facts",
+    "OEIS",
+    "number line",
+    "orbisonic"
+  ],
+  "youtube_video_id": "pwVRvquoh4I"
+}

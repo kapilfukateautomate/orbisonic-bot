@@ -1,0 +1,66 @@
+# Makes TEST videos (never uploaded to YouTube). Download them from the run page under
+# "Artifacts" (and from Drive "Orbisonic/finished/" once the Drive login is set up).
+# GitHub → Actions → "Make test video" → Run workflow.
+name: Make test video
+
+on:
+  workflow_dispatch:
+    inputs:
+      concept:
+        description: "Which idea"
+        type: choice
+        options: [all, new_only, series2, gear_bloom, recaman, pendulum_wave, spirograph, times_table, double_pendulum, harmonograph, fourier_draw, planet_orbits, chaos_game, sunflower, billiards, lorenz, torus_knot, snowflake, chladni, doubling_race, gate_maze, color_race, melody_escape, shape_cages, escape_clone, polygon_flips, koch_snowflake, sierpinski_carpet, dragon_fold, pythagoras_tree, hilbert_line, pi_blocks, caustic_cup, newton_cradle, collatz_coral, ulam_primes, langtons_ant]
+        default: all
+      seconds:
+        description: "Length in seconds (0 = full 40 s)"
+        default: "0"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        run: |
+          if [ "${{ inputs.concept }}" = "all" ]; then
+            echo 'list=["pendulum_wave","spirograph","times_table","double_pendulum","harmonograph","fourier_draw","planet_orbits","chaos_game","sunflower","billiards","lorenz","torus_knot","recaman","snowflake","chladni"]' >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.concept }}" = "series2" ]; then
+            echo 'list=["doubling_race","gate_maze","color_race","melody_escape","shape_cages","escape_clone","polygon_flips","koch_snowflake","sierpinski_carpet","dragon_fold","pythagoras_tree","hilbert_line","pi_blocks","caustic_cup","newton_cradle","collatz_coral","ulam_primes","langtons_ant"]' >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.concept }}" = "new_only" ]; then
+            echo 'list=["double_pendulum","harmonograph","fourier_draw","planet_orbits","chaos_game","sunflower","billiards","lorenz","torus_knot"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'list=["${{ inputs.concept }}"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  video:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        concept: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bot
+      - name: Make the video (no YouTube upload)
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN_DRIVE: ${{ secrets.GOOGLE_REFRESH_TOKEN_DRIVE }}
+          SHARED_QUOTA_FOLDER: ${{ secrets.SHARED_QUOTA_FOLDER }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m bot.make_video --concept "${{ matrix.concept }}" --seconds "${{ inputs.seconds }}" --out-dir output
+      - name: Keep the preview frames (small)
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.concept }}
+          path: output/*_preview.jpg
+          retention-days: 7
+      - name: Keep the video on this run page (7 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.concept }}
+          path: output/
+          retention-days: 7

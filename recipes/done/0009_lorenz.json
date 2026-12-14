@@ -1,0 +1,11 @@
+{
+  "concept": "lorenz",
+  "seed": 754033,
+  "duration_s": 32,
+  "palette": "electric",
+  "points": 1000,
+  "gap_exp": -5,
+  "speed": 0.95,
+  "answer": "Chaos, but it keeps its shape.",
+  "youtube_video_id": "uCbJAZryxVI"
+}

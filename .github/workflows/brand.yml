@@ -1,0 +1,28 @@
+# Makes the channel art (profile picture 800x800 + banner 2560x1440) and saves both to Drive
+# "Orbisonic/brand/". Uploads nothing to YouTube: the owner sets them in YouTube Studio.
+# GitHub -> Actions -> "Channel art" -> Run workflow.
+name: Channel art
+
+on:
+  workflow_dispatch:
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bot
+      - name: Draw the logo and banner, save them to Drive
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN_DRIVE: ${{ secrets.GOOGLE_REFRESH_TOKEN_DRIVE }}
+          SHARED_QUOTA_FOLDER: ${{ secrets.SHARED_QUOTA_FOLDER }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m bot.brand --out-dir brand --drive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channel-art
+          path: brand/
+          retention-days: 14

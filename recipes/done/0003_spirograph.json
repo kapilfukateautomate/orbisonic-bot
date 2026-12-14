@@ -1,0 +1,18 @@
+{
+  "concept": "spirograph",
+  "seed": 995531,
+  "duration_s": 40,
+  "palette": "arctic",
+  "ring": 120,
+  "gears": [
+    49,
+    67
+  ],
+  "pens": [
+    0.91,
+    0.83
+  ],
+  "answer": "It always closes. Exactly.",
+  "title": "Two Gears Draw a 120-Petal Flower #shorts",
+  "youtube_video_id": "GPe947c_hsE"
+}

@@ -1,0 +1,453 @@
+# Orbisonic — handoff file (read this first)
+
+This file lets a new chat pick up the Orbisonic work without the old chat. It has two kinds of parts:
+
+- **Story parts** (everything outside the AUTO block). Whoever changes the project (the
+  AI or the owner) updates them **in the same commit**: what changed, new rules, open items.
+- **AUTO block** (between the markers below). The GitHub workflow "Update MEMORY.md" rewrites
+  it after every push, once a day and from its button. Never edit it by hand.
+
+A copy sits on the owner's laptop in `superclaud\orbisonic\` (a one-file git checkout).
+Run `git pull` there to refresh it.
+
+## How to resume in a new chat
+
+1. On the laptop, run `git pull` in `superclaud\orbisonic\` and read this file.
+2. Switch gh to the bot account (exact command in the private notes / local CLAUDE.md).
+   Switch back to the owner's main account when done.
+3. Clone into a temp/scratch folder, change, push, then **delete the local clone**.
+4. Commit as the bot account, using the GitHub noreply email of that account.
+   This repo is PUBLIC (from 14 Dec 2026): never write account names, emails, Drive IDs or the
+   sister channel's name here. Private details live in the private repo `orbisonic-bot-archive`
+   (full history before going public) and in the local notes.
+5. Never render, install or test on the laptop. Use the "Tests" and "Make test video" workflows.
+6. Before finishing, update the story parts below in the same commit.
+
+## What Orbisonic is
+
+- **Orbisonic** (@orbisonic, channel `UCc-J1Htfr7k4KPcYMuSE4vg`) is a faceless YouTube Shorts
+  channel of satisfying maths/physics patterns.
+- The theme is **neon on deep night** (owner, 8 Dec; was Ice & silver): a dark navy-purple
+  background (never pure black), one of 6 neon palettes per video (cyber, synth, toxic, electric,
+  sunset, aurora), strong colour with only the hottest spots white (`bot/sim/theme.py`).
+- The sound is style "neon" (`bot/sound.py`), from 12 Dec 2026 the same for EVERY video (owner):
+  no music, a soft wooden tick for every move, a glass chime when each step finishes (pitch
+  climbing), a soft top chime at the payoff, and NO big sound at the end (no whoosh, no ending
+  bell). melody_escape alone keeps its song notes. Loudness -14 LUFS.
+- Each video is 32 s at 1440×2560, 60 fps.
+- The repo is private. Everything runs in GitHub Actions on this account's own minutes.
+- **Daily Short** workflow (cron 05:30 and 11:30 UTC):
+  1. Takes the next recipe from `recipes/queue/`.
+  2. Renders the video.
+  3. Saves it to Drive `Orbisonic/finished/`.
+  4. Uploads it scheduled for **2:00 PM IST** (owner, 9 Dec; was 6:30 PM), category Entertainment ("24").
+  5. Moves the recipe to `recipes/done/` with its video id.
+  6. Refills the queue from `ACTIVE`.
+
+  It only runs on schedule when the repo variable `UPLOAD_ENABLED` is `true`.
+- **Make test video**: renders to Drive `finished/test_*` and never uploads.
+  Example: `gh workflow run make-test-video.yml --ref fmt2 -f concept=X -f seconds=0`.
+  Each render takes 9–20 min; runs can go in parallel.
+- **Drive links** lists the Drive videos; its optional "delete" input moves the given file ids
+  (only videos in `Orbisonic/finished/`) to the Drive Bin. **Channel art** draws the logo/banner into Drive `Orbisonic/brand/`.
+  **Check logins** tests the secrets.
+- **Shared format v3** (`bot/sim/fmt.py`, from the research in `docs/research/2026-12-08-*`):
+  1. A question per pattern (`fmt.HOOKS`) for 2.5 s while the build starts from nothing
+     (never the finished picture first).
+  2. A calm build, then a ~2x **rush** at 62 % of the build time.
+  3. **Zoom camera** (owner's idea): close in on the small seed, pulling back step by step as it
+     grows; full view at completion. Patterns with a full-size ring/frame stay at full view.
+  4. Completion: a neon flash + bell chord.
+  5. A short 3D "alive" finale (`bot/sim/alive.py`), the answer, then a fade to an empty frame
+     (a seamless loop).
+
+  The pattern is centred at 45 % height. Each concept supplies `look`, `build(u, lay)`,
+  `words` and `notes`.
+- **Concepts** live in `bot/sim/concepts/`, in families:
+  - pendulums: pendulum_wave, double_pendulum, harmonograph
+  - gears: spirograph, fourier_draw, planet_orbits, gear_bloom
+  - numbers: times_table, chaos_game, sunflower, recaman
+  - bouncing: billiards
+  - space: lorenz, torus_knot
+  - growth: snowflake
+  - waves: chladni
+
+  Daily videos use only the names in `ACTIVE` (`bot/sim/concepts/__init__.py`).
+- **Titles and SEO** live in `bot/texts.py`. A recipe can override the title, description,
+  tags and hashtags.
+
+## Rules (from the owner)
+
+- **Never upload or switch the daily cycle to new work without the owner's OK.** Test videos go to Drive first.
+- Every daily video should be a **new pattern**: eye-catching, satisfying, and it must "make sense"
+  (a real rule, a clear payoff). Build it up step by step.
+- Rejected patterns must never come back: galaxy, oval_meet, breaking_walls (shrinking room), arc_spiral,
+  sandpile (owner, 8 Dec: "I don't need this pattern ever"), galton_board (owner, 9 Dec).
+  The wall-shatter effect is also out.
+- **No 3D turn at the end of any video** (owner, 11 Dec 2026: "remove that last 3D part
+  completely"). The finished drawing stays flat and still while the helpers fade and the answer shows.
+- Use our own wording only. Never copy Kinetickle's or any other channel's text.
+- Fact-check every claim in titles and descriptions.
+- **No failure emails:** never push code that is expected to fail tests to `main`.
+  Do risky work on a branch (Tests only fail on `main`; on a branch, read the log).
+- Never touch the sister channel's bot (a separate repo). The only shared thing is the YouTube
+  quota log `quota-log.json` in the sister channel's Drive folder (its name is the
+  `SHARED_QUOTA_FOLDER` secret): only append `orbisonic:` entries.
+- Same Google Cloud project as the sister channel, but Orbisonic uses its **own OAuth client**.
+  Never disable or delete the sister bot's client secrets.
+- Never print or commit secrets. Tell the owner never to screenshot or paste secrets.
+- Keep projects separate. On Orbisonic work, don't browse other repos.
+- The owner is not a developer. Explain manual steps click by click, in simple words.
+
+## Accounts (no secrets here)
+
+- **GitHub:** the bot account owns the repo. The gh CLI on the laptop has both accounts;
+  the default is the owner's main account.
+- **YouTube token:** the Orbisonic channel's Google account.
+- **Drive token:** the account that holds the sister channel's folder and the "Orbisonic" folder.
+- **Secrets:** five repo secrets (OAuth client id/secret, YouTube refresh token, Drive refresh
+  token, SHARED_QUOTA_FOLDER). They stay hidden even though the repo is public; the logins are
+  checked by "Check logins".
+- If the YouTube token is revoked, make a new one with the OAuth Playground
+  (Access type: Offline, on Orbisonic's own client).
+
+## Story so far
+
+- **3 Dec 2026:**
+  - Repo built.
+  - First upload S_FiZwVe9cU (an old concept, since deleted).
+  - Ice & silver theme chosen.
+  - 13 patterns built in 5 families.
+- **4 Dec:**
+  - Owner approved the Recamán video (pwVRvquoh4I).
+  - Daily cycle ON with ACTIVE = recaman, spirograph, planet_orbits, chaos_game, times_table.
+  - Galaxy pattern built, then rejected and deleted.
+- **6 Dec:**
+  - 0003 spirograph and 0004 chaos_game (WDnn0YqQCXE) uploaded.
+  - New "satisfying format" designed (spec `docs/superpowers/specs/2026-12-06-satisfying-format-design.md`):
+    1440p, brighter look, piano music, glow cap against white-out.
+  - Gear Bloom built in it. The owner loved it; uploaded as tjyxhPHLhPc (7 Dec 6:30 PM IST,
+    playlist "Satisfying Patterns").
+  - Daily cycle ON again with the OLD patterns (queue 0005–0011) until the new ones are approved.
+- **7 Dec, option 2 step 1 (on `main`, e0edb77):** `bot/sim/fmt.py` shared format; Gear Bloom runs on it.
+- **7 Dec, option 2 step 2 (branch `fmt2`, head 6f94da5, NOT merged):**
+  - All 14 concepts moved onto the shared format.
+  - The opening glimpse is now 2 s (owner's request).
+  - `Look` gained alpha, dot_radius (balls/seeds), spin=0 (keeps upright) and depth.
+  - Spirograph now rolls small gears (12–31 teeth) around the OUTSIDE of the ring.
+    Gear Bloom keeps the inside gears.
+  - 203 tests green.
+  - 14 test videos sent to the owner (links below).
+  - The AI's verdict: 10 good. Weaker: Chaos Game (faint middle), Pendulum Wave (busy ring),
+    Fourier (square looks plain), Spirograph (thin ring).
+- **7 Dec:** added this MEMORY.md, `bot/memory_auto.py` and the "Update MEMORY.md" workflow.
+- **8 Dec: new format LIVE.**
+  - The owner said "do it", so the AI's picks went live.
+  - `fmt2` merged into `main`.
+  - `ACTIVE` = galton_board, sunflower, billiards, lorenz, harmonograph, times_table, torus_knot,
+    double_pendulum, recaman, planet_orbits.
+  - Old-style queue (0005–0011) cleared; the daily run refills it from `ACTIVE`.
+  - Left out until improved: chaos_game, pendulum_wave, fourier_draw, spirograph.
+- **8 Dec, later: step 3 + fixes LIVE (branch `next` merged).**
+  - New pattern **snowflake** (new family `growth`): Clifford Reiter's real snow-crystal
+    rule on a hex grid; 4 forms (stellar, fern, sector, dendrite); six-fold symmetry tested.
+  - Fixes: pendulum_wave has 12-20 pendulums and thicker lines; fourier_draw dropped the
+    plain square; chaos_game draws round dots up to 20,000 jumps; spirograph uses gears
+    30-60 % of the ring.
+  - The AI checked the test videos. Added to `ACTIVE`: snowflake, pendulum_wave, fourier_draw, chaos_game.
+  - Lesson: work-branch test runs always show green; read the pass/fail count in the log.
+    (Missing tags for pendulum_wave/fourier_draw broke main once; fixed.)
+  - Still left out: spirograph (its outside-gear lace still fills in to a dense ring band).
+
+- **8 Dec, evening: format v3 + neon + zoom + sandpile LIVE (branch `sat` merged).**
+  - Owner: the first seconds showed the finished picture; asked for research-based changes,
+    neon colours, satisfying sounds, a different pattern every video.
+  - Research reports: `docs/research/2026-12-08-satisfying-research.md` and
+    `docs/research/2026-12-08-sound-and-neon-notes.md`.
+  - Owner asked for the zoom camera (zoom in on the seed, out as it grows) and a new pattern.
+  - New pattern **sandpile** (abelian sandpile, Bak-Tang-Wiesenfeld 1987): one spilling rule
+    grows a fractal; colour per grain count (1 bright, 2 mid, 3 deep). Tests prove the rule,
+    the order-independence and the 8 symmetries. Added to `ACTIVE`.
+  - Owner's verdict on snowflake + sandpile: good, but "similar shapes". **Next patterns must
+    look clearly different** (lines/waves, branches, circle packing, swirls), not round blobs.
+  - The queued recipes (0006-0012) were moved to 32 s and one neon palette each.
+
+- **8 Dec, night: chladni LIVE (branch `chladni` merged).**
+  - New pattern **chladni** (new family `waves`): sand on a vibrating square plate gathers
+    on the still (nodal) lines (Ernst Chladni, 1787); 10 modes x 2 signs; sand is sprinkled
+    on, then dances into the figure. Clearly different from the round growth patterns.
+  - The AI checked the test video ((Drive link in the private notes)). Added to `ACTIVE`.
+  - Owner: start the daily cycle with the new version (it was already ON; v3 merged first).
+
+- **8 Dec, late night: sandpile REJECTED and deleted** (owner: "delete this pattern, I don't
+  need this pattern ever, continue with others"). Code, tests, texts and ACTIVE entry removed;
+  it is on the rejected list.
+
+- **9 Dec: 2 PM upload + SEO (owner).**
+  - Daily slot moved to **2:00 PM IST** (`bot/schedule.py`); the 11:00 IST run books today's
+    slot, the 17:00 IST run books tomorrow's.
+  - **No hashtags in titles** (owner: no #shorts in the title). `#shorts` stays first of 3-5
+    hashtags at the end of the description (the first 3 show above the title).
+  - All titles rewritten: the search words first (e.g. "Lorenz Attractor: ...", "Galton Board:
+    ..."), max 50 characters so they show on a phone; curiosity kept. Queued recipes lost their
+    old hand-written titles and use these.
+  - Research (2026 guides, not official YouTube docs): Shorts are ranked mostly by "viewed vs
+    swiped away" and completion, metadata second; timing matters a little; own analytics decide.
+
+- **9 Dec: galton_board REJECTED and deleted** (owner: "the last video you uploaded yesterday,
+  delete that pattern as well"). Code, test, texts, playlist entry and ACTIVE entry removed; on
+  the rejected list. Its YouTube video 075rkeyhzbc was NOT touched.
+
+- **9 Dec: Drive clean-up (owner).** 17 test videos moved to the Drive Bin: the Chladni test,
+  both sandpile tests and the 14 older-style tests (7-8 Dec). The Chladni pattern stays in daily.
+
+- **11 Dec: the 3D finale is gone (owner).** `fmt.scene` now holds the finished drawing flat
+  and still (same 6 s finale timing: flat hold, then the answer, then the loop fade). Test
+  `test_no_3d_turn_at_the_end_the_drawing_stays_flat_and_still`. Harmonograph title/description
+  no longer say "in 3D". Lorenz and torus knot are 3D shapes drawn in perspective during the
+  build, so their texts keep "3D".
+
+- **11 Dec: series 2 started (owner: build all 18 ideas, NO test videos until the owner says).**
+  Work in progress on branch `series2` (built on branch `no3d`), not merged, nothing in ACTIVE.
+  Done: `bot/sim/fmt_event.py` (event format: question all the time, big counter, level dots,
+  sound per event, rewind loop, no 3D), engines in `bot/sim/engines/` (cages, copies, rays,
+  blocks, numpaths, grid, melodies = public-domain tunes only), exact melody notes in
+  `sound.py` (`Event.semis`, `music["pad"]`), renderer: many polylines per Stroke + `labels`,
+  `recipes.new` uses a concept's `DURATION`. 14 pattern files written: melody_escape,
+  shape_cages, escape_clone, color_race, doubling_race, gate_maze, polygon_flips,
+  koch_snowflake, sierpinski_carpet, dragon_fold, pythagoras_tree, hilbert_line, pi_blocks,
+  caustic_cup.
+- **11 Dec (afternoon): all 18 written and wired in.** + newton_cradle, collatz_coral, ulam_primes,
+  langtons_ant. They are in `concepts.SERIES2` (also in ALL, never in ACTIVE), families races /
+  escapes / fractals / light (+ bouncing, pendulums, numbers). Texts in `bot/texts_series2.py`
+  (merged into the texts tables). Make-test-video has a `series2` choice (all 18) and each name.
+  Tests: `tests/test_series2.py` (pi 3/31/314/3141, Koch, Hilbert nesting, dragon, Pythagoras
+  areas, Gosper, Langton highway, Collatz 27 = 111 steps, 9,592 primes < 100,000, cages, event
+  format). No test videos made (owner).
+- **11 Dec (evening): series 2 test videos made (owner said "make test videos now").** Run
+  48786541510, all 18 on Drive (links below). AI review: good = dragon_fold, koch_snowflake,
+  pythagoras_tree, color_race, melody_escape, polygon_flips; small fixes = shape_cages (empty
+  screen at the end), caustic_cup (too dim), gate_maze (big glow blob), doubling_race (deep levels
+  a solid band); weak = sierpinski_carpet, hilbert_line, pi_blocks (mush at the top levels),
+  newton_cradle (swings off screen), collatz_coral (small, leaning), langtons_ant (blob),
+  ulam_primes (far too dark), escape_clone (only ~27 balls).
+  - **Owner approved pythagoras_tree for daily** ("we can make different objects with this"):
+    counter says "1 square · 1 level" now, added to `ACTIVE`, series2 merged to main for it
+    (the other 17 stay out of ACTIVE until approved).
+  - **Owner on dragon_fold + koch_snowflake:** more steps, faster and faster, a chime when each
+    step is done, NO music. Done for these two only (owner choice): dragon 20 folds (1,048,576
+    pieces; past ~20 a piece is smaller than a pixel), snowflake 8 rounds (196,608 sides),
+    `level_clock(speedup=r)` (each step shorter, last = r x first), `Show.chimes` +
+    `Show.music=False` (no notes, no pad), new sound event `chime` (glass FM ding, climbing
+    pentatonic). Lengths 26 s / 22 s.
+  - **Owner on color_race:** "Pink is out!" made no sense (the winner had vanished, 8 balls was
+    too many). Now 3 balls (Pink, Cyan, Yellow), counter "Pink 3 · Cyan 5 · Yellow 4" (rings
+    passed), the race STOPS the moment the winner is out and the winner stays on screen with a
+    ring of its colour. 32 s. Second test ((Drive link in the private notes)): with 12 rings
+    nobody got out in time, so now 6/8/10 rings, gaps 0.6 rad, and the code tries up to 12
+    set-ups (fixed by the seed) until one has a winner; tests demand a winner for 5 seeds.
+  - **Owner on color_race + melody_escape:** "the ball must escape at the end, and at least
+    9-10 rings". New `_cagefx.escape_run(recipe, setup)`: tries up to 16 set-ups (fixed by the
+    seed) until the ball gets out of EVERY ring, timed to land at 92 % of the play; the ball then
+    stops just outside, ringed (`winner_ring`), while the last ring fades. color_race 10/11
+    rings, melody_escape 10/12/14 rings (was 18-26). Tests demand the escape for several seeds.
+  - **Owner on color_race, melody_escape, shape_cages: "have the same exit in parallel".** All
+    gaps lined up in one direction and all rings turning together (`nested(aligned=True)`), so
+    the gaps form one straight exit lane; narrower gaps (0.35-0.45 rad). shape_cages also uses
+    `escape_run` now (10/11 shapes, ball must get out, stays on screen ringed, chime per shape).
+    `escape_run` takes the first set-up whose escape plays at a natural speed, else the latest.
+  - Third test videos (14:25 UTC, lanes + escape + sound rule): color_race
+    (Drive link in the private notes), melody_escape (Drive link in the private notes),
+    shape_cages (Drive link in the private notes), polygon_flips (Drive link in the private notes).
+    All escapes work. Seen: the payoff flash showed as a solid disc (now BURST_A 0.16) and the
+    escaped ball sat at the screen edge (now held 0.02 s after the escape, not 0.08).
+  - **Owner on sierpinski_carpet + hilbert_line:** "not bad, we can keep this, just add a
+    satisfying sound after each step": kept as they are (chime per level comes from the sound
+    rule); only the "1 cells" / "1 holes" wording fixed.
+  - **Owner approved doubling_race for daily** ("this is sooo goooddd, keep it in daily list"):
+    added to `ACTIVE` as it is (no visual change; it follows the no-music sound rule).
+  - **Owner on gate_maze:** "very good"; faster after each step, 5-10 more levels, zoom where
+    the balls are and keep every finished level on screen ("like a zoom out"). Now 12/14/16
+    gates (pools of 16), each gate faster (last = 0.3 x first), camera starts close and zooms
+    OUT so the view always spans the start line to the gate the balls head for; x shrinks less
+    (ZX_MIN 0.8) so the end is not a thin strip.
+  - **Owner on caustic_cup:** keep it, more complex shape, glow more at the end. Light from
+    2-3 directions (one colour each), 3-4 reflections (first test (Drive link in the private notes) drew 1 side / 2 bounces: too plain), 180/220 rays per direction, brighter
+    dots (alpha floor 0.55) and a glow-up x2.4 over 1.2 s after the last ray.
+  - **Owner: "my instruction for sound effect is for every video".** Rule for ALL series-2
+    videos (`Show.music` now defaults to False): no music, no pad; a chime when each step /
+    level / ring is done (from `levels` if a pattern gives no `chimes`), small events (bounces,
+    clacks) are soft ticks (one pitch, quiet). Only melody_escape keeps its notes (the song is
+    the puzzle). Applies to pythagoras_tree in daily too.
+  - **Owner on polygon_flips:** chimes, no music, and a big complex beautiful end shape. Now 7
+    levels (823,543 hexagons), R 1.0, every hexagon coloured by which of the first 7 it came
+    from and shaded by which of the next 7 (seven islands of seven islands), bright to the
+    end, faster each level (speedup 0.45), 28 s.
+  - Second test videos (13:35 UTC): dragon_fold (Drive link in the private notes) (good; fixed
+    "1 pieces"), koch_snowflake (Drive link in the private notes) (good).
+- **12 Dec 2026: GitHub Actions blocked by billing.** Every job fails with "recent account
+  payments have failed or your spending limit needs to be increased" (private repo, free
+  minutes likely used up). The 12 Dec Daily Short did not upload. The owner was told to fix
+  Billing & plans; the repo stays private. caustic_cup v3 rendered just before the block:
+  (Drive link in the private notes) (3 colours, layered flower, glows at the end).
+- **12 Dec 2026: owner "start the daily cycle with these videos".** Ten more series-2 patterns
+  went into `ACTIVE` (26 in all): dragon_fold, koch_snowflake, color_race, melody_escape,
+  shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet. The 6
+  old queued recipes (0010-0015: planet_orbits, harmonograph, sunflower, chladni,
+  times_table, double_pendulum) were removed, so the next top-up picks the never-used new
+  patterns first. The rotation test now makes 40 recipes so all 26 appear. Merged to main
+  without a fresh test run (Actions blocked); the code was last green at e038db4 (370
+  passed) and this change only touches the list, the queue and two tests.
+- **12 Dec 2026: owner "I need that kind of sound" (the series-2 test videos) for every video,
+  and "cut the huge sound effect just before the video ends". No test videos, straight to
+  daily.** Sound (neon style, used by both formats): "rush" is now silent (it was the rising
+  whoosh into the rewind loop, the big end sound), the payoff "burst" is one more chime (top
+  pitch, 0.6 of a step chime) instead of the rolled bell chord, and the low ending bell is gone.
+  The drawing format (the 14 older patterns) now sounds like series 2 too: no pad, every build
+  note is a soft tick, and a chime as each 1/8 of the build finishes (7 chimes, pitch climbing,
+  then the payoff chime). Tests: test_no_big_sound_at_the_end, test_rush_alone_is_silent,
+  test_every_move_ticks_and_every_step_chimes_no_music. Merged to main without a test run
+  (Actions blocked by billing): check the first Tests run once billing works.
+
+## Open items (next steps)
+
+0. **Series 2 (12 Dec): 12 series-2 patterns are in daily, main = series2.** FIRST: when
+   billing works again, check the Tests run on main ("N passed / N failed" in the log) and that
+   the Daily Short uploads. Waiting for the owner: gate_maze labels get small when zoomed out
+   (bigger?). Not yet reviewed by owner after first round: escape_clone,
+   pi_blocks, newton_cradle, collatz_coral, ulam_primes, langtons_ant (AI fixes listed in the
+   story). Next: fix those 6 (owner to confirm) and re-test only them. Others enter `ACTIVE`
+   only after the owner approves their video. Test videos ONLY when the owner says so.
+
+
+Owner (8 Dec): "do all the steps, don't ask me again and again". Work through these without
+asking at each step, and report at the end.
+
+1. Fix spirograph (see story), make test videos, then add back to `ACTIVE`.
+2. New patterns that look DIFFERENT from snowflake/sandpile (owner, 8 Dec), from the research:
+   Chladni sand figures, Apollonian circle packing, space-colonisation branches/lightning,
+   Clifford / de Jong attractor swirls, Gray-Scott coral, Penrose tiling. One at a time on a
+   branch, test video checked, then into `ACTIVE`.
+
+## Test video links (fmt2, sent 7 Dec)
+
+All are `https://drive.google.com/file/d/<id>/view`:
+
+- Galton (Drive link in the private notes)
+- Sunflower (Drive link in the private notes)
+- Billiards (Drive link in the private notes)
+- Lorenz (Drive link in the private notes)
+- Harmonograph (Drive link in the private notes)
+- Times Table (Drive link in the private notes)
+- Torus (Drive link in the private notes)
+- Double Pendulum (Drive link in the private notes)
+- Recamán (Drive link in the private notes)
+- Planet (Drive link in the private notes)
+- Chaos (Drive link in the private notes)
+- Pendulum Wave (Drive link in the private notes)
+- Fourier (Drive link in the private notes)
+- Spirograph (Drive link in the private notes)
+
+## Test video links (8 Dec, step 3 + fixes)
+
+- Snowflake (Drive link in the private notes)
+- Pendulum Wave v2 (Drive link in the private notes)
+- Fourier v2 (Drive link in the private notes)
+- Spirograph v2 (not live) (Drive link in the private notes)
+- Chaos Game v2 (Drive link in the private notes)
+
+## Test video links (8 Dec evening, v3 + neon + zoom)
+
+- Snowflake v3 (zoom, neon) (Drive link in the private notes)
+- Sandpile (first colours) (Drive link in the private notes)
+- Sandpile (final colours) (Drive link in the private notes)
+- Chladni (Drive link in the private notes)
+
+## Test video links (11 Dec, series 2 first round)
+
+- caustic_cup (Drive link in the private notes)
+- collatz_coral (Drive link in the private notes)
+- color_race (Drive link in the private notes)
+- doubling_race (Drive link in the private notes)
+- dragon_fold (Drive link in the private notes)
+- escape_clone (Drive link in the private notes)
+- gate_maze (Drive link in the private notes)
+- hilbert_line (Drive link in the private notes)
+- koch_snowflake (Drive link in the private notes)
+- langtons_ant (Drive link in the private notes)
+- melody_escape (Drive link in the private notes)
+- newton_cradle (Drive link in the private notes)
+- pi_blocks (Drive link in the private notes)
+- polygon_flips (Drive link in the private notes)
+- pythagoras_tree (approved, daily) (Drive link in the private notes)
+- shape_cages (Drive link in the private notes)
+- sierpinski_carpet (Drive link in the private notes)
+- ulam_primes (Drive link in the private notes)
+
+## Live status (automatic)
+
+<!-- AUTO:START -->
+_Refreshed automatically 2026-12-11 14:31 UTC. Do not edit this part by hand._
+
+- **UPLOAD_ENABLED** (daily uploads): `true`
+- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race
+- **All concepts in code** (34): billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum, doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph, hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle, pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot, ulam_primes
+
+**Queue (next videos, in order):**
+
+- 0010_planet_orbits — planet_orbits — 
+- 0011_harmonograph — harmonograph — 
+- 0012_sunflower — sunflower — 
+- 0013_chladni — chladni — Cymatics: Sand Finds The Silent Lines
+- 0014_times_table — times_table — Multiplication Circle With 300 Dots
+- 0015_double_pendulum — double_pendulum — Double Pendulum: Tiny Change, Total Chaos
+
+**Last uploads (recipes/done):**
+
+- 0005_galton_board — galton_board — https://youtu.be/075rkeyhzbc
+- 0006_torus_knot — torus_knot — https://youtu.be/9SDHhbhW4Zc
+- 0007_snowflake — snowflake — https://youtu.be/UqnVqtCnMcQ
+- 0008_fourier_draw — fourier_draw — https://youtu.be/mPaG6y8-erQ
+- 0009_lorenz — lorenz — https://youtu.be/uCbJAZryxVI
+- test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
+
+**Recent commits on main:**
+
+- b532f7c 2026-12-11 Merge commit '447ba84d099bde99da5e20bfa3add34730f63e10' into main
+- 447ba84 2026-12-11 doubling_race into ACTIVE (owner approved its test video)
+- 883e6af 2026-12-11 series2: gate_maze 12-16 gates, faster each gate, zoom-out camera that keeps every finished level
+- ccb7096 2026-12-11 series2: caustic_cup light from 1-3 sides, 2-4 reflections, brighter with a glow-up at the end
+- ebacf13 2026-12-11 series2: polygon_flips colours while hexagons shrink
+- d90ab37 2026-12-11 Merge remote-tracking branch 'origin/main' into series2
+- 80a2c6b 2026-12-11 series2: ring gaps lined up in one exit lane (color_race, melody_escape, shape_cages); shape_cages always escapes
+- 2249d35 2026-12-11 Merge remote-tracking branch 'origin/main' into series2
+- 50ac6a8 2026-12-11 series2: no music in any series-2 video, chime per finished step, soft ticks; polygon_flips big coloured island
+- 1b4c2c9 2026-12-11 Merge remote-tracking branch 'origin/main' into series2
+
+**Branches:**
+
+- apollonian — 3 commits not on main — 86ad499 2026-12-09 apollonian: own camera (no auto zoom), ~1,000 circles, big circle from frame one; fmt: build.own_camera opt-out
+- chladni — 0 commits not on main — d3c4c63 2026-12-08 merge main (auto MEMORY.md)
+- drive-del — 0 commits not on main — 4e8b663 2026-12-09 merge main (auto MEMORY.md)
+- drop-galton — 0 commits not on main — 18fa6a0 2026-12-09 merge main (auto MEMORY.md)
+- drop-sandpile — 0 commits not on main — 65d5aff 2026-12-08 merge main (auto MEMORY.md)
+- main — 3d97f74 2026-12-11 Update MEMORY.md (auto)
+- next — 102 commits not on main — 94d1a2e 2026-12-08 Merge main into next
+- no3d — 0 commits not on main — e3e4b37 2026-12-11 Merge remote-tracking branch 'origin/main' into no3d
+- sat — 124 commits not on main — 00b9a1d 2026-12-08 merge main (auto MEMORY.md) into sat
+- seo-2pm — 0 commits not on main — d89e375 2026-12-09 merge main (auto MEMORY.md)
+- series2 — 3 commits not on main — e038db4 2026-12-11 series2: softer payoff flash (no solid disc); escaped ball held right at the last ring
+
+**Recent workflow runs:**
+
+- 2026-12-11T14:31 Tests (series2) — 
+- 2026-12-11T14:28 Tests (series2) — 
+- 2026-12-11T14:28 Make test video (series2) — 
+- 2026-12-11T14:28 Make test video (series2) — 
+- 2026-12-11T14:23 Tests (series2) — success
+- 2026-12-11T14:19 Tests (main) — success
+- 2026-12-11T14:19 Make test video (series2) — success
+- 2026-12-11T14:18 Make test video (series2) — 
+- 2026-12-11T14:16 Tests (series2) — success
+- 2026-12-11T14:13 Tests (series2) — success
+<!-- AUTO:END -->
