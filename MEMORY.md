@@ -399,7 +399,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-14 19:30 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-15 19:29 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
@@ -407,7 +407,6 @@ _Refreshed automatically 2026-12-14 19:30 UTC. Do not edit this part by hand._
 
 **Queue (next videos, in order):**
 
-- 0011_shape_cages — shape_cages — Spinning Shapes Escape: Every Run Is New
 - 0012_polygon_flips — polygon_flips — Hexagon Fractal: Every Flip Leaves A Copy
 - 0013_pendulum_wave — pendulum_wave — Pendulum Wave: From Chaos Back To Order
 - 0014_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
@@ -417,15 +416,16 @@ _Refreshed automatically 2026-12-14 19:30 UTC. Do not edit this part by hand._
 
 **Last uploads (recipes/done):**
 
-- 0006_torus_knot — torus_knot — https://youtu.be/9SDHhbhW4Zc
 - 0007_snowflake — snowflake — https://youtu.be/UqnVqtCnMcQ
 - 0008_fourier_draw — fourier_draw — https://youtu.be/mPaG6y8-erQ
 - 0009_lorenz — lorenz — https://youtu.be/uCbJAZryxVI
 - 0010_hilbert_line — hilbert_line — https://youtu.be/36wxt3puIBw
+- 0011_shape_cages — shape_cages — https://youtu.be/CmaU5qFXRZc
 - test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
 
 **Recent commits on main:**
 
+- cca63ac 2026-12-15 Daily Short: update recipe queue
 - df8d37d 2026-12-14 Daily Short: update recipe queue
 - 9d1fca4 2026-12-14 Merge remote-tracking branch 'origin/main' into sound3
 - cead2c9 2026-12-14 MEMORY: public repo + new soft drop sound rules (14 Dec)
@@ -435,10 +435,12 @@ _Refreshed automatically 2026-12-14 19:30 UTC. Do not edit this part by hand._
 
 **Branches:**
 
-- main — df8d37d 2026-12-14 Daily Short: update recipe queue
+- main — cca63ac 2026-12-15 Daily Short: update recipe queue
 
 **Recent workflow runs:**
 
+- 2026-12-15T12:59 Daily Short (main) — success
+- 2026-12-15T07:08 Daily Short (main) — success
 - 2026-12-14T13:13 Daily Short (main) — success
 - 2026-12-14T09:33 Tests (main) — success
 - 2026-12-14T09:24 Make test video (sound3) — success
