@@ -1,0 +1,9 @@
+{
+  "concept": "gate_maze",
+  "seed": 215724,
+  "duration_s": 34,
+  "palette": "toxic",
+  "gates": 0,
+  "count": 12,
+  "title": "Math Race: Same Gates, Different Order"
+}
