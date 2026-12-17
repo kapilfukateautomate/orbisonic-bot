@@ -249,17 +249,27 @@ def camera(build, tl, lay):
 
 
 SOUND_KITS = ("drop", "bubble", "felt", "pluck", "hum")     # the soft kits in bot/sound.py
+FUNNY_KITS = ("boing", "cartoon", "toy", "jelly")           # the funny kits (owner, 17 Dec 2026)
+ALL_KITS = SOUND_KITS + FUNNY_KITS
 
 
 def sound_kit(recipe):
     """Owner, 17 Dec 2026: different sound effects for different videos and shapes. A recipe can
     name its kit ("sound_kit"); otherwise it comes from the pattern + seed (always the same for
-    one video, different from video to video)."""
-    if recipe.get("sound_kit") in SOUND_KITS:
+    one video, different from video to video).
+    Later that day: "use funny sound effects for these videos": the escape videos (a ball breaking
+    out of rings / shapes) always get a funny kit; every other video gets a funny kit half the
+    time and a soft one otherwise."""
+    if recipe.get("sound_kit") in ALL_KITS:
         return recipe["sound_kit"]
     import zlib
+    from . import concepts
     key = f"{recipe.get('concept', '')}:{int(recipe.get('seed', 1))}".encode()
-    return SOUND_KITS[zlib.crc32(key) % len(SOUND_KITS)]
+    h = zlib.crc32(key)
+    mod = concepts.ALL.get(recipe.get("concept"))
+    if (mod is not None and getattr(mod, "FAMILY", "") == "escapes") or (h >> 8) % 2 == 0:
+        return FUNNY_KITS[h % len(FUNNY_KITS)]
+    return SOUND_KITS[h % len(SOUND_KITS)]
 
 
 def build_seconds(recipe):

@@ -349,6 +349,14 @@ Run `git pull` there to refresh it.
   `SAFETY_MARGIN` 50 (was 400); if the sister channel really uses more, our second video waits.
   The owner's favourite test video (seed 587993, sunset, Ode to Joy, 543 rings) is queued first
   (0014, title "Ring Breaker: Every Bounce Plays A Note") with the new zoom: first in the 4:30 AM slot of 18 Dec.
+- **17 Dec 2026 (evening): owner accepted the squares ring video + the zoomed shape_cages video:
+  "add them to daily, make similar kind of videos onwards, make similar changes to the previous
+  videos, specially use FUNNY sound effects".** Done: every other daily video is an escape
+  (`recipes.choose_concept`: ring_tunnel / shape_cages / melody_escape), the ones between rotate
+  through all other patterns. 4 funny kits in `bot/sound.py` (`boing`: spring wobble, `cartoon`:
+  slide whistle + bloop, `toy`: rubber squeak + kazoo, `jelly`: wobble; all soft, <3% above
+  4 kHz: tested). Escape videos always get a funny kit; other videos a funny kit half the time
+  (`fmt.sound_kit`). color_race got the follow camera too (frames the leader's ring).
 
 ## Open items (next steps)
 

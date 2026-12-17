@@ -223,6 +223,18 @@ def test_every_kit_sounds_different():
             assert np.abs(outs[a] - outs[b]).max() > 0.2, (a, b)
 
 
+def test_escape_videos_always_get_funny_sounds_others_half():
+    from bot.sim import fmt
+    from bot import sound
+    assert set(fmt.FUNNY_KITS) <= set(sound.KIT_NAMES) and set(fmt.SOUND_KITS) <= set(sound.KIT_NAMES)
+    for name in ("ring_tunnel", "shape_cages", "melody_escape"):
+        kits = [fmt.sound_kit({"concept": name, "seed": s}) for s in range(1, 60)]
+        assert set(kits) <= set(fmt.FUNNY_KITS) and len(set(kits)) == len(fmt.FUNNY_KITS)
+    kits = [fmt.sound_kit({"concept": "koch_snowflake", "seed": s}) for s in range(1, 200)]
+    funny = sum(k in fmt.FUNNY_KITS for k in kits) / len(kits)
+    assert 0.3 < funny < 0.7 and set(kits) & set(fmt.SOUND_KITS)
+
+
 def test_videos_get_different_sound_kits():
     from bot.sim import fmt
     for name in ("koch_snowflake", "ring_tunnel", "sunflower"):

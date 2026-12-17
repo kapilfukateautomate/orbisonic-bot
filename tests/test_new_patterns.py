@@ -224,3 +224,15 @@ def test_gear_bloom_ring_and_gear_fade_out_smoothly_at_the_finale():
     assert 0 < during.walls[0].alpha < before.walls[0].alpha
 
 
+
+
+def test_every_other_video_is_an_escape(tmp_path, monkeypatch):
+    """Owner, 17 Dec 2026: the ring / shape escape videos are the favourites: every other one."""
+    monkeypatch.setattr(recipes, "QUEUE", str(tmp_path / "queue"))
+    monkeypatch.setattr(recipes, "DONE", str(tmp_path / "done"))
+    made = recipes.top_up(20, random.Random(5))
+    fams = [concepts.ALL[json.load(open(p))["concept"]].FAMILY for p in sorted(made)]
+    esc = [f == "escapes" for f in fams]
+    assert all(a != b for a, b in zip(esc, esc[1:]))              # escape, other, escape, other ...
+    others = {json.load(open(p))["concept"] for p, e in zip(sorted(made), esc) if not e}
+    assert len(others) >= 8                                         # the others still rotate

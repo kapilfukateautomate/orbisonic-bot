@@ -71,14 +71,17 @@ def build(recipe, w, h, fps):
     def frame_at(t):
         return min(eng.sample(track, t * speed), j_stop)
 
+    cam = fx.follow_zoom(cages, track.opened, speed, P)
+
     def draw(t, lay):
+        lay = fx.zoomed(lay, cam(min(t, payoff)))      # follow the leader (owner, 17 Dec 2026)
         j = frame_at(t)
         spec = FrameSpec()
         spec.walls = fx.cage_walls(cages, track.opened, track.t[j], lay, keep=True)
         ids = track.ids[j]
         spec.balls = lay.px(track.pos[j])
         spec.ball_colors = cols[ids]
-        spec.ball_radius = 15 * lay.u
+        spec.ball_radius = fx.ball_px_radius(lay, 15)
         if t >= payoff and out.any():                         # the winner: a ring of its colour
             m = np.flatnonzero(ids == winner)
             if len(m):

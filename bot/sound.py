@@ -364,6 +364,69 @@ def _hum(hz, sr=SR, length=0.9, decay=0.35):
     return (np.sin(phase) + 0.1 * np.sin(2 * phase)) * (1 - np.exp(-t / 0.02)) * np.exp(-t / decay)
 
 
+def _glide(f, sr, attack, decay, harm=0.0):
+    """A pure tone following the frequency curve f (Hz per sample), soft attack, fading out."""
+    t = np.arange(len(f)) / sr
+    phase = 2 * np.pi * np.cumsum(f) / sr
+    return (np.sin(phase) + harm * np.sin(2 * phase)) * (1 - np.exp(-t / attack)) * np.exp(-t / decay)
+
+
+def _boing(hz, sr=SR, length=0.7, decay=0.22, wobble=0.30):
+    """A cartoon spring "boing": the pitch wobbles fast and settles, rising a little."""
+    t = np.arange(int(sr * length)) / sr
+    f = hz * (1 + 0.25 * (1 - np.exp(-t / 0.08))) * (1 + wobble * np.sin(2 * np.pi * 13 * t) * np.exp(-t / 0.18))
+    return _glide(f, sr, 0.004, decay, 0.12)
+
+
+def _slide(hz, sr=SR, length=0.5, decay=0.16, up=True):
+    """A slide whistle: one smooth swoop up (or down) over a fifth and a half."""
+    t = np.arange(int(sr * length)) / sr
+    s = 1 - np.exp(-t / 0.09)
+    f = hz * (0.65 + 0.85 * s) if up else hz * (1.5 - 0.85 * s)
+    return _glide(f, sr, 0.01, decay)
+
+
+def _pop(hz, sr=SR, length=0.12, decay=0.025):
+    """A cork "pop": a very short downward blip."""
+    t = np.arange(int(sr * length)) / sr
+    f = hz * (1 + 1.2 * np.exp(-t / 0.012))
+    return _glide(f, sr, 0.004, decay)
+
+
+def _bloop(hz, sr=SR, length=0.6, decay=0.2):
+    """A cartoon "bloop": starts a little high and drops onto its note."""
+    t = np.arange(int(sr * length)) / sr
+    f = hz * (1 + 0.5 * np.exp(-t / 0.04))
+    return _glide(f, sr, 0.006, decay, 0.2)
+
+
+def _squeak(hz, sr=SR, length=0.35, decay=0.1):
+    """A rubber-toy squeak: two quick upward chirps (kept low: no shrill top)."""
+    t = np.arange(int(sr * length)) / sr
+    chirp = np.where(t < 0.09, t / 0.09, (t - 0.11) / 0.12)
+    f = hz * (1 + 0.6 * np.clip(chirp, 0, 1))
+    gate = np.where((t > 0.09) & (t < 0.11), 0.2, 1.0)
+    return _glide(f, sr, 0.004, decay, 0.15) * gate
+
+
+def _kazoo(hz, sr=SR, length=0.8, decay=0.3):
+    """A soft kazoo hum: a few harmonics (below 3.5 kHz) with a buzzy vibrato."""
+    t = np.arange(int(sr * length)) / sr
+    vib = 1 + 0.012 * np.sin(2 * np.pi * 6 * t)
+    out = np.zeros_like(t)
+    for k, a in ((1, 1.0), (2, 0.5), (3, 0.3), (4, 0.15)):
+        if k * hz < 3500:
+            out += a * np.sin(2 * np.pi * k * np.cumsum(hz * vib) / sr)
+    return out * (1 - np.exp(-t / 0.02)) * np.exp(-t / decay)
+
+
+def _jelly(hz, sr=SR, length=0.6, decay=0.2):
+    """A jelly wobble: a round tone whose loudness and pitch shake and settle."""
+    t = np.arange(int(sr * length)) / sr
+    f = hz * (1 + 0.08 * np.sin(2 * np.pi * 9 * t) * np.exp(-t / 0.25))
+    return _glide(f, sr, 0.006, decay) * (1 - 0.5 * np.sin(2 * np.pi * 9 * t) ** 2)
+
+
 # Owner, 17 Dec 2026: "use multiple sound effects for different videos and shapes". Each video
 # gets ONE kit (picked from its concept + seed, bot/sim/fmt.sound_kit): a voice for a step / ring
 # break ("step"), for a small move ("move") and for melody notes ("note"), plus the step's
@@ -379,8 +442,19 @@ KITS = {
               "note": lambda hz: _pluck(hz, length=1.4, scale=1.4), "reg": 0},
     "hum": {"step": lambda hz: _hum(hz), "move": lambda hz: _hum(hz, length=0.25, decay=0.05),
             "note": lambda hz: _hum(hz, length=1.0, decay=0.45), "reg": -12},
+    # Owner, 17 Dec 2026 (after the ring / shape escape videos): "use FUNNY sound effects".
+    # Cartoon sounds, still soft and low: no bells, glass, ticks or shrill squeals.
+    "boing": {"step": lambda hz: _boing(hz), "move": lambda hz: _pop(hz),
+              "note": lambda hz: _boing(hz, length=0.6, decay=0.2, wobble=0.06), "reg": -7},
+    "cartoon": {"step": lambda hz: _slide(hz), "move": lambda hz: _pop(hz, decay=0.02),
+                "note": lambda hz: _bloop(hz), "reg": -5},
+    "toy": {"step": lambda hz: _squeak(hz), "move": lambda hz: _pop(hz),
+            "note": lambda hz: _kazoo(hz), "reg": -5},
+    "jelly": {"step": lambda hz: _jelly(hz), "move": lambda hz: _bloop(hz, length=0.2, decay=0.04),
+              "note": lambda hz: _jelly(hz, length=0.7, decay=0.25), "reg": -5},
 }
 KIT_NAMES = tuple(KITS)
+FUNNY_KITS = ("boing", "cartoon", "toy", "jelly")
 
 
 @lru_cache(maxsize=512)

@@ -72,11 +72,18 @@ def fingerprint(recipe):
     return json.dumps([recipe.get("concept"), recipe.get("palette", "glacier"), parts], sort_keys=True)
 
 
+ESCAPES = "escapes"      # owner, 17 Dec 2026: "make similar kind of videos onwards"
+
+
 def choose_concept(rng, recent):
-    """Never the same FAMILY twice in a row; within the rest, the concept used least recently."""
+    """Never the same FAMILY twice in a row; within the rest, the concept used least recently.
+    Every other video is an escape (a ball breaking out of rings / shapes: the owner's favourite),
+    the ones in between rotate through all the other patterns."""
     names = list(concepts.ACTIVE)
     last = concepts.ALL.get(recent[-1]) if recent else None
     pool = [n for n in names if not last or concepts.ALL[n].FAMILY != last.FAMILY] or names
+    if last is not None and last.FAMILY != ESCAPES:
+        pool = [n for n in pool if concepts.ALL[n].FAMILY == ESCAPES] or pool
 
     def last_used(name):
         return max((i for i, c in enumerate(recent) if c == name), default=-1)
