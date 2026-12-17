@@ -56,14 +56,17 @@ def build(recipe, w, h, fps):
     payoff = min(P - 0.05, (t_out if t_out < math.inf else track.done) / speed)
     hits = [hh for hh in hits if hh[0] <= payoff]
 
+    cam = fx.follow_zoom(cages, track.opened, speed, P)
+
     def draw(t, lay):
+        lay = fx.zoomed(lay, cam(t))                                 # follow camera (owner, 17 Dec)
         ts = t * speed
         spec = FrameSpec()
         spec.walls = fx.cage_walls(cages, track.opened, ts, lay)    # the last ring fades away
         pos, _ = eng.at(track, min(ts, t_stop))                      # the ball stops just outside
         spec.balls = lay.px(pos)
         spec.ball_colors = np.ones((len(pos), 3))
-        spec.ball_radius = 13 * lay.u
+        spec.ball_radius = fx.ball_px_radius(lay, 13)
         if t >= payoff and t_out < math.inf and len(pos):
             spec.walls.append(fx.winner_ring(spec.balls[0], (1.0, 1.0, 1.0), t - payoff, lay))
         return spec

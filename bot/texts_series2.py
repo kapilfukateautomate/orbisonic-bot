@@ -56,9 +56,9 @@ S2_TITLES = {
     "langtons_ant": ["Langton's Ant: Chaos, Then A Highway",
                      "Langton's Ant: {final:,} Steps Of One Rule",
                      "One Ant, One Rule: Chaos To Order"],
-    "ring_tunnel": ["One Ball vs {final:,} Rings: Guess The Tune",
-                    "{final:,} Rings, One Ball, One Hidden Song",
-                    "Ring Breaker: Every Bounce Plays A Note"],
+    "ring_tunnel": ["One Ball vs {final:,} {shapes}: Guess The Tune",
+                    "{final:,} {shapes}, One Ball, One Hidden Song",
+                    "{shape} Breaker: Every Bounce Plays A Note"],
 }
 
 S2_DESCRIPTIONS = {
@@ -140,8 +140,8 @@ S2_DESCRIPTIONS = {
         "grid it makes chaos for about 10,000 steps, then builds a 'highway' that repeats every 104 "
         "steps forever. Other colour rules make other shapes."),
     "ring_tunnel": (
-        "Headphones on. One ball starts in the smallest of hundreds of thin rings, each with one "
-        "turning gap. It bounces without losing energy, and every bounce plays the next note of a "
+        "Headphones on. One ball starts in the smallest of hundreds of thin rings (circles or "
+        "polygons), each with one turning gap. It bounces without losing energy, and every bounce plays the next note of a "
         "public-domain tune. When it fits through a gap, that ring breaks. Where the gaps happen to "
         "line up it smashes many rings in a row; where they do not, it is trapped for a while. "
         "Did you name the tune before it broke out?"),

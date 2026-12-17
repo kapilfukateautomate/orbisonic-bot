@@ -334,6 +334,21 @@ Run `git pull` there to refresh it.
   breaks (guess-the-tune). NOT in `ACTIVE` until the owner approves its test video. Owner also
   said shape_cages "lacks too much" (bad start, ring too big, no zoom): fix after ring_tunnel
   feedback.
+- **17 Dec 2026 (later): owner on the ring_tunnel test video: "completely awesome, add this type
+  of videos in daily uploads"; "more of this type with different shapes, the ball must escape";
+  "improve the zoom in and zoom out"; "upload 2 videos daily, 2 PM and 4-5 AM".** Done:
+  `ring_tunnel` in `ACTIVE`; `shape` = circles (2/7), triangles, squares, pentagons, hexagons,
+  octagons (exact polygon bounces, each polygon twisted a little more than the one inside it,
+  always inside the next one: tested); titles say the shape (`text_fields`). Camera: while the
+  ball is trapped it slowly pushes IN (up to 1.35x), every break pulls it back OUT, after the last
+  ring it pulls far back to show the ball flying out. melody_escape + shape_cages now have the
+  same follow camera (`_cagefx.follow_zoom`: close on the small inner cage at the start, eases
+  out as cages open, push-in while trapped). Two slots a day: 4:30 AM + 2:00 PM IST
+  (`schedule.SLOTS`), three scheduled runs (11 AM, 5 PM, 11 PM IST), each fills the earliest
+  empty slot. Quota: 2 x 1,670 + the sister channel's 6,600 reservation fits only with
+  `SAFETY_MARGIN` 50 (was 400); if the sister channel really uses more, our second video waits.
+  The owner's favourite test video (seed 587993, sunset, Ode to Joy, 543 rings) is queued first
+  (0014) with the new zoom: first in the 4:30 AM slot of 18 Dec.
 
 ## Open items (next steps)
 

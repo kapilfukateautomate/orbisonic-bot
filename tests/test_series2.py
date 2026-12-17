@@ -15,6 +15,7 @@ APPROVED = {"pythagoras_tree", "doubling_race",     # owner approved their test 
             "dragon_fold", "koch_snowflake", "color_race", "melody_escape", "shape_cages",
             "polygon_flips", "caustic_cup", "gate_maze", "hilbert_line",
             "sierpinski_carpet"}                    # owner: "start the daily cycle with these" (12 Dec)
+APPROVED |= {"ring_tunnel"}                  # owner, 17 Dec 2026: "completely awesome, add to daily"
 
 
 def test_approved_series2_patterns_are_in_the_daily_list():

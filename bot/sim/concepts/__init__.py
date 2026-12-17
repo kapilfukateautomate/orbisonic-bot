@@ -32,7 +32,9 @@ ACTIVE = ["sunflower", "billiards", "lorenz", "harmonograph",
           "pythagoras_tree", "doubling_race",
           # owner approved these test videos and started them in the daily cycle (12 Dec 2026)
           "dragon_fold", "koch_snowflake", "color_race", "melody_escape", "shape_cages",
-          "polygon_flips", "caustic_cup", "gate_maze", "hilbert_line", "sierpinski_carpet"]
+          "polygon_flips", "caustic_cup", "gate_maze", "hilbert_line", "sierpinski_carpet",
+          # owner, 17 Dec 2026: "completely awesome, add this type of videos in daily uploads"
+          "ring_tunnel"]
 FAMILIES = sorted({m.FAMILY for m in ALL.values()})
 
 

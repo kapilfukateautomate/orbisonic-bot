@@ -1,5 +1,6 @@
-"""When each Orbisonic video goes public: one slot a day, 2:00 PM India time (owner, 9 Dec 2026;
-was 6:30 PM). the sister channel uses 1 PM and 8 PM India time.
+"""When each Orbisonic video goes public: TWO slots a day, 4:30 AM and 2:00 PM India time (owner,
+17 Dec 2026: "upload 2 videos daily, one at 2 pm and one at 4-5 am early morning"; 2 PM since
+9 Dec). the sister channel uses 1 PM and 8 PM India time.
 
 Videos are made a DAY AHEAD: GitHub sometimes starts scheduled runs late or skips them, but
 YouTube publishes a scheduled video at the exact minute. A scheduled run (PUBLISH_SLOT=ahead)
@@ -11,7 +12,7 @@ Runs started by hand ("Run workflow") have no slot: their video is public immedi
 import datetime as dt
 from zoneinfo import ZoneInfo
 
-SLOTS = {"ist1400": ("Asia/Kolkata", 14, 0)}
+SLOTS = {"ist0430": ("Asia/Kolkata", 4, 30), "ist1400": ("Asia/Kolkata", 14, 0)}
 AHEAD = "ahead"
 MIN_LEAD = dt.timedelta(minutes=10)     # YouTube needs the publish time to be in the future
 LOOKAHEAD = dt.timedelta(hours=24)      # "ahead" runs fill empty slots up to 1 day away

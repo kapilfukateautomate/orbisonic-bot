@@ -37,7 +37,7 @@ def test_titles_fit_and_are_our_own(name):
 
 def test_quota_keeps_room_for_the_sister_channel():
     log = quota.SharedLog({"day": quota.today(), "units": 0, "bot_videos": 0, "entries": []})
-    assert log.can_upload()[0]                      # 10,000 - 400 - 6,600 = 3,000 spare
+    assert log.can_upload()[0]                      # 10,000 - 50 - 6,600 = 3,350 spare
     log = quota.SharedLog({"day": quota.today(), "units": 2000, "bot_videos": 0, "entries": []})
     ok, why = log.can_upload()
     assert not ok and "the sister channel" in why
@@ -53,8 +53,22 @@ def test_quota_stale_day_starts_fresh_and_counts_our_uploads():
     assert log.orbisonic_videos() == 2 and not log.can_upload()[0]
 
 
-def test_schedule_books_2pm_india_once():
+def test_schedule_books_2pm_then_430am_india():
     now = dt.datetime(2026, 12, 4, 5, 30, tzinfo=dt.timezone.utc)      # 11:00 IST
     slot = schedule.next_free_slot([], now)
     assert slot == dt.datetime(2026, 12, 4, 8, 30, tzinfo=dt.timezone.utc)   # 2:00 PM IST
-    assert schedule.next_free_slot([slot], now) is None
+    second = schedule.next_free_slot([slot], now)
+    assert second == dt.datetime(2026, 12, 4, 23, 0, tzinfo=dt.timezone.utc)  # 4:30 AM IST next day
+    assert schedule.next_free_slot([slot, second], now) is None
+
+
+def test_two_orbisonic_videos_fit_next_to_the_sister_channels_reservation():
+    log = quota.SharedLog({"day": quota.today(), "units": 0, "bot_videos": 0, "entries": []})
+    assert log.can_upload()[0]
+    log.pending.append((quota.ORBISONIC_VIDEO_UNITS, "orbisonic: upload a"))
+    log.data["entries"] = [{"what": "orbisonic: upload a"}]
+    assert log.can_upload()[0]                      # the second one still fits
+    log.pending.append((quota.ORBISONIC_VIDEO_UNITS, "orbisonic: upload b"))
+    log.data["entries"].append({"what": "orbisonic: upload b"})
+    assert not log.can_upload()[0]                  # never a third
+    assert log.spare() >= 0                         # the sister channel's reservation is intact

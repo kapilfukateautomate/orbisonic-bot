@@ -6,7 +6,9 @@ smashes dozens of rings in a row, where they do not it is trapped for a few boun
 
 Owner, 17 Dec 2026 (after a reference Short): start small and start moving at once, the camera
 zooms OUT as rings break so the ring the ball is in always stays the same size on screen, a
-sound exactly when something happens. Our own look (the video's neon palette, our counter and
+sound exactly when something happens. Later that day: "more of this type with different shapes,
+the ball must escape": `shape` = circles, triangles, squares, pentagons, hexagons or octagons
+(slowly twisting stacks), and every video ends with the ball out of the last one. Our own look (the video's neon palette, our counter and
 words), our own sounds and only public-domain tunes: never the reference's song or style.
 """
 
@@ -24,30 +26,48 @@ NAME = "ring_tunnel"
 FAMILY = "escapes"
 FORMAT = "event"
 DURATION = 40
-FINGERPRINT = ["tune", "variant"]
+FINGERPRINT = ["tune", "shape", "variant"]
+SHAPES = (0, 0, 3, 4, 5, 6, 8)      # 0 = circles (twice as likely: the owner's favourite)
+SHAPE_WORDS = {0: ("ring", "rings"), 3: ("triangle", "triangles"), 4: ("square", "squares"),
+               5: ("pentagon", "pentagons"), 6: ("hexagon", "hexagons"), 8: ("octagon", "octagons")}
 POOL = 4000             # rings simulated; the video keeps the ones broken in time
 MIN_RINGS = 350
 FIRST_BREAK_MAX = 3.0   # the first ring must break within the first 3 s (a lively start)
 MAX_STUCK = 5.0         # never trapped longer than this
 END_GAP = 0.9           # the last ring breaks this long before the play ends
 CAM_TAU = 0.16          # camera smoothing (s): zooms out right behind the breaks
-RING_K = 160            # points per ring outline
+PUSH_IN = 0.30          # trapped: the camera eases in up to e**0.3 = 1.35x closer ...
+PUSH_TAU = 1.4          # ... over about this many seconds
+END_OUT = 1.6           # after the last ring: pull back this fast (log zoom per second) ...
+END_OUT_MAX = 1.2       # ... up to e**1.2 = 3.3x further out
+RING_K = 240            # points per ring outline
 SPARK_S = 0.7           # sparks of a broken ring live this long
 RIPPLE_S = 0.55         # the wave from a bounce
 
 
 def random_params(rng):
-    return {"tune": str(rng.choice(sorted(melodies.TUNES))), "variant": int(rng.integers(0, 1000))}
+    return {"tune": str(rng.choice(sorted(melodies.TUNES))), "shape": int(rng.choice(SHAPES)),
+            "variant": int(rng.integers(0, 1000))}
+
+
+def words(recipe):
+    return SHAPE_WORDS[int(recipe.get("shape", 0))]
+
+
+def text_fields(recipe):
+    """Extra words for the titles: {shape} / {shapes} (capitalised)."""
+    one, many = words(recipe)
+    return {"shape": one.capitalize(), "shapes": many.capitalize()}
 
 
 @lru_cache(maxsize=16)
-def _plan(seed, variant, P):
+def _plan(seed, variant, P, sides=0):
     """Try set-ups (fixed by the seed) until one is lively from the start, never stuck too long and
     breaks many rings. Returns the trimmed run (its last ring breaks just before the play ends)."""
     best, best_score = None, -math.inf
     for attempt in range(24):
         rng = np.random.default_rng([seed, variant, attempt])
-        field = rf.make_field(rng, POOL)
+        field = rf.make_field(rng, POOL, sides)
         r = rf.run(field, P - END_GAP, angle0=float(rng.uniform(0, 2 * np.pi)))
         n = len(r.break_t)
         if n < 2:
@@ -68,7 +88,8 @@ def _plan(seed, variant, P):
 
 def _run(recipe):
     P = fmt_event.play_seconds(recipe)
-    return _plan(int(recipe.get("seed", 1)), int(recipe.get("variant", 0)), round(P, 3))
+    return _plan(int(recipe.get("seed", 1)), int(recipe.get("variant", 0)), round(P, 3),
+                 int(recipe.get("shape", 0)))
 
 
 def final_count(recipe):
@@ -81,7 +102,14 @@ def _camera(r, P, lay):
     dt = 1 / 120
     ts = np.arange(0, P + 1.0, dt)
     k = np.searchsorted(r.break_t, ts, side="right")
-    target = k * math.log(r.field.g)
+    # owner, 17 Dec 2026: "improve the zoom in and zoom out": while the ball is trapped the camera
+    # slowly PUSHES IN on its ring (tension); every break pulls it back out right behind the ball;
+    # after the last ring it pulls far back so the ball is seen flying out of everything.
+    last = np.where(k > 0, r.break_t[np.maximum(k - 1, 0)], 0.0)
+    push = PUSH_IN * (1 - np.exp(-(ts - last) / PUSH_TAU))
+    end = float(r.break_t[-1])
+    away = np.clip(ts - end, 0, None) * END_OUT
+    target = k * math.log(r.field.g) - push + np.minimum(away, END_OUT_MAX)
     smooth = np.empty_like(target)
     a = 1 - math.exp(-dt / CAM_TAU)
     acc = target[0]
@@ -123,7 +151,8 @@ def build(recipe, w, h, fps):
         rad = np.exp(idx * lg) * s
         gap = f.gap(idx, t)
         arc = np.linspace(0, 1, RING_K)[None, :] * (2 * np.pi - 2 * f.hw) + (gap + f.hw)[:, None]
-        pts = np.stack([cx + rad[:, None] * np.cos(arc), cy - rad[:, None] * np.sin(arc)], -1)
+        rr = f.edge_r(idx[:, None], arc) * s if f.sides else rad[:, None]
+        pts = np.stack([cx + rr * np.cos(arc), cy - rr * np.sin(arc)], -1)
         out = []
         cur = s * math.exp(k * lg)
         groups = np.array_split(np.arange(len(idx)), min(len(idx), 18))
@@ -208,7 +237,7 @@ def build(recipe, w, h, fps):
 
     def counter(t):
         k = r.ring_at(t)
-        return "all rings broken!" if k >= N else f"{k:,} broken · {N - k:,} to go"
+        return f"all {words(recipe)[1]} broken!" if k >= N else f"{k:,} broken · {N - k:,} to go"
 
     hits = []
     for i, tb in enumerate(r.bounce_t):
@@ -217,8 +246,9 @@ def build(recipe, w, h, fps):
         x_rel = float(np.clip(0.5 + 0.5 * r.bounce_p[i][0] / math.exp(r.bounce_ring[i] * lg), 0, 1))
         hits.append((float(tb), melodies.pitch01(tune, i), x_rel, 1.0,
                      melodies.semis_g3(melodies.note(tune, i))))
+    many = words(recipe)[1]
     show = fmt_event.Show(
-        question=f"{N:,} rings. Every bounce is one note. The tune?",
+        question=f"{N:,} {many}. Every bounce is one note. The tune?",
         draw=draw, counter=counter, hits=hits, payoff=payoff,
         chimes=[float(x) for x in r.break_t],               # a soft pop at every ring it breaks
         answer=f"Out of all {N:,}! The tune: {melodies.TUNES[tune]['name']}",

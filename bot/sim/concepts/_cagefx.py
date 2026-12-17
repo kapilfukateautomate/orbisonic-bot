@@ -2,6 +2,7 @@
 run the cages engine, fit it to the play time, draw the cages and the balls."""
 
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -102,3 +103,58 @@ def ball_colors(n, palette_cols=None):
     if palette_cols is not None:
         return np.asarray(palette_cols, float)
     return np.tile(np.array(theme.gradient(0.95))[None], (n, 1))
+
+
+# Follow camera (owner, 17 Dec 2026: "zoom in and zoom out according to the circles and the ball"):
+# start close on the small inner cage with the ball, then ease out each time a cage opens, so the
+# cage the ball is in always fills about the same part of the screen; after the escape it pulls
+# back a little more to show the ball outside.
+CAM_FIT = 0.55          # the ball's cage radius on screen, as a share of the normal scale
+CAM_TAU = 0.35          # seconds the camera takes to follow a change (smooth, no jumps)
+CAM_OUT = 0.86          # zoom after the last cage opened (everything + the ball in view)
+CAM_MAX = 5.0           # never closer than this
+CAM_PUSH = 1.25         # trapped for a while: up to 25% closer (tension), released when it escapes
+
+
+@dataclass
+class Zoomed(fmt_event.Layout):
+    """The event layout seen through the follow camera: the same centre, `zoom` times bigger."""
+    zoom: float = 1.0
+
+    @property
+    def scale(self):
+        return super().scale * self.zoom
+
+
+def follow_zoom(cage_list, opened, speed, P):
+    """zoom(t) for play time t: the cage the ball is in fills CAM_FIT of the normal scale."""
+    n = len(cage_list)
+    rad = [c.radius for c in cage_list]
+    dt = 1 / 120
+    ts = np.arange(0.0, P + 1.0, dt)
+    done = sorted(o / speed for o in opened if o < math.inf)
+    k = np.searchsorted(done, ts, side="right")
+    target = np.array([CAM_OUT if j >= n else min(CAM_MAX, max(CAM_OUT, CAM_FIT / rad[j])) for j in k])
+    # trapped in a cage: ease in on it (up to CAM_PUSH x); a cage opening pulls the camera back out
+    last = np.array([done[j - 1] if j > 0 else 0.0 for j in k])
+    push = np.where(k < n, 1 + (CAM_PUSH - 1) * (1 - np.exp(-(ts - last) / 2.0)), 1.0)
+    target = np.minimum(CAM_MAX, target * push)
+    a = 1 - math.exp(-dt / CAM_TAU)
+    z = np.empty_like(target)
+    acc = math.log(target[0])
+    for i, x in enumerate(np.log(target)):       # ease in log space: zooming feels even
+        acc += (x - acc) * a
+        z[i] = math.exp(acc)
+
+    def at(t):
+        return float(np.interp(t, ts, z))
+    return at
+
+
+def zoomed(lay, zoom):
+    return Zoomed(lay.w, lay.h, zoom)
+
+
+def ball_px_radius(lay, base_u):
+    """The ball drawn at its true size when the camera is close, never smaller than base_u."""
+    return max(base_u * lay.u, 0.018 * lay.scale)

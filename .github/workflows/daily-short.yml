@@ -1,6 +1,6 @@
-# One Orbisonic Short a day, made a day ahead and scheduled to go public at 2:00 PM India time
-# (bot/schedule.py). Two scheduled tries a day: the second only works if the first one did
-# not fill the slot (GitHub sometimes starts runs late or skips them).
+# Two Orbisonic Shorts a day (owner, 17 Dec 2026), scheduled to go public at 4:30 AM and 2:00 PM
+# India time (bot/schedule.py). Each scheduled run fills the earliest empty slot of the next
+# 24 hours (one video per run); three runs a day so a late or skipped run is caught up.
 #
 # SAFETY SWITCH: the scheduled runs do nothing until the repo variable UPLOAD_ENABLED is
 # "true" (Settings → Secrets and variables → Actions → Variables). See SETUP.md.
@@ -9,15 +9,16 @@ name: Daily Short
 
 on:
   schedule:
-    - cron: "30 5 * * *"      # 11:00 AM India time (books today's 2:00 PM)
-    - cron: "30 11 * * *"     # 5:00 PM India time (books tomorrow's 2:00 PM: a day ahead)
+    - cron: "30 5 * * *"      # 11:00 AM India time (books today's 2:00 PM if still empty)
+    - cron: "30 11 * * *"     # 5:00 PM India time (books tomorrow's 4:30 AM)
+    - cron: "30 17 * * *"     # 11:00 PM India time (books tomorrow's 2:00 PM)
   workflow_dispatch:
     inputs:
       when:
         description: "When should the video go public?"
         type: choice
-        options: [next 2:00 PM India time, right now]
-        default: next 2:00 PM India time
+        options: [next empty slot (4:30 AM / 2:00 PM India time), right now]
+        default: next empty slot (4:30 AM / 2:00 PM India time)
 
 permissions:
   contents: write

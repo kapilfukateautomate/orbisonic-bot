@@ -27,10 +27,10 @@ def test_hashtags_live_in_the_description_shorts_first_3_to_5():
         assert parts[0] == "#shorts" and 3 <= len(parts) <= 5
 
 
-def test_one_slot_a_day_at_2pm_india_time():
+def test_two_slots_a_day_430am_and_2pm_india_time():
     start = dt.datetime(2026, 12, 9, 0, 0, tzinfo=dt.timezone.utc)
     slots = schedule.slot_times(start, start + dt.timedelta(days=3))
-    assert len(slots) == 3
-    for s in slots:
-        ist = s.astimezone(ZoneInfo("Asia/Kolkata"))
-        assert (ist.hour, ist.minute) == (14, 0)
+    assert len(slots) == 6
+    times = sorted({(s.astimezone(ZoneInfo("Asia/Kolkata")).hour, s.astimezone(ZoneInfo("Asia/Kolkata")).minute)
+                    for s in slots})
+    assert times == [(4, 30), (14, 0)]

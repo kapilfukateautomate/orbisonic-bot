@@ -27,7 +27,10 @@ from . import drive
 LOG_NAME = "quota-log.json"
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")
 DAILY_UNITS = 10_000
-SAFETY_MARGIN = 400
+# Two Orbisonic videos a day (owner, 17 Dec 2026) need 2 x 1,670 units next to the sister
+# channel's full reservation (6,600): 10,000 - 6,600 - 3,340 = 60 left, so the margin is 50. The
+# sister channel's reservation is never touched; if its real use is higher, our second video waits.
+SAFETY_MARGIN = 50
 # the sister channel's reservation (copied from its bot/quota.py: 3 videos x 2,200 units).
 CB_BOT_VIDEOS_PER_DAY = 3
 CB_BOT_VIDEO_UNITS = 2200

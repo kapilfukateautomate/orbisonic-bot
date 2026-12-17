@@ -11,6 +11,12 @@ Gap angles drift slowly from ring to ring (a smooth wave) and every ring turns a
 so where neighbouring gaps line up the ball smashes dozens of rings in one streak, and where they
 do not it is trapped for a few bounces. Everything is exact event-to-event geometry (no time
 steps), so the same seed always gives the same run.
+
+Shapes (owner, 17 Dec 2026: "more of this type with different shapes, the ball must escape"):
+sides = 0 is a circle; sides >= 3 makes every ring a regular polygon (circumradius g**i), each one
+turned `twist` more than the one inside it, so the stack forms a slow spiral. The ball bounces
+off the flat sides exactly (mirror on the side's normal); the gap is the same turning angle
+sector as for circles. twist is kept small enough that every polygon sits inside the next one.
 """
 
 import math
@@ -30,6 +36,21 @@ class Field:
     omega: float        # how fast every gap turns (rad/s)
     break_dt: float     # seconds to punch through one ring
     phase: np.ndarray   # each ring's gap angle at t = 0
+    sides: int = 0      # 0 = circles, else regular polygons
+    twist: float = 0.0  # polygon i is turned twist * i
+
+    def rot(self, i):
+        return np.asarray(i, float) * self.twist
+
+    def edge_r(self, i, ang):
+        """Distance from the centre to ring i's outline in direction ang (world units)."""
+        R = self.radius(i)
+        ang = np.asarray(ang, float)
+        if not self.sides:
+            return R * np.ones_like(ang)
+        sec = 2 * np.pi / self.sides
+        rel = (ang - self.rot(i) - sec / 2) % sec - sec / 2
+        return R * math.cos(math.pi / self.sides) / np.cos(rel)
 
     def radius(self, i):
         return np.exp(np.asarray(i, float) * math.log(self.g))
@@ -61,8 +82,20 @@ class Run:
         return self.key_p[i] + (self.key_p[i + 1] - self.key_p[i]) * s
 
 
-def make_field(rng, n):
-    """A random but smooth gap pattern for n rings."""
+SAFE_TWIST = 0.6       # share of the largest twist that still keeps polygon i inside i+1
+
+
+def max_twist(g, sides):
+    """Largest turn between neighbouring polygons so that polygon i stays inside polygon i+1."""
+    if not sides:
+        return 0.0
+    h = math.pi / sides
+    # inner vertex is h - twist off the outer's side normal: needs g cos h / cos(h - twist) >= 1
+    return max(0.0, h - math.acos(min(1.0, g * math.cos(h))))
+
+
+def make_field(rng, n, sides=0):
+    """A random but smooth gap pattern for n rings (circles, or polygons with `sides`)."""
     g = float(rng.choice([1.008, 1.010, 1.012]))
     hw = float(rng.uniform(0.34, 0.46))
     omega = float(rng.choice([-1, 1]) * rng.uniform(0.45, 0.85))
@@ -74,7 +107,30 @@ def make_field(rng, n):
              + 0.006 * np.sin(2 * np.pi * i / lam2 + rng.uniform(0, 6.3))
              + rng.normal(0, 0.0015, n))
     phase = rng.uniform(0, 2 * np.pi) + np.cumsum(slope)
-    return Field(g, hw, omega, break_dt, phase)
+    twist = float(rng.choice([-1, 1]) * SAFE_TWIST * max_twist(g, sides)) if sides else 0.0
+    return Field(g, hw, omega, break_dt, phase, int(sides), twist)
+
+
+def _hit(field, k, p, u):
+    """Where the ball (centre p, heading u) next touches ring k's inside: (distance, wall normal)."""
+    Rk = math.exp(k * math.log(field.g))
+    if not field.sides:
+        R = Rk * (1 - BALL)
+        d = float(p @ u)
+        c = float(p @ p) - R * R
+        s = -d + math.sqrt(max(0.0, d * d - c))
+        q = p + u * s
+        return s, q / math.hypot(q[0], q[1])
+    m = field.sides
+    A = Rk * (math.cos(math.pi / m) - BALL)              # the sides, moved in by the ball's radius
+    phi = float(field.rot(k)) + (2 * np.arange(m) + 1) * math.pi / m
+    nrm = np.stack([np.cos(phi), np.sin(phi)], 1)
+    un = nrm @ u
+    pn = nrm @ p
+    safe = np.where(un > 1e-12, un, 1.0)
+    dist = np.where(un > 1e-12, (A - pn) / safe, np.inf)
+    j = int(np.argmin(dist))
+    return max(0.0, float(dist[j])), nrm[j]
 
 
 def _wrap(a):
@@ -94,11 +150,8 @@ def run(field, t_max, angle0=0.0):
         if t >= t_max or k >= n:
             break
         Rk = math.exp(k * lg)
-        R = Rk * (1 - BALL)
         v = SPEED * Rk
-        d = float(p @ u)
-        c = float(p @ p) - R * R
-        s = -d + math.sqrt(max(0.0, d * d - c))
+        s, nrm = _hit(field, k, p, u)
         if s < 1e-12 * Rk:                                   # touching already: nudge along
             s = 1e-9 * Rk
         th = t + s / v
@@ -115,7 +168,6 @@ def run(field, t_max, angle0=0.0):
             key_p.append(q.copy())
             p, k = q, k + 1
         else:                                                # mirror bounce
-            nrm = q / math.hypot(q[0], q[1])
             u = u - 2 * float(u @ nrm) * nrm
             bo_t.append(th)
             bo_p.append(q.copy())
@@ -136,7 +188,7 @@ def run(field, t_max, angle0=0.0):
 def trim(r, n):
     """Keep only the first n rings: the ball breaks the last one, then flies free."""
     f = r.field
-    field = Field(f.g, f.hw, f.omega, f.break_dt, f.phase[:n])
+    field = Field(f.g, f.hw, f.omega, f.break_dt, f.phase[:n], f.sides, f.twist)
     t_last = float(r.break_t[n - 1])
     keep = r.key_t <= t_last + f.break_dt + 1e-9
     key_t, key_p = list(r.key_t[keep]), list(r.key_p[keep])

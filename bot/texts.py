@@ -254,7 +254,8 @@ CONCEPT_HASHTAGS.update(S2_HASHTAGS)
 
 def _fill(pattern, recipe):
     mod = concepts.get(recipe["concept"])
-    return pattern.format(final=mod.final_count(recipe))
+    extra = mod.text_fields(recipe) if hasattr(mod, "text_fields") else {}
+    return pattern.format(final=mod.final_count(recipe), **extra)
 
 
 def make_title(recipe, rng=None):
