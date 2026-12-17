@@ -428,7 +428,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-17 13:40 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-17 13:50 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -468,19 +468,20 @@ _Refreshed automatically 2026-12-17 13:40 UTC. Do not edit this part by hand._
 
 **Branches:**
 
-- main — bc987c6 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
+- funny — 1 commits not on main — ca12c2b 2026-12-17 Funny sound kits (escapes always, others half), every other video an escape, follow camera for color_race
+- main — b10d6f3 2026-12-17 Update MEMORY.md (auto)
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 
 **Recent workflow runs:**
 
-- 2026-12-17T13:40 Tests (main) — 
+- 2026-12-17T13:50 Make test video (funny) — 
+- 2026-12-17T13:49 Make test video (funny) — 
+- 2026-12-17T13:49 Tests (funny) — 
+- 2026-12-17T13:40 Tests (main) — success
 - 2026-12-17T13:31 Tests (ringtunnel) — success
 - 2026-12-17T13:25 Make test video (ringtunnel) — success
 - 2026-12-17T13:25 Make test video (ringtunnel) — success
 - 2026-12-17T13:25 Tests (ringtunnel) — success
 - 2026-12-17T12:59 Make test video (ringtunnel) — success
 - 2026-12-17T12:59 Tests (ringtunnel) — success
-- 2026-12-17T12:05 Daily Short (main) — success
-- 2026-12-17T06:03 Daily Short (main) — success
-- 2026-12-16T12:12 Daily Short (main) — success
 <!-- AUTO:END -->
