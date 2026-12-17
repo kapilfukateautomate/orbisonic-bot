@@ -11,8 +11,8 @@ from bot.sim import concepts
 def test_recipes_rotate_concepts(tmp_path, monkeypatch):
     monkeypatch.setattr(recipes, "QUEUE", str(tmp_path / "queue"))
     monkeypatch.setattr(recipes, "DONE", str(tmp_path / "done"))
-    made = recipes.top_up(40, random.Random(3))          # 26 daily patterns: room to use them all
-    assert len(made) == 40
+    made = recipes.top_up(60, random.Random(3))          # every other one an escape: 30 for the other 24
+    assert len(made) == 60
     names = [json.load(open(p))["concept"] for p in sorted(made)]
     assert all(a != b for a, b in zip(names, names[1:]))
     assert set(names) == set(concepts.ACTIVE)
