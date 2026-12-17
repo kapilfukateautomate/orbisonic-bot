@@ -100,7 +100,8 @@ def test_melody_ball_gets_out_of_every_ring_and_stays_on_screen(seed):
     x, y = end.balls[0]
     assert 0 <= x < W and 0 <= y < H                                 # still on screen
     lay = fmt_event.Layout(W, H)
-    assert np.hypot(x - lay.cx, y - lay.cy) > 0.98 * lay.scale       # outside the last ring
+    from bot.sim.concepts import _cagefx as fx                       # the follow camera ends at CAM_OUT
+    assert np.hypot(x - lay.cx, y - lay.cy) > 0.98 * lay.scale * fx.CAM_OUT   # outside the last ring
 
 
 @pytest.mark.parametrize("name", sorted(concepts.SERIES2))

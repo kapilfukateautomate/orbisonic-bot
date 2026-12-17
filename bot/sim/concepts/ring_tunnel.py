@@ -83,7 +83,8 @@ def _plan(seed, variant, P, sides=0):
             best, best_score = r, score
         if ok:
             break
-    return rf.trim(best, len(best.break_t))
+    n = int(np.searchsorted(best.break_t, P - END_GAP, side="right"))   # an event may overshoot t_max
+    return rf.trim(best, max(1, n))
 
 
 def _run(recipe):

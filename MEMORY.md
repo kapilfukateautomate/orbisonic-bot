@@ -348,7 +348,7 @@ Run `git pull` there to refresh it.
   empty slot. Quota: 2 x 1,670 + the sister channel's 6,600 reservation fits only with
   `SAFETY_MARGIN` 50 (was 400); if the sister channel really uses more, our second video waits.
   The owner's favourite test video (seed 587993, sunset, Ode to Joy, 543 rings) is queued first
-  (0014) with the new zoom: first in the 4:30 AM slot of 18 Dec.
+  (0014, title "Ring Breaker: Every Bounce Plays A Note") with the new zoom: first in the 4:30 AM slot of 18 Dec.
 
 ## Open items (next steps)
 
