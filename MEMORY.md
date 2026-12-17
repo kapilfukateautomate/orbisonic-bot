@@ -428,20 +428,21 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-17 13:31 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-17 13:40 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
-- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
-- **All concepts in code** (34): billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum, doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph, hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle, pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot, ulam_primes
+- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
+- **All concepts in code** (35): billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum, doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph, hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle, pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, ring_tunnel, shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot, ulam_primes
 
 **Queue (next videos, in order):**
 
-- 0014_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
-- 0015_koch_snowflake — koch_snowflake — Koch Snowflake: 196,608 Sides From A Triangle
-- 0016_billiards — billiards — Why A Table's Shape Creates Chaos
-- 0017_chladni — chladni — Sound Turns Sand Into This Pattern
-- 0018_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
-- 0019_sierpinski_carpet — sierpinski_carpet — Fractal Carpet With Almost No Area
+- 0014_ring_tunnel — ring_tunnel — Ring Breaker: Every Bounce Plays A Note
+- 0015_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
+- 0016_koch_snowflake — koch_snowflake — Koch Snowflake: 196,608 Sides From A Triangle
+- 0017_billiards — billiards — Why A Table's Shape Creates Chaos
+- 0018_chladni — chladni — Sound Turns Sand Into This Pattern
+- 0019_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
+- 0020_sierpinski_carpet — sierpinski_carpet — Fractal Carpet With Almost No Area
 
 **Last uploads (recipes/done):**
 
@@ -454,32 +455,32 @@ _Refreshed automatically 2026-12-17 13:31 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- bc987c6 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
+- a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
+- dc66762 2026-12-17 Ring videos in daily with 6 shapes, push-in/pull-out zoom, follow camera for cage escapes, 2 uploads a day (4:30 AM + 2 PM IST)
+- 5c5c53f 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
+- 6d9791a 2026-12-17 Ring tunnel pattern, 5 soft sound kits, step sound at the start of each change
 - 866ab2d 2026-12-17 Daily Short: update recipe queue
 - f0dc0ac 2026-12-17 Daily Short: update recipe queue
 - 5ac64de 2026-12-16 Daily Short: update recipe queue
 - c4aa07a 2026-12-16 Daily Short: update recipe queue
 - cca63ac 2026-12-15 Daily Short: update recipe queue
-- df8d37d 2026-12-14 Daily Short: update recipe queue
-- 9d1fca4 2026-12-14 Merge remote-tracking branch 'origin/main' into sound3
-- cead2c9 2026-12-14 MEMORY: public repo + new soft drop sound rules (14 Dec)
-- 223e7fc 2026-12-14 Sound: soft water drops instead of glass dings/ticks, step sound in the middle of each change, no end bell (owner, 14 Dec)
-- 37ce082 2026-12-14 Daily Short: update recipe queue
 
 **Branches:**
 
-- main — 772146d 2026-12-17 Update MEMORY.md (auto)
-- ringtunnel — 4 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
+- main — bc987c6 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
+- ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 
 **Recent workflow runs:**
 
-- 2026-12-17T13:31 Tests (ringtunnel) — 
-- 2026-12-17T13:25 Make test video (ringtunnel) — 
-- 2026-12-17T13:25 Make test video (ringtunnel) — 
+- 2026-12-17T13:40 Tests (main) — 
+- 2026-12-17T13:31 Tests (ringtunnel) — success
+- 2026-12-17T13:25 Make test video (ringtunnel) — success
+- 2026-12-17T13:25 Make test video (ringtunnel) — success
 - 2026-12-17T13:25 Tests (ringtunnel) — success
 - 2026-12-17T12:59 Make test video (ringtunnel) — success
 - 2026-12-17T12:59 Tests (ringtunnel) — success
 - 2026-12-17T12:05 Daily Short (main) — success
 - 2026-12-17T06:03 Daily Short (main) — success
 - 2026-12-16T12:12 Daily Short (main) — success
-- 2026-12-16T06:01 Daily Short (main) — success
 <!-- AUTO:END -->
