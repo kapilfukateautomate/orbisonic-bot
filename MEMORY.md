@@ -428,7 +428,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-17 12:59 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-17 13:31 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
@@ -467,19 +467,19 @@ _Refreshed automatically 2026-12-17 12:59 UTC. Do not edit this part by hand._
 
 **Branches:**
 
-- main — 866ab2d 2026-12-17 Daily Short: update recipe queue
-- ringtunnel — 1 commits not on main — 6d9791a 2026-12-17 Ring tunnel pattern, 5 soft sound kits, step sound at the start of each change
+- main — 772146d 2026-12-17 Update MEMORY.md (auto)
+- ringtunnel — 4 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 
 **Recent workflow runs:**
 
-- 2026-12-17T12:59 Make test video (ringtunnel) — 
-- 2026-12-17T12:59 Tests (ringtunnel) — 
+- 2026-12-17T13:31 Tests (ringtunnel) — 
+- 2026-12-17T13:25 Make test video (ringtunnel) — 
+- 2026-12-17T13:25 Make test video (ringtunnel) — 
+- 2026-12-17T13:25 Tests (ringtunnel) — success
+- 2026-12-17T12:59 Make test video (ringtunnel) — success
+- 2026-12-17T12:59 Tests (ringtunnel) — success
 - 2026-12-17T12:05 Daily Short (main) — success
 - 2026-12-17T06:03 Daily Short (main) — success
 - 2026-12-16T12:12 Daily Short (main) — success
 - 2026-12-16T06:01 Daily Short (main) — success
-- 2026-12-15T12:59 Daily Short (main) — success
-- 2026-12-15T07:08 Daily Short (main) — success
-- 2026-12-14T13:13 Daily Short (main) — success
-- 2026-12-14T09:33 Tests (main) — success
 <!-- AUTO:END -->
