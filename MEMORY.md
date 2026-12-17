@@ -436,7 +436,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-17 13:55 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-17 14:05 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -463,6 +463,9 @@ _Refreshed automatically 2026-12-17 13:55 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 4135096 2026-12-17 Merge remote-tracking branch 'origin/main' into funny
+- 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
+- ca12c2b 2026-12-17 Funny sound kits (escapes always, others half), every other video an escape, follow camera for color_race
 - bc987c6 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
 - a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 - dc66762 2026-12-17 Ring videos in daily with 6 shapes, push-in/pull-out zoom, follow camera for cage escapes, 2 uploads a day (4:30 AM + 2 PM IST)
@@ -470,26 +473,23 @@ _Refreshed automatically 2026-12-17 13:55 UTC. Do not edit this part by hand._
 - 6d9791a 2026-12-17 Ring tunnel pattern, 5 soft sound kits, step sound at the start of each change
 - 866ab2d 2026-12-17 Daily Short: update recipe queue
 - f0dc0ac 2026-12-17 Daily Short: update recipe queue
-- 5ac64de 2026-12-16 Daily Short: update recipe queue
-- c4aa07a 2026-12-16 Daily Short: update recipe queue
-- cca63ac 2026-12-15 Daily Short: update recipe queue
 
 **Branches:**
 
-- funny — 2 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 512f637 2026-12-17 Update MEMORY.md (auto)
+- funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
+- main — 4135096 2026-12-17 Merge remote-tracking branch 'origin/main' into funny
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 
 **Recent workflow runs:**
 
-- 2026-12-17T13:55 Tests (funny) — 
-- 2026-12-17T13:50 Make test video (funny) — 
-- 2026-12-17T13:49 Make test video (funny) — 
+- 2026-12-17T14:05 Tests (main) — 
+- 2026-12-17T13:55 Tests (funny) — success
+- 2026-12-17T13:50 Make test video (funny) — success
+- 2026-12-17T13:49 Make test video (funny) — success
 - 2026-12-17T13:49 Tests (funny) — success
 - 2026-12-17T13:40 Tests (main) — success
 - 2026-12-17T13:31 Tests (ringtunnel) — success
 - 2026-12-17T13:25 Make test video (ringtunnel) — success
 - 2026-12-17T13:25 Make test video (ringtunnel) — success
 - 2026-12-17T13:25 Tests (ringtunnel) — success
-- 2026-12-17T12:59 Make test video (ringtunnel) — success
 <!-- AUTO:END -->
