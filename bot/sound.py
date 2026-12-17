@@ -39,6 +39,7 @@ reverb and a soft limiter finish the mix.
 
 import math
 import wave
+from functools import lru_cache
 
 import numpy as np
 
@@ -72,6 +73,7 @@ class Song:
         seed = int(music.get("seed", 1))
         self.seed = seed
         self.style = music.get("style", "piano")
+        self.kit = music.get("kit", "drop") if music.get("kit", "drop") in KITS else "drop"
         self.rush = float(music.get("rush", 0.0))
         self.complete = float(music.get("complete", 0.0))
         if self.style == "neon":
@@ -325,6 +327,69 @@ def _drop(hz, sr=SR, length=0.6, decay=0.16, rise=0.5, attack=0.006):
     return (np.sin(phase) + 0.15 * np.sin(2 * phase)) * env
 
 
+def _bubble(hz, sr=SR, length=0.4, decay=0.07, rise=1.1, attack=0.004):
+    """A round bubble pop: a pure tone sweeping quickly upwards, very short."""
+    t = np.arange(int(sr * length)) / sr
+    f = hz * (1 + rise * (1 - np.exp(-t / 0.018)))
+    phase = 2 * np.pi * np.cumsum(f) / sr
+    return np.sin(phase) * (1 - np.exp(-t / attack)) * np.exp(-t / decay)
+
+
+def _partials(hz, sr, length, amps, decays, attack):
+    """Soft tone from a few harmonics, each fading at its own speed; nothing above ~3.5 kHz."""
+    t = np.arange(int(sr * length)) / sr
+    out = np.zeros_like(t)
+    for k, (a, d) in enumerate(zip(amps, decays), start=1):
+        if k * hz < 3500:
+            out += a * np.sin(2 * np.pi * k * hz * t) * np.exp(-t / d)
+    return out * (1 - np.exp(-t / attack))
+
+
+def _felt(hz, sr=SR, length=1.4, scale=1.0):
+    """A felt-piano note: warm, muted, no hammer click."""
+    return _partials(hz, sr, length, (1, 0.45, 0.2, 0.1, 0.05),
+                     tuple(d * scale for d in (0.9, 0.5, 0.3, 0.2, 0.15)), 0.008)
+
+
+def _pluck(hz, sr=SR, length=1.0, scale=1.0):
+    """A soft nylon / harp pluck."""
+    return _partials(hz, sr, length, tuple(1 / k ** 1.4 for k in range(1, 8)),
+                     tuple(scale * 0.6 / k ** 0.7 for k in range(1, 8)), 0.003)
+
+
+def _hum(hz, sr=SR, length=0.9, decay=0.35):
+    """A round soft "boop" with a slow breathy attack and a little vibrato."""
+    t = np.arange(int(sr * length)) / sr
+    phase = 2 * np.pi * hz * t + 0.08 * np.sin(2 * np.pi * 5.5 * t)
+    return (np.sin(phase) + 0.1 * np.sin(2 * phase)) * (1 - np.exp(-t / 0.02)) * np.exp(-t / decay)
+
+
+# Owner, 17 Dec 2026: "use multiple sound effects for different videos and shapes". Each video
+# gets ONE kit (picked from its concept + seed, bot/sim/fmt.sound_kit): a voice for a step / ring
+# break ("step"), for a small move ("move") and for melody notes ("note"), plus the step's
+# register (semitones from the key). All soft: no bells, glass or wooden ticks (owner, 14 Dec).
+KITS = {
+    "drop": {"step": lambda hz: _drop(hz), "move": lambda hz: _drop(hz, length=0.2, decay=0.035, rise=0.8),
+             "note": lambda hz: _drop(hz, length=0.8, decay=0.25, rise=0.15), "reg": -5},
+    "bubble": {"step": lambda hz: _bubble(hz), "move": lambda hz: _bubble(hz, length=0.15, decay=0.025),
+               "note": lambda hz: _bubble(hz, length=0.6, decay=0.18, rise=0.25), "reg": 2},
+    "felt": {"step": lambda hz: _felt(hz, scale=0.6), "move": lambda hz: _felt(hz, length=0.3, scale=0.12),
+             "note": lambda hz: _felt(hz), "reg": -5},
+    "pluck": {"step": lambda hz: _pluck(hz), "move": lambda hz: _pluck(hz, length=0.25, scale=0.1),
+              "note": lambda hz: _pluck(hz, length=1.4, scale=1.4), "reg": 0},
+    "hum": {"step": lambda hz: _hum(hz), "move": lambda hz: _hum(hz, length=0.25, decay=0.05),
+            "note": lambda hz: _hum(hz, length=1.0, decay=0.45), "reg": -12},
+}
+KIT_NAMES = tuple(KITS)
+
+
+@lru_cache(maxsize=512)
+def _voice(kit, role, semis, sr=SR):
+    """One kit sound at a pitch, peak-normalised (cached: the same note is made once)."""
+    wav = KITS.get(kit, KITS["drop"])[role](_hz(semis))
+    return wav / max(1e-9, np.abs(wav).max())
+
+
 def _fm_bell(hz, sr=SR, length=4.5, ratio=1.4):
     """A glassy FM bell for the completion chord."""
     t = np.arange(int(sr * length)) / sr
@@ -418,8 +483,8 @@ def mix(events, duration, sr=SR, music=None):
             pan = 0.15 + 0.7 * pan                                 # never hard left/right
         np.add.at(imp_l, idx, amp * np.cos(pan * np.pi / 2))
         np.add.at(imp_r, idx, amp * np.sin(pan * np.pi / 2))
-        if song.style == "neon":                                   # a soft drop on the song's pitch
-            wav = _drop(_hz(semis), sr, 0.8, decay=0.25, rise=0.15) * 0.30
+        if song.style == "neon":                                   # the kit's soft note voice
+            wav = _voice(song.kit, "note", semis, sr) * 0.30
         elif song.style == "piano":
             wav = _piano_tone(_hz(semis), sr, 2.0, 0.6) * 0.35
         else:
@@ -435,12 +500,12 @@ def mix(events, duration, sr=SR, music=None):
         for e in events:
             if not 0 <= e.t < duration:
                 continue
-            if e.kind == "chime":                              # a step changes: one warm low drop
+            if e.kind == "chime":                              # a step changes: the kit's step sound
                 idx = int(round(float(np.clip(e.pitch, 0, 1)) * 9))
-                semis = song.key - 5 + 12 * (idx // 5) + PENTA[idx % 5]
-                _place(mono, int(e.t * sr), _drop(_hz(semis), sr) * STEP_DROP * e.strength)
-            elif e.kind == "tick":                             # a small move: a tiny quiet drop
-                _place(mono, int(e.t * sr), _drop(_hz(song.key + 12), sr, 0.2, decay=0.035, rise=0.8)
+                semis = song.key + KITS.get(song.kit, KITS["drop"])["reg"] + 12 * (idx // 5) + PENTA[idx % 5]
+                _place(mono, int(e.t * sr), _voice(song.kit, "step", semis, sr) * STEP_DROP * e.strength)
+            elif e.kind == "tick":                             # a small move: the kit's tiny sound
+                _place(mono, int(e.t * sr), _voice(song.kit, "move", song.key + 12, sr)
                        * MOVE_DROP * (0.5 + 0.5 * e.strength))
         events = []
     elif song.style == "piano":

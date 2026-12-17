@@ -248,6 +248,20 @@ def camera(build, tl, lay):
     return zoom
 
 
+SOUND_KITS = ("drop", "bubble", "felt", "pluck", "hum")     # the soft kits in bot/sound.py
+
+
+def sound_kit(recipe):
+    """Owner, 17 Dec 2026: different sound effects for different videos and shapes. A recipe can
+    name its kit ("sound_kit"); otherwise it comes from the pattern + seed (always the same for
+    one video, different from video to video)."""
+    if recipe.get("sound_kit") in SOUND_KITS:
+        return recipe["sound_kit"]
+    import zlib
+    key = f"{recipe.get('concept', '')}:{int(recipe.get('seed', 1))}".encode()
+    return SOUND_KITS[zlib.crc32(key) % len(SOUND_KITS)]
+
+
 def build_seconds(recipe):
     """How many seconds the build lasts in this recipe's video."""
     return Timeline(float(recipe.get("duration_s", 32))).alive
@@ -341,5 +355,5 @@ def scene(recipe, w, h, fps, look, build, words, notes=()):
         return spec
 
     music = {"sections": sections(tl), "seed": int(recipe.get("seed", 1)), "style": "neon",
-             "rush": tl.rush, "complete": tl.complete, "pad": False}
+             "rush": tl.rush, "complete": tl.complete, "pad": False, "kit": sound_kit(recipe)}
     return Scene(D, fps, frame, events(tl, notes), music)

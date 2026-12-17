@@ -56,6 +56,9 @@ S2_TITLES = {
     "langtons_ant": ["Langton's Ant: Chaos, Then A Highway",
                      "Langton's Ant: {final:,} Steps Of One Rule",
                      "One Ant, One Rule: Chaos To Order"],
+    "ring_tunnel": ["One Ball vs {final:,} Rings: Guess The Tune",
+                    "{final:,} Rings, One Ball, One Hidden Song",
+                    "Ring Breaker: Every Bounce Plays A Note"],
 }
 
 S2_DESCRIPTIONS = {
@@ -136,6 +139,12 @@ S2_DESCRIPTIONS = {
         "the tile and steps forward. That is the whole rule (Chris Langton, 1986). From an empty "
         "grid it makes chaos for about 10,000 steps, then builds a 'highway' that repeats every 104 "
         "steps forever. Other colour rules make other shapes."),
+    "ring_tunnel": (
+        "Headphones on. One ball starts in the smallest of hundreds of thin rings, each with one "
+        "turning gap. It bounces without losing energy, and every bounce plays the next note of a "
+        "public-domain tune. When it fits through a gap, that ring breaks. Where the gaps happen to "
+        "line up it smashes many rings in a row; where they do not, it is trapped for a while. "
+        "Did you name the tune before it broke out?"),
 }
 
 S2_TAGS = {
@@ -158,6 +167,7 @@ S2_TAGS = {
     "collatz_coral": ["collatz conjecture", "3n+1", "unsolved math problem", "math art", "number theory"],
     "ulam_primes": ["prime numbers", "ulam spiral", "primes", "number theory", "math"],
     "langtons_ant": ["langtons ant", "cellular automaton", "chaos", "emergence", "math"],
+    "ring_tunnel": ["ball escape", "rings", "guess the song", "bouncing ball", "satisfying"],
 }
 
 S2_HASHTAGS = {
@@ -179,4 +189,5 @@ S2_HASHTAGS = {
     "collatz_coral": "#shorts #math #collatz #unsolved #satisfying",
     "ulam_primes": "#shorts #math #primes #numbers #satisfying",
     "langtons_ant": "#shorts #math #chaos #emergence #satisfying",
+    "ring_tunnel": "#shorts #satisfying #guessthesong #physics #simulation",
 }

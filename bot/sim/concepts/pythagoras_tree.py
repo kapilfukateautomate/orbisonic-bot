@@ -70,7 +70,7 @@ def build(recipe, w, h, fps):
             hits.append((t0 + (t1 - t0) * j / m, (k + j / m) / (L + 1), j / max(1, m - 1), 0.8))
     show = fmt_event.Show(
         question=f"Two squares on every square, at {int(recipe['angle'])}°. What grows?",
-        draw=draw, counter=counter, hits=hits, payoff=at.done(L), chimes=[at.mid(k) for k in range(1, L + 1)],
+        draw=draw, counter=counter, hits=hits, payoff=at.done(L), chimes=[at.start(k) for k in range(1, L + 1)],
         answer="Every level has the same total area!",
         answer_counter="a² + b² = c² (Pythagoras)",
         levels=[0.0] + [at.done(k) for k in range(1, L + 1)][-(fmt_event.MAX_DOTS - 1):])

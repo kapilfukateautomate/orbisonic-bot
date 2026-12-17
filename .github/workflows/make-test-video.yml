@@ -9,7 +9,7 @@ on:
       concept:
         description: "Which idea"
         type: choice
-        options: [all, new_only, series2, gear_bloom, recaman, pendulum_wave, spirograph, times_table, double_pendulum, harmonograph, fourier_draw, planet_orbits, chaos_game, sunflower, billiards, lorenz, torus_knot, snowflake, chladni, doubling_race, gate_maze, color_race, melody_escape, shape_cages, escape_clone, polygon_flips, koch_snowflake, sierpinski_carpet, dragon_fold, pythagoras_tree, hilbert_line, pi_blocks, caustic_cup, newton_cradle, collatz_coral, ulam_primes, langtons_ant]
+        options: [all, new_only, series2, gear_bloom, recaman, pendulum_wave, spirograph, times_table, double_pendulum, harmonograph, fourier_draw, planet_orbits, chaos_game, sunflower, billiards, lorenz, torus_knot, snowflake, chladni, doubling_race, gate_maze, color_race, melody_escape, shape_cages, escape_clone, polygon_flips, koch_snowflake, sierpinski_carpet, dragon_fold, pythagoras_tree, hilbert_line, pi_blocks, caustic_cup, newton_cradle, collatz_coral, ulam_primes, langtons_ant, ring_tunnel]
         default: all
       seconds:
         description: "Length in seconds (0 = full 40 s)"

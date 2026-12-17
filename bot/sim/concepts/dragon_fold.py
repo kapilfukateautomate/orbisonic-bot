@@ -71,7 +71,7 @@ def build(recipe, w, h, fps):
     show = fmt_event.Show(
         question=f"Fold a paper strip in half {L} times. Unfold.",
         draw=draw, counter=counter, payoff=at.done(L),
-        chimes=[at.mid(k) for k in range(1, L + 1)], music=False,
+        chimes=[at.start(k) for k in range(1, L + 1)], music=False,
         answer="The dragon curve: it never crosses itself.",
         answer_counter=f"{2 ** L:,} pieces, all right angles",
         levels=[0.0] + [at.done(k) for k in range(1, L + 1)][-(fmt_event.MAX_DOTS - 1):])

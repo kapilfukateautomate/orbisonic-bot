@@ -70,7 +70,7 @@ def build(recipe, w, h, fps):
             hits.append((t0 + (t1 - t0) * (j + 0.5) / m, (k + j / m) / (L + 1), 0.5 + 0.4 * np.cos(j), 0.8))
     show = fmt_event.Show(
         question="Cut out the middle square. Again. And again.",
-        draw=draw, counter=counter, hits=hits, payoff=at.done(L), chimes=[at.mid(k) for k in range(1, L + 1)],
+        draw=draw, counter=counter, hits=hits, payoff=at.done(L), chimes=[at.start(k) for k in range(1, L + 1)],
         answer="Area heads to zero, but it never falls apart.",
         answer_counter="the Sierpiński carpet (1916)",
         levels=[0.0] + [at.done(k) for k in range(1, L + 1)])

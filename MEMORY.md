@@ -320,6 +320,20 @@ Run `git pull` there to refresh it.
   water drops (pure tone, small upward glide, 6 ms soft attack, <3% energy above 4 kHz: tested),
   step drop at `at.mid(k)` = the middle of each change (dragon, koch, polygon_flips, hilbert,
   sierpinski, pythagoras; every step incl. the last), "burst" + "rush" silent, loudness -18 LUFS.
+- **17 Dec 2026: owner: "sound is good", but play it WHEN the shape starts changing, use
+  different sound effects for different videos/shapes; and make a ring-escape video "similar
+  type of idea" to a reference Short (ball escaping ~1,900 thin rings).** Done on branch
+  `ringtunnel`: step sound now at `at.start(k)` (6% into each change); 5 soft sound kits
+  (`drop`, `bubble`, `felt`, `pluck`, `hum`; all <3% energy above 4 kHz, tested) picked per video
+  by `fmt.sound_kit(recipe)` (hash of concept+seed, or `recipe["sound_kit"]`). New pattern
+  `ring_tunnel` (escapes, event format): hundreds of thin packed rings growing by 1% each,
+  rotating gaps, exact ball geometry (`engines/ringfield.py`), starts moving at once with the
+  current ring small, camera zooms out smoothly as rings break, rings-left count inside the ring,
+  sparks on breaks, ripples on bounces. Reference analysis: its audio is a full copyrighted pop
+  song (not sound effects), so ours plays public-domain tune notes on bounces + soft pops on
+  breaks (guess-the-tune). NOT in `ACTIVE` until the owner approves its test video. Owner also
+  said shape_cages "lacks too much" (bad start, ring too big, no zoom): fix after ring_tunnel
+  feedback.
 
 ## Open items (next steps)
 

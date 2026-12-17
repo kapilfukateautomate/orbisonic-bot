@@ -32,9 +32,10 @@ def test_pythagoras_counter_says_one_square_one_level():
 
 def test_speedup_clock_makes_every_step_shorter_than_the_last():
     edges, at = fmt_event.level_clock(20, 22.0, end=0.88, speedup=0.2)
-    for k in range(1, 21):                       # the step sound sits inside the change itself
-        assert edges[k - 1] < at.mid(k) < at.done(k)
-        assert at(at.mid(k)) == (k, pytest.approx(0.5))
+    for k in range(1, 21):                       # owner, 17 Dec: the sound as the shape STARTS to change
+        assert edges[k - 1] < at.start(k) < at.mid(k) < at.done(k)
+        lvl, s = at(at.start(k))
+        assert lvl == k and 0 < s < 0.1
     d = np.diff(edges)
     assert len(d) == 20 and (np.diff(d) < 0).all()
     assert d[-1] / d[0] == pytest.approx(0.2)
@@ -110,7 +111,7 @@ def test_every_series2_video_has_no_music_only_sound_effects(name):
     sc = concepts.build(r, W, H, FPS)
     kinds = [e.kind for e in sc.events]
     assert sc.music["pad"] is False
-    if name == "melody_escape":                     # the bounces play the song: that is the puzzle
+    if name in ("melody_escape", "ring_tunnel"):    # the bounces play the song: that is the puzzle
         assert "note" in kinds
     else:
         assert "note" not in kinds
@@ -188,20 +189,47 @@ def test_no_sound_at_the_payoff_or_the_end():
     assert np.abs(out).max() == 0
 
 
-@pytest.mark.parametrize("kind", ["chime", "tick"])
-def test_new_sounds_are_soft_not_glassy(kind):
+@pytest.mark.parametrize("kit", sound.KIT_NAMES)
+@pytest.mark.parametrize("kind", ["chime", "tick", "note"])
+def test_new_sounds_are_soft_not_glassy(kind, kit):
     # owner, 14 Dec 2026: the glass ding + wooden tick were "very hard to listen", never again.
-    # The new step / move sounds are soft rounded drops: almost nothing above 4 kHz (no metal,
-    # no click).
+    # Every kit's step / move / note sound is soft and rounded: almost nothing above 4 kHz (no
+    # metal, no click).
     from bot.sim.scene import Event
     sr = sound.SR
-    out = sound.mix([Event(0.2, kind, 0.7, 0.5, 1.0)], 1.5,
-                    music={"style": "neon", "pad": False, "sections": [(0, 1.5, 1, 1.0)]})
+    ev = Event(0.2, kind, 0.7, 0.5, 1.0, semis=19.0 if kind == "note" else None)
+    out = sound.mix([ev], 1.5, music={"style": "neon", "pad": False, "kit": kit,
+                                      "sections": [(0, 1.5, 1, 1.0)]})
     mono = out.mean(1)
     assert np.abs(mono).max() > 0.1
     power = np.abs(np.fft.rfft(mono)) ** 2
     hz = np.fft.rfftfreq(len(mono), 1 / sr)
     assert power[hz > 4000].sum() < 0.03 * power.sum()
+
+
+def test_every_kit_sounds_different():
+    # owner, 17 Dec 2026: "use multiple sound effects for different videos and shapes"
+    from bot.sim.scene import Event
+    outs = {}
+    for kit in sound.KIT_NAMES:
+        out = sound.mix([Event(0.1, "chime", 0.5, 0.5, 1.0)], 1.0,
+                        music={"style": "neon", "pad": False, "kit": kit, "sections": [(0, 1.0, 1, 1.0)]})
+        outs[kit] = out.mean(1) / np.abs(out).max()
+    names = list(outs)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            assert np.abs(outs[a] - outs[b]).max() > 0.2, (a, b)
+
+
+def test_videos_get_different_sound_kits():
+    from bot.sim import fmt
+    for name in ("koch_snowflake", "ring_tunnel", "sunflower"):
+        kits = {fmt.sound_kit({"concept": name, "seed": s}) for s in range(1, 40)}
+        assert len(kits) >= 4
+        assert fmt.sound_kit({"concept": name, "seed": 5}) == fmt.sound_kit({"concept": name, "seed": 5})
+    assert fmt.sound_kit({"concept": "x", "seed": 1, "sound_kit": "felt"}) == "felt"
+    r = {"concept": "koch_snowflake", "seed": 9, "duration_s": 22, "palette": "cyber", "levels": 4, "turn": 0.0}
+    assert concepts.build(r, W, H, FPS).music["kit"] == fmt.sound_kit(r)
 
 
 def test_master_loudness_is_gentle():

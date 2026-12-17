@@ -11,7 +11,7 @@ from .. import theme
 from . import (billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum,
                doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph,
                hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle,
-               pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman,
+               pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, ring_tunnel,
                shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot,
                ulam_primes)
 
@@ -22,7 +22,7 @@ ALL = {m.NAME: m for m in (pendulum_wave, double_pendulum, harmonograph, spirogr
 SERIES2 = {m.NAME: m for m in (doubling_race, gate_maze, color_race, melody_escape, shape_cages,
                                escape_clone, polygon_flips, koch_snowflake, sierpinski_carpet,
                                dragon_fold, pythagoras_tree, hilbert_line, pi_blocks, caustic_cup,
-                               newton_cradle, collatz_coral, ulam_primes, langtons_ant)}
+                               newton_cradle, collatz_coral, ulam_primes, langtons_ant, ring_tunnel)}
 ALL.update(SERIES2)
 # The daily videos use only these: complex, satisfying, and each one teaches a real idea
 # (owner, 4 Dec 2026; new format from 8 Dec). The others stay for test videos.

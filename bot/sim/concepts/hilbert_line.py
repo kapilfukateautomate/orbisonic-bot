@@ -48,7 +48,7 @@ def build(recipe, w, h, fps):
             hits.append((t0 + (t1 - t0) * j / 4, (k + j / 4) / (L + 1), [0.2, 0.2, 0.8, 0.8][j], 0.9))
     show = fmt_event.Show(
         question="One line, every cell once, never crossing?",
-        draw=draw, counter=counter, hits=hits, payoff=at.done(L), chimes=[at.mid(k) for k in range(1, L + 1)],
+        draw=draw, counter=counter, hits=hits, payoff=at.done(L), chimes=[at.start(k) for k in range(1, L + 1)],
         answer="Keep going and one line fills the square.",
         answer_counter="the Hilbert curve (1891)",
         levels=[0.0] + [at.done(k) for k in range(1, L + 1)])

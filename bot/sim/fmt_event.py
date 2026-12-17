@@ -182,7 +182,7 @@ def scene(recipe, w, h, fps, show):
         return spec
 
     music = {"sections": sections(show, P, D), "seed": int(recipe.get("seed", 1)), "style": "neon",
-             "rush": 0.0, "complete": 0.0, "pad": show.pad and show.music}
+             "rush": 0.0, "complete": 0.0, "pad": show.pad and show.music, "kit": fmt.sound_kit(recipe)}
     return Scene(D, fps, frame, events(show, P, D), music)
 
 
@@ -245,10 +245,14 @@ def level_clock(n, P, start=0.8, end=0.86, morph=0.7, ease=1.0, speedup=None):
     def done(k):                     # when level k is complete
         return float(edges[k - 1] + (edges[k] - edges[k - 1]) * morph)
 
-    def mid(k):                      # the middle of level k's change: where its sound goes
+    def mid(k):                      # the middle of level k's change
         return float(edges[k - 1] + (edges[k] - edges[k - 1]) * morph * 0.5)
+
+    def start(k):                    # owner, 17 Dec 2026: the sound goes as the shape STARTS changing
+        return float(edges[k - 1] + (edges[k] - edges[k - 1]) * morph * 0.06)
     at.done = done
     at.mid = mid
+    at.start = start
     return edges, at
 
 
