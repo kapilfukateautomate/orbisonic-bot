@@ -399,7 +399,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-16 18:50 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-17 12:59 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet
@@ -407,24 +407,26 @@ _Refreshed automatically 2026-12-16 18:50 UTC. Do not edit this part by hand._
 
 **Queue (next videos, in order):**
 
-- 0013_pendulum_wave — pendulum_wave — Pendulum Wave: From Chaos Back To Order
 - 0014_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
 - 0015_koch_snowflake — koch_snowflake — Koch Snowflake: 196,608 Sides From A Triangle
 - 0016_billiards — billiards — Why A Table's Shape Creates Chaos
 - 0017_chladni — chladni — Sound Turns Sand Into This Pattern
 - 0018_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
+- 0019_sierpinski_carpet — sierpinski_carpet — Fractal Carpet With Almost No Area
 
 **Last uploads (recipes/done):**
 
-- 0008_fourier_draw — fourier_draw — https://youtu.be/mPaG6y8-erQ
 - 0009_lorenz — lorenz — https://youtu.be/uCbJAZryxVI
 - 0010_hilbert_line — hilbert_line — https://youtu.be/36wxt3puIBw
 - 0011_shape_cages — shape_cages — https://youtu.be/CmaU5qFXRZc
 - 0012_polygon_flips — polygon_flips — https://youtu.be/vjMz3TN5kt4
+- 0013_pendulum_wave — pendulum_wave — https://youtu.be/MJQ343tvDYQ
 - test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
 
 **Recent commits on main:**
 
+- 866ab2d 2026-12-17 Daily Short: update recipe queue
+- f0dc0ac 2026-12-17 Daily Short: update recipe queue
 - 5ac64de 2026-12-16 Daily Short: update recipe queue
 - c4aa07a 2026-12-16 Daily Short: update recipe queue
 - cca63ac 2026-12-15 Daily Short: update recipe queue
@@ -433,22 +435,22 @@ _Refreshed automatically 2026-12-16 18:50 UTC. Do not edit this part by hand._
 - cead2c9 2026-12-14 MEMORY: public repo + new soft drop sound rules (14 Dec)
 - 223e7fc 2026-12-14 Sound: soft water drops instead of glass dings/ticks, step sound in the middle of each change, no end bell (owner, 14 Dec)
 - 37ce082 2026-12-14 Daily Short: update recipe queue
-- c239aa9 2026-12-14 Orbisonic bot (public, clean history)
 
 **Branches:**
 
-- main — 5ac64de 2026-12-16 Daily Short: update recipe queue
+- main — 866ab2d 2026-12-17 Daily Short: update recipe queue
+- ringtunnel — 1 commits not on main — 6d9791a 2026-12-17 Ring tunnel pattern, 5 soft sound kits, step sound at the start of each change
 
 **Recent workflow runs:**
 
+- 2026-12-17T12:59 Make test video (ringtunnel) — 
+- 2026-12-17T12:59 Tests (ringtunnel) — 
+- 2026-12-17T12:05 Daily Short (main) — success
+- 2026-12-17T06:03 Daily Short (main) — success
 - 2026-12-16T12:12 Daily Short (main) — success
 - 2026-12-16T06:01 Daily Short (main) — success
 - 2026-12-15T12:59 Daily Short (main) — success
 - 2026-12-15T07:08 Daily Short (main) — success
 - 2026-12-14T13:13 Daily Short (main) — success
 - 2026-12-14T09:33 Tests (main) — success
-- 2026-12-14T09:24 Make test video (sound3) — success
-- 2026-12-14T09:24 Tests (sound3) — success
-- 2026-12-14T08:59 Daily Short (main) — success
-- 2026-12-14T08:54 Tests (main) — success
 <!-- AUTO:END -->
