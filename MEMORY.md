@@ -445,12 +445,6 @@ _Refreshed automatically 2026-12-17 14:05 UTC. Do not edit this part by hand._
 **Queue (next videos, in order):**
 
 - 0014_ring_tunnel — ring_tunnel — Ring Breaker: Every Bounce Plays A Note
-- 0015_planet_orbits — planet_orbits — Solar System Pattern From Two Real Orbits
-- 0016_koch_snowflake — koch_snowflake — Koch Snowflake: 196,608 Sides From A Triangle
-- 0017_billiards — billiards — Why A Table's Shape Creates Chaos
-- 0018_chladni — chladni — Sound Turns Sand Into This Pattern
-- 0019_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
-- 0020_sierpinski_carpet — sierpinski_carpet — Fractal Carpet With Almost No Area
 
 **Last uploads (recipes/done):**
 
@@ -463,6 +457,7 @@ _Refreshed automatically 2026-12-17 14:05 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 6b5bf10 2026-12-17 Queue: drop the 6 auto-made recipes from the old rotation; the next run refills it (every other video an escape)
 - 4135096 2026-12-17 Merge remote-tracking branch 'origin/main' into funny
 - 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
 - ca12c2b 2026-12-17 Funny sound kits (escapes always, others half), every other video an escape, follow camera for color_race
@@ -472,16 +467,16 @@ _Refreshed automatically 2026-12-17 14:05 UTC. Do not edit this part by hand._
 - 5c5c53f 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
 - 6d9791a 2026-12-17 Ring tunnel pattern, 5 soft sound kits, step sound at the start of each change
 - 866ab2d 2026-12-17 Daily Short: update recipe queue
-- f0dc0ac 2026-12-17 Daily Short: update recipe queue
 
 **Branches:**
 
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 4135096 2026-12-17 Merge remote-tracking branch 'origin/main' into funny
+- main — 6b5bf10 2026-12-17 Queue: drop the 6 auto-made recipes from the old rotation; the next run refills it (every other video an escape)
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 
 **Recent workflow runs:**
 
+- 2026-12-17T14:05 Tests (main) — 
 - 2026-12-17T14:05 Tests (main) — 
 - 2026-12-17T13:55 Tests (funny) — success
 - 2026-12-17T13:50 Make test video (funny) — success
@@ -491,5 +486,4 @@ _Refreshed automatically 2026-12-17 14:05 UTC. Do not edit this part by hand._
 - 2026-12-17T13:31 Tests (ringtunnel) — success
 - 2026-12-17T13:25 Make test video (ringtunnel) — success
 - 2026-12-17T13:25 Make test video (ringtunnel) — success
-- 2026-12-17T13:25 Tests (ringtunnel) — success
 <!-- AUTO:END -->
