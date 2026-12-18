@@ -446,7 +446,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-18 07:14 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-18 07:18 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -473,6 +473,8 @@ _Refreshed automatically 2026-12-18 07:14 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 01f269a 2026-12-18 Merge remote-tracking branch 'origin/main' into quota
+- dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - fc8a488 2026-12-17 Daily Short: update recipe queue
 - 6b5bf10 2026-12-17 Queue: drop the 6 auto-made recipes from the old rotation; the next run refills it (every other video an escape)
 - 4135096 2026-12-17 Merge remote-tracking branch 'origin/main' into funny
@@ -481,19 +483,18 @@ _Refreshed automatically 2026-12-18 07:14 UTC. Do not edit this part by hand._
 - bc987c6 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
 - a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 - dc66762 2026-12-17 Ring videos in daily with 6 shapes, push-in/pull-out zoom, follow camera for cage escapes, 2 uploads a day (4:30 AM + 2 PM IST)
-- 5c5c53f 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
-- 6d9791a 2026-12-17 Ring tunnel pattern, 5 soft sound kits, step sound at the start of each change
 
 **Branches:**
 
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — d1eb841 2026-12-17 Update MEMORY.md (auto)
-- quota — 1 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
+- main — 01f269a 2026-12-18 Merge remote-tracking branch 'origin/main' into quota
+- quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
 
 **Recent workflow runs:**
 
-- 2026-12-18T07:13 Tests (quota) — 
+- 2026-12-18T07:18 Tests (main) — 
+- 2026-12-18T07:13 Tests (quota) — success
 - 2026-12-18T06:02 Daily Short (main) — success
 - 2026-12-17T17:59 Daily Short (main) — success
 - 2026-12-17T14:05 Tests (main) — success
@@ -502,5 +503,4 @@ _Refreshed automatically 2026-12-18 07:14 UTC. Do not edit this part by hand._
 - 2026-12-17T13:50 Make test video (funny) — success
 - 2026-12-17T13:49 Make test video (funny) — success
 - 2026-12-17T13:49 Tests (funny) — success
-- 2026-12-17T13:40 Tests (main) — success
 <!-- AUTO:END -->
