@@ -376,6 +376,12 @@ Run `git pull` there to refresh it.
   `schedule.EXTRA_SLOTS` = 18 Dec 4:30 PM IST, booked before anything else; then the 2 PM slot
   first, then 4:30 AM. The 4:30 PM video was started by hand ("Run workflow", next empty slot).
   The own-Google-Cloud-project option (step 2b) is no longer needed, but still works if set up.
+- **18 Dec 2026 (1:15 PM IST): owner: "upload the 3 test videos we made last night".** Picked by
+  the owner: squares ring (test_ring_tunnel_164129), 643 rings funny sound (test_ring_tunnel_799325),
+  shape cages with zoom (test_shape_cages_231430). Queued as recipes named after their Drive files
+  (no number = picked first); `make_video` re-uses the finished MP4 from Drive (no new render).
+  Order: 4:30 PM today (extra slot), 2 PM 19 Dec, 4:30 AM 19 Dec. The hand-started run that was
+  rendering a fresh 543-ring copy for 4:30 PM was cancelled before it uploaded (0014 stays queued).
 
 ## Open items (next steps)
 
