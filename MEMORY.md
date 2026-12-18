@@ -461,7 +461,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-18 07:49 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-18 18:52 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -476,21 +476,21 @@ _Refreshed automatically 2026-12-18 07:49 UTC. Do not edit this part by hand._
 - 0018_shape_cages — shape_cages — Spinning Shapes Escape: Every Run Is New
 - 0019_gate_maze — gate_maze — Math Race: Same Gates, Different Order
 - 0020_ring_tunnel — ring_tunnel — One Ball vs 630 Octagons: Guess The Tune
-- test_ring_tunnel_164129 — ring_tunnel — 589 Squares, One Ball, One Hidden Song
-- test_ring_tunnel_799325 — ring_tunnel — 643 Rings, One Ball, One Hidden Song
 - test_shape_cages_231430 — shape_cages — Spinning Shapes Escape: Every Run Is New
 
 **Last uploads (recipes/done):**
 
-- 0009_lorenz — lorenz — https://youtu.be/uCbJAZryxVI
-- 0010_hilbert_line — hilbert_line — https://youtu.be/36wxt3puIBw
 - 0011_shape_cages — shape_cages — https://youtu.be/CmaU5qFXRZc
 - 0012_polygon_flips — polygon_flips — https://youtu.be/vjMz3TN5kt4
 - 0013_pendulum_wave — pendulum_wave — https://youtu.be/MJQ343tvDYQ
 - test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
+- test_ring_tunnel_164129 — ring_tunnel — https://youtu.be/sFn4i1a9WN0
+- test_ring_tunnel_799325 — ring_tunnel — https://youtu.be/SY-HMjpLO3U
 
 **Recent commits on main:**
 
+- 0ecf498 2026-12-18 Daily Short: update recipe queue
+- 6927da1 2026-12-18 Daily Short: update recipe queue
 - 3c752b6 2026-12-18 Merge remote-tracking branch 'origin/main' into reuse
 - e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - f8f4687 2026-12-18 Merge remote-tracking branch 'origin/main' into twoaday
@@ -499,13 +499,11 @@ _Refreshed automatically 2026-12-18 07:49 UTC. Do not edit this part by hand._
 - dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - fc8a488 2026-12-17 Daily Short: update recipe queue
 - 6b5bf10 2026-12-17 Queue: drop the 6 auto-made recipes from the old rotation; the next run refills it (every other video an escape)
-- 4135096 2026-12-17 Merge remote-tracking branch 'origin/main' into funny
-- 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
 
 **Branches:**
 
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 3c752b6 2026-12-18 Merge remote-tracking branch 'origin/main' into reuse
+- main — 0ecf498 2026-12-18 Daily Short: update recipe queue
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -513,14 +511,14 @@ _Refreshed automatically 2026-12-18 07:49 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-18T07:49 Daily Short (main) — 
-- 2026-12-18T07:49 Tests (main) — 
+- 2026-12-18T17:57 Daily Short (main) — success
+- 2026-12-18T12:06 Daily Short (main) — success
+- 2026-12-18T07:49 Daily Short (main) — success
+- 2026-12-18T07:49 Tests (main) — success
 - 2026-12-18T07:43 Tests (reuse) — success
 - 2026-12-18T07:35 Daily Short (main) — cancelled
 - 2026-12-18T07:35 Tests (main) — success
 - 2026-12-18T07:31 Tests (twoaday) — success
 - 2026-12-18T07:18 Tests (main) — success
 - 2026-12-18T07:13 Tests (quota) — success
-- 2026-12-18T06:02 Daily Short (main) — success
-- 2026-12-17T17:59 Daily Short (main) — success
 <!-- AUTO:END -->
