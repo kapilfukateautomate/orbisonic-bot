@@ -27,15 +27,16 @@ from . import drive
 LOG_NAME = "quota-log.json"
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")
 DAILY_UNITS = 10_000
-# Two Orbisonic videos a day (owner, 17 Dec 2026) need 2 x 1,670 units next to the sister
-# channel's full reservation (6,600): 10,000 - 6,600 - 3,340 = 60 left, so the margin is 50. The
-# sister channel's reservation is never touched; if its real use is higher, our second video waits.
-SAFETY_MARGIN = 50
-# the sister channel's reservation (copied from its bot/quota.py: 3 videos x 2,200 units).
-CB_BOT_VIDEOS_PER_DAY = 3
-CB_BOT_VIDEO_UNITS = 2200
+SAFETY_MARGIN = 400
+# The sister channel's reservation, copied from its own quota guard. Owner, 18 Dec 2026: it now
+# makes only 2 Shorts a day (2 x 2,255 units), so Orbisonic's 2 a day fit next to it:
+# 10,000 - 400 - 4,510 = 5,090 spare for Orbisonic's 1,670 per video.
+CB_BOT_VIDEOS_PER_DAY = 2
+CB_BOT_VIDEO_UNITS = 2255
 ORBISONIC_VIDEO_UNITS = 1600 + 50 + 20        # upload, playlist add, a few list calls
-ORBISONIC_VIDEOS_PER_DAY = 2
+# 2 slots a day; the upload runs do not line up with the Pacific quota day, so one Pacific day
+# can hold 3 of our uploads (the spare check above always keeps the sister channel's share).
+ORBISONIC_VIDEOS_PER_DAY = 3
 TAG = "orbisonic"
 
 COSTS = {"upload": 1600, "thumbnail": 50, "playlist_insert": 50, "playlist_create": 50,

@@ -367,6 +367,15 @@ Run `git pull` there to refresh it.
   shared log). Owner has to do the Google Cloud steps (needs their login). Meanwhile the 2:00 PM
   slot is always booked first (`schedule.next_free_slot`), so a quota-short day skips 4:30 AM,
   never 2:00 PM.
+- **18 Dec 2026 (1 PM IST): owner: "the sister channel also uploads 2 Shorts only, so you can
+  upload 2 as well; today 2 PM + one at 4:30 PM, after that 4:30 AM + 2 PM; no mistakes".**
+  Checked the sister channel's own quota guard (read only): 2 bot videos a day x 2,255 units.
+  `quota.py` mirrors that (CB 2 x 2,255), SAFETY_MARGIN back to 400, ORBISONIC_VIDEOS_PER_DAY 3
+  (upload runs and the Pacific quota day do not line up; the spare check always keeps the sister
+  channel's share; tested that its 2 videos still fit after our worst day). One-off
+  `schedule.EXTRA_SLOTS` = 18 Dec 4:30 PM IST, booked before anything else; then the 2 PM slot
+  first, then 4:30 AM. The 4:30 PM video was started by hand ("Run workflow", next empty slot).
+  The own-Google-Cloud-project option (step 2b) is no longer needed, but still works if set up.
 
 ## Open items (next steps)
 

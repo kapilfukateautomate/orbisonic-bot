@@ -37,8 +37,8 @@ def test_titles_fit_and_are_our_own(name):
 
 def test_quota_keeps_room_for_the_sister_channel():
     log = quota.SharedLog({"day": quota.today(), "units": 0, "bot_videos": 0, "entries": []})
-    assert log.can_upload()[0]                      # 10,000 - 50 - 6,600 = 3,350 spare
-    log = quota.SharedLog({"day": quota.today(), "units": 2000, "bot_videos": 0, "entries": []})
+    assert log.can_upload()[0]                      # 10,000 - 400 - 4,510 = 5,090 spare
+    log = quota.SharedLog({"day": quota.today(), "units": 3500, "bot_videos": 0, "entries": []})
     ok, why = log.can_upload()
     assert not ok and "the sister channel" in why
     log = quota.SharedLog({"day": quota.today(), "units": 4400, "bot_videos": 2, "entries": []})
@@ -48,9 +48,9 @@ def test_quota_keeps_room_for_the_sister_channel():
 def test_quota_stale_day_starts_fresh_and_counts_our_uploads():
     log = quota.SharedLog({"day": "2000-01-01", "units": 9999, "bot_videos": 3, "entries": []})
     assert log.units == 0
-    ent = [{"what": "orbisonic: upload a"}, {"what": "orbisonic: upload b"}, {"what": "upload c"}]
-    log = quota.SharedLog({"day": quota.today(), "units": 3200, "bot_videos": 3, "entries": ent})
-    assert log.orbisonic_videos() == 2 and not log.can_upload()[0]
+    ent = [{"what": f"orbisonic: upload {c}"} for c in "abc"] + [{"what": "upload d"}]
+    log = quota.SharedLog({"day": quota.today(), "units": 3200, "bot_videos": 2, "entries": ent})
+    assert log.orbisonic_videos() == 3 and not log.can_upload()[0]
 
 
 def test_schedule_books_2pm_then_430am_india():
@@ -70,8 +70,18 @@ def test_two_orbisonic_videos_fit_next_to_the_sister_channels_reservation():
     assert log.can_upload()[0]                      # the second one still fits
     log.pending.append((quota.ORBISONIC_VIDEO_UNITS, "orbisonic: upload b"))
     log.data["entries"].append({"what": "orbisonic: upload b"})
-    assert not log.can_upload()[0]                  # never a third
+    assert log.can_upload()[0]                      # a third (runs vs the Pacific day) fits too
+    log.pending.append((quota.ORBISONIC_VIDEO_UNITS, "orbisonic: upload c"))
+    log.data["entries"].append({"what": "orbisonic: upload c"})
+    assert not log.can_upload()[0]                  # never a fourth
     assert log.spare() >= 0                         # the sister channel's reservation is intact
+
+
+def test_sister_channel_can_still_make_both_its_videos_after_ours():
+    """Its own guard: units + 2,255 <= 10,000 - 400 for each of its 2 videos (real cost ~2,270)."""
+    used = 3 * quota.ORBISONIC_VIDEO_UNITS + 2270            # our worst day + its first video
+    assert used + quota.CB_BOT_VIDEO_UNITS <= quota.DAILY_UNITS - 400
+    assert quota.CB_BOT_VIDEOS_PER_DAY == 2 and quota.SAFETY_MARGIN >= 400
 
 
 def test_2pm_slot_is_filled_first():
@@ -96,3 +106,20 @@ def test_own_project_needs_both_secrets(monkeypatch):
     assert youtube._client("GOOGLE_CLIENT_ID") == "x"
     monkeypatch.delenv("GOOGLE_CLIENT_ID_YT")
     assert youtube._client("GOOGLE_CLIENT_ID") == "shared"
+
+
+
+def test_extra_430pm_slot_today_comes_first_then_normal_slots():
+    """Owner, 18 Dec 2026: today 2 PM + an extra 4:30 PM; from tomorrow 4:30 AM + 2 PM."""
+    now = dt.datetime(2026, 12, 18, 7, 45, tzinfo=dt.timezone.utc)      # 1:15 PM IST
+    two_pm = dt.datetime(2026, 12, 18, 8, 30, tzinfo=dt.timezone.utc)   # booked yesterday
+    slot = schedule.next_free_slot([two_pm], now)
+    assert slot == dt.datetime(2026, 12, 18, 11, 0, tzinfo=dt.timezone.utc)    # 4:30 PM IST today
+    later = dt.datetime(2026, 12, 18, 11, 30, tzinfo=dt.timezone.utc)   # the 5 PM run
+    assert schedule.next_free_slot([two_pm, slot], later) == dt.datetime(2026, 12, 19, 8, 30, tzinfo=dt.timezone.utc)
+    night = dt.datetime(2026, 12, 18, 17, 30, tzinfo=dt.timezone.utc)   # the 11 PM run
+    booked = [two_pm, slot, dt.datetime(2026, 12, 19, 8, 30, tzinfo=dt.timezone.utc)]
+    assert schedule.next_free_slot(booked, night) == dt.datetime(2026, 12, 18, 23, 0, tzinfo=dt.timezone.utc)
+    start = dt.datetime(2026, 12, 19, 0, 0, tzinfo=dt.timezone.utc)     # afterwards: 2 a day only
+    slots = schedule.slot_times(start, start + dt.timedelta(days=5))
+    assert len(slots) == 10

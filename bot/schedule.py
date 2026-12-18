@@ -13,6 +13,9 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 
 SLOTS = {"ist0430": ("Asia/Kolkata", 4, 30), "ist1400": ("Asia/Kolkata", 14, 0)}
+# One-off extra slots (aware datetimes), filled before everything else. Owner, 18 Dec 2026: "upload
+# 2 videos from today: one at 2 pm, another at 4:30 pm just for today"; afterwards 4:30 AM + 2 PM.
+EXTRA_SLOTS = [dt.datetime(2026, 12, 18, 16, 30, tzinfo=ZoneInfo("Asia/Kolkata"))]
 MAIN_SLOT = ("Asia/Kolkata", 14, 0)     # filled FIRST: if YouTube quota allows only one video in a
                                         # day, it is the 2:00 PM one (18 Dec 2026)
 AHEAD = "ahead"
@@ -34,6 +37,9 @@ def slot_times(start, end):
             if start < when <= end:
                 out.add(when.astimezone(dt.timezone.utc))
         day += dt.timedelta(days=1)
+    for when in EXTRA_SLOTS:
+        if start < when <= end:
+            out.add(when.astimezone(dt.timezone.utc))
     return sorted(out)
 
 
@@ -55,8 +61,9 @@ def next_free_slot(taken, now=None):
     """The empty 2:00 PM slot of the next 24 hours if there is one, else the earliest empty slot,
     or None = the schedule is full."""
     slots = free_slots(taken, now)
+    extra = [s for s in slots if any(s == e.astimezone(dt.timezone.utc) for e in EXTRA_SLOTS)]
     main = [s for s in slots if is_main(s)]
-    return (main or slots or [None])[0]
+    return (extra or main or slots or [None])[0]
 
 
 def still_ahead(when, now=None):
