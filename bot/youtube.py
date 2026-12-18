@@ -46,13 +46,20 @@ def studio_link(video_id):
     return f"https://studio.youtube.com/video/{video_id}/edit"
 
 
+def _client(name):
+    """The YouTube login's app: Orbisonic's own Google Cloud project (NAME_YT) when it is set up,
+    else the shared app."""
+    own = os.environ.get(f"{name}_YT", "").strip()
+    return own or os.environ[name].strip()
+
+
 def connect():
     """YouTube API client. Stops if the token belongs to another channel (safety: never upload
     Orbisonic videos to the sister channel)."""
     creds = Credentials(token=None,
                         refresh_token=os.environ["GOOGLE_REFRESH_TOKEN_YT"].strip(),
-                        client_id=os.environ["GOOGLE_CLIENT_ID"].strip(),
-                        client_secret=os.environ["GOOGLE_CLIENT_SECRET"].strip(),
+                        client_id=_client("GOOGLE_CLIENT_ID"),
+                        client_secret=_client("GOOGLE_CLIENT_SECRET"),
                         token_uri=TOKEN_URI, scopes=None)
     try:
         creds.refresh(Request())

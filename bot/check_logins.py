@@ -20,6 +20,11 @@ def main():
             from . import youtube
             youtube.connect()
             lines.append(f"- ✅ YouTube: connected to **{youtube.CHANNEL['title']}** ({youtube.CHANNEL['id']})")
+            from . import quota
+            lines.append("- ✅ YouTube quota: Orbisonic's own Google Cloud project (2 videos a day fit)"
+                         if quota.own_project() else
+                         "- ⚠️ YouTube quota: shared with the sister channel (room for 1 video a day; "
+                         "add GOOGLE_CLIENT_ID_YT / GOOGLE_CLIENT_SECRET_YT, see SETUP.md step 2b)")
         except SystemExit as err:
             ok = False
             lines.append(f"- ❌ YouTube: {err}")

@@ -72,3 +72,27 @@ def test_two_orbisonic_videos_fit_next_to_the_sister_channels_reservation():
     log.data["entries"].append({"what": "orbisonic: upload b"})
     assert not log.can_upload()[0]                  # never a third
     assert log.spare() >= 0                         # the sister channel's reservation is intact
+
+
+def test_2pm_slot_is_filled_first():
+    """18 Dec 2026: if the quota allows one video a day it must be the 2:00 PM one."""
+    now = dt.datetime(2026, 12, 18, 11, 30, tzinfo=dt.timezone.utc)     # 5:00 PM IST
+    slot = schedule.next_free_slot([], now)
+    assert slot == dt.datetime(2026, 12, 19, 8, 30, tzinfo=dt.timezone.utc)   # tomorrow 2:00 PM
+    second = schedule.next_free_slot([slot], now)
+    assert second == dt.datetime(2026, 12, 18, 23, 0, tzinfo=dt.timezone.utc)  # then 4:30 AM
+
+
+def test_own_project_needs_both_secrets(monkeypatch):
+    for k in ("GOOGLE_CLIENT_ID_YT", "GOOGLE_CLIENT_SECRET_YT"):
+        monkeypatch.delenv(k, raising=False)
+    assert not quota.own_project()
+    monkeypatch.setenv("GOOGLE_CLIENT_ID_YT", "x")
+    assert not quota.own_project()
+    monkeypatch.setenv("GOOGLE_CLIENT_SECRET_YT", "y")
+    assert quota.own_project()
+    from bot import youtube
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "shared")
+    assert youtube._client("GOOGLE_CLIENT_ID") == "x"
+    monkeypatch.delenv("GOOGLE_CLIENT_ID_YT")
+    assert youtube._client("GOOGLE_CLIENT_ID") == "shared"

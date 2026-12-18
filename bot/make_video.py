@@ -100,10 +100,14 @@ def main(argv=None):
     booked = None
     if args.upload:
         from . import quota, schedule, youtube
-        q = quota.load(service)
-        ok, why = q.can_upload()
-        if not ok:
-            raise SystemExit(f"QUOTA: {why}")
+        if quota.own_project():
+            print("YouTube: Orbisonic's own Google Cloud project (own 10,000 units a day; "
+                  "the shared quota log is not used).")
+        else:
+            q = quota.load(service)
+            ok, why = q.can_upload()
+            if not ok:
+                raise SystemExit(f"QUOTA: {why}")
         yt = youtube.connect()
         if os.environ.get("PUBLISH_SLOT") == schedule.AHEAD:
             booked = schedule.next_free_slot(youtube.scheduled_times(yt))

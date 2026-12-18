@@ -13,6 +13,8 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 
 SLOTS = {"ist0430": ("Asia/Kolkata", 4, 30), "ist1400": ("Asia/Kolkata", 14, 0)}
+MAIN_SLOT = ("Asia/Kolkata", 14, 0)     # filled FIRST: if YouTube quota allows only one video in a
+                                        # day, it is the 2:00 PM one (18 Dec 2026)
 AHEAD = "ahead"
 MIN_LEAD = dt.timedelta(minutes=10)     # YouTube needs the publish time to be in the future
 LOOKAHEAD = dt.timedelta(hours=24)      # "ahead" runs fill empty slots up to 1 day away
@@ -43,10 +45,18 @@ def free_slots(taken, now=None):
             if not any(abs(s - t) < SAME_SLOT for t in taken)]
 
 
+def is_main(when):
+    zone, hour, minute = MAIN_SLOT
+    local = when.astimezone(ZoneInfo(zone))
+    return (local.hour, local.minute) == (hour, minute)
+
+
 def next_free_slot(taken, now=None):
-    """Earliest empty slot in the next 24 hours, or None = the schedule is full."""
+    """The empty 2:00 PM slot of the next 24 hours if there is one, else the earliest empty slot,
+    or None = the schedule is full."""
     slots = free_slots(taken, now)
-    return slots[0] if slots else None
+    main = [s for s in slots if is_main(s)]
+    return (main or slots or [None])[0]
 
 
 def still_ahead(when, now=None):

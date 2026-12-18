@@ -46,6 +46,8 @@ jobs:
           GOOGLE_REFRESH_TOKEN_DRIVE: ${{ secrets.GOOGLE_REFRESH_TOKEN_DRIVE }}
           SHARED_QUOTA_FOLDER: ${{ secrets.SHARED_QUOTA_FOLDER }}
           GOOGLE_REFRESH_TOKEN_YT: ${{ secrets.GOOGLE_REFRESH_TOKEN_YT }}
+          GOOGLE_CLIENT_ID_YT: ${{ secrets.GOOGLE_CLIENT_ID_YT }}
+          GOOGLE_CLIENT_SECRET_YT: ${{ secrets.GOOGLE_CLIENT_SECRET_YT }}
           PYTHONUNBUFFERED: "1"
           # Book the next empty 2:00 PM slot, unless the button asked for "right now".
           PUBLISH_SLOT: ${{ (github.event_name == 'schedule' || inputs.when != 'right now') && 'ahead' || '' }}

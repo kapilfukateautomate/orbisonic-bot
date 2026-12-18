@@ -48,6 +48,33 @@ variables → Actions → New repository secret**. Type the name exactly, paste 
 (The bot checks the channel: if this permission is for any channel other than Orbisonic, it
 stops and uploads nothing.)
 
+
+## Step 2b — Orbisonic's own Google Cloud project (needed for 2 videos a day)
+
+The shared app's project gets 10,000 YouTube units a day. The sister channel's 3 videos use
+about 6,800 and one Orbisonic upload about 1,670, so only ONE Orbisonic video fits a day. Its own
+free project gives Orbisonic its own 10,000 units. (Drive keeps using the shared app.)
+
+1. https://console.cloud.google.com → project menu at the top → **New project** → name it
+   e.g. "orbisonic-uploads" → Create → select it.
+2. **APIs & Services → Library** → search **YouTube Data API v3** → **Enable**.
+3. **Google Auth Platform / OAuth consent screen** → Get started → app name "Orbisonic uploads",
+   your email → audience **External** → finish. Then **Audience → Publish app** (In
+   production). Without this the login stops working after 7 days.
+4. **Clients → Create client** → type **Web application** → under *Authorized redirect URIs* add
+   `https://developers.google.com/oauthplayground` → Create. Keep the box with the Client ID and
+   Client secret open (never screenshot it).
+5. GitHub → this repo → Settings → Secrets and variables → Actions → **New repository secret**:
+   `GOOGLE_CLIENT_ID_YT` = the new Client ID, `GOOGLE_CLIENT_SECRET_YT` = the new Client secret.
+6. Make a new YouTube token with this new app: do **Step 2** again, but in the OAuth Playground
+   ⚙️ box paste the NEW Client ID / secret. Sign in, choose the **Orbisonic** channel, allow
+   ("hasn't verified this app" → Advanced → Go to … (unsafe) is fine: it is your own app).
+   Replace the secret `GOOGLE_REFRESH_TOKEN_YT` with the new refresh token.
+7. Run the **Check logins** workflow: it should say "Orbisonic's own Google Cloud project".
+
+Until steps 5 + 6 are both done the bot keeps using the shared quota (the 2:00 PM video is filled
+first, the 4:30 AM one only when the quota has room).
+
 ## Step 3 — Drive permission
 
 1. In the playground, click the ⚙️ gear again and check your own credentials are still there.

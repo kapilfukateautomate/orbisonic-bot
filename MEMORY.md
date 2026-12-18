@@ -357,6 +357,16 @@ Run `git pull` there to refresh it.
   slide whistle + bloop, `toy`: rubber squeak + kazoo, `jelly`: wobble; all soft, <3% above
   4 kHz: tested). Escape videos always get a funny kit; other videos a funny kit half the time
   (`fmt.sound_kit`). color_race got the follow camera too (frames the leader's ring).
+- **18 Dec 2026: owner: "today's 4:30 AM video is not uploaded, why? fix it".** Cause: the
+  shared YouTube quota (10,000/day for both bots). The sister channel's 3 videos cost ~2,270
+  each (its reservation is 2,200), so after one Orbisonic upload (1,670) only ~1,610 units were
+  left: the 11 PM and 11 AM runs stopped calmly ("not enough shared YouTube quota"). Two
+  Orbisonic videos a day cannot fit in the shared project. Fix: optional OWN Google Cloud project
+  for Orbisonic's YouTube login (secrets `GOOGLE_CLIENT_ID_YT` / `GOOGLE_CLIENT_SECRET_YT` + a new
+  `GOOGLE_REFRESH_TOKEN_YT` made with that app; SETUP.md step 2b; `quota.own_project()` skips the
+  shared log). Owner has to do the Google Cloud steps (needs their login). Meanwhile the 2:00 PM
+  slot is always booked first (`schedule.next_free_slot`), so a quota-short day skips 4:30 AM,
+  never 2:00 PM.
 
 ## Open items (next steps)
 

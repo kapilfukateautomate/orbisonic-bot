@@ -44,6 +44,16 @@ COSTS = {"upload": 1600, "thumbnail": 50, "playlist_insert": 50, "playlist_creat
 _log = None
 
 
+def own_project():
+    """True when Orbisonic uploads through its OWN Google Cloud project (secrets
+    GOOGLE_CLIENT_ID_YT / GOOGLE_CLIENT_SECRET_YT set): then it has its own 10,000 units a day and
+    never touches the shared log. 18 Dec 2026: with the sister channel's 3 videos (~2,270 units
+    each) the shared 10,000 had room for only ONE Orbisonic video a day, so the 4:30 AM upload
+    was skipped."""
+    return bool(os.environ.get("GOOGLE_CLIENT_ID_YT", "").strip()
+                and os.environ.get("GOOGLE_CLIENT_SECRET_YT", "").strip())
+
+
 def today():
     return dt.datetime.now(QUOTA_TZ).date().isoformat()
 
