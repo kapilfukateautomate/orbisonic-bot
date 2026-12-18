@@ -455,7 +455,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-18 07:31 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-18 07:36 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -482,6 +482,8 @@ _Refreshed automatically 2026-12-18 07:31 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- f8f4687 2026-12-18 Merge remote-tracking branch 'origin/main' into twoaday
+- 6d7eb27 2026-12-18 Quota: sister channel now 2 videos a day (2 x 2,255), margin 400, Orbisonic 2 a day; one-off 4:30 PM slot on 18 Dec
 - 01f269a 2026-12-18 Merge remote-tracking branch 'origin/main' into quota
 - dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - fc8a488 2026-12-17 Daily Short: update recipe queue
@@ -490,20 +492,20 @@ _Refreshed automatically 2026-12-18 07:31 UTC. Do not edit this part by hand._
 - 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
 - ca12c2b 2026-12-17 Funny sound kits (escapes always, others half), every other video an escape, follow camera for color_race
 - bc987c6 2026-12-17 Merge remote-tracking branch 'origin/main' into ringtunnel
-- a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
-- dc66762 2026-12-17 Ring videos in daily with 6 shapes, push-in/pull-out zoom, follow camera for cage escapes, 2 uploads a day (4:30 AM + 2 PM IST)
 
 **Branches:**
 
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 1125ce9 2026-12-18 Update MEMORY.md (auto)
+- main — f8f4687 2026-12-18 Merge remote-tracking branch 'origin/main' into twoaday
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
-- twoaday — 1 commits not on main — 6d7eb27 2026-12-18 Quota: sister channel now 2 videos a day (2 x 2,255), margin 400, Orbisonic 2 a day; one-off 4:30 PM slot on 18 Dec
+- twoaday — 0 commits not on main — 6d7eb27 2026-12-18 Quota: sister channel now 2 videos a day (2 x 2,255), margin 400, Orbisonic 2 a day; one-off 4:30 PM slot on 18 Dec
 
 **Recent workflow runs:**
 
-- 2026-12-18T07:31 Tests (twoaday) — 
+- 2026-12-18T07:35 Daily Short (main) — 
+- 2026-12-18T07:35 Tests (main) — 
+- 2026-12-18T07:31 Tests (twoaday) — success
 - 2026-12-18T07:18 Tests (main) — success
 - 2026-12-18T07:13 Tests (quota) — success
 - 2026-12-18T06:02 Daily Short (main) — success
@@ -511,6 +513,4 @@ _Refreshed automatically 2026-12-18 07:31 UTC. Do not edit this part by hand._
 - 2026-12-17T14:05 Tests (main) — success
 - 2026-12-17T14:05 Tests (main) — success
 - 2026-12-17T13:55 Tests (funny) — success
-- 2026-12-17T13:50 Make test video (funny) — success
-- 2026-12-17T13:49 Make test video (funny) — success
 <!-- AUTO:END -->
