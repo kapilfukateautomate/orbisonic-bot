@@ -382,6 +382,14 @@ Run `git pull` there to refresh it.
   (no number = picked first); `make_video` re-uses the finished MP4 from Drive (no new render).
   Order: 4:30 PM today (extra slot), 2 PM 19 Dec, 4:30 AM 19 Dec. The hand-started run that was
   rendering a fresh 543-ring copy for 4:30 PM was cancelled before it uploaded (0014 stays queued).
+- **19 Dec 2026: owner: "why is today's 4:30 AM video not uploaded".** The 4:30 PM (squares) and
+  2 PM 19 Dec (643 rings) went out, but the 11 PM run found only 1,307 units left in the shared
+  quota day (18 Dec Pacific): besides its 2 Shorts the sister channel's "Upload owner videos" and
+  "Long video" jobs had uploaded first (they use whatever is left after the reservations). Fix:
+  the daily runs now start right after the quota day resets (midnight Pacific = 1:30 PM IST):
+  1:40 PM IST books tomorrow's 4:30 AM, 2:15 PM IST books tomorrow's 2:00 PM; 5 PM and 11 PM IST
+  are backups (11 AM run removed: end of the quota day, always short). The missed shape_cages test
+  video is next in the queue (4:30 AM 20 Dec).
 
 ## Open items (next steps)
 

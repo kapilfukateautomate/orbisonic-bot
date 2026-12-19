@@ -1,6 +1,8 @@
 # Two Orbisonic Shorts a day (owner, 17 Dec 2026), scheduled to go public at 4:30 AM and 2:00 PM
-# India time (bot/schedule.py). Each scheduled run fills the earliest empty slot of the next
-# 24 hours (one video per run); three runs a day so a late or skipped run is caught up.
+# India time (bot/schedule.py). Each scheduled run fills one empty slot of the next 24 hours.
+# 19 Dec 2026: the shared YouTube quota day starts at 1:30 PM India time (midnight Pacific). Both
+# uploads now run RIGHT AFTER that, before the sister channel's extra jobs (owner videos, long
+# video) use what is left; on 18 Dec those ran first and the 4:30 AM video found no quota.
 #
 # SAFETY SWITCH: the scheduled runs do nothing until the repo variable UPLOAD_ENABLED is
 # "true" (Settings → Secrets and variables → Actions → Variables). See SETUP.md.
@@ -9,9 +11,10 @@ name: Daily Short
 
 on:
   schedule:
-    - cron: "30 5 * * *"      # 11:00 AM India time (books today's 2:00 PM if still empty)
-    - cron: "30 11 * * *"     # 5:00 PM India time (books tomorrow's 4:30 AM)
-    - cron: "30 17 * * *"     # 11:00 PM India time (books tomorrow's 2:00 PM)
+    - cron: "10 8 * * *"      # 1:40 PM India time (books tomorrow's 4:30 AM)
+    - cron: "45 8 * * *"      # 2:15 PM India time (books tomorrow's 2:00 PM)
+    - cron: "30 11 * * *"     # 5:00 PM India time (backup: fills a slot a late run missed)
+    - cron: "30 17 * * *"     # 11:00 PM India time (backup)
   workflow_dispatch:
     inputs:
       when:
