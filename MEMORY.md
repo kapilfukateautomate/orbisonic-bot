@@ -489,11 +489,11 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-19 13:59 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
-- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
-- **All concepts in code** (35): billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum, doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph, hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle, pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, ring_tunnel, shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot, ulam_primes
+- **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel, ring_countdown, tune_rings
+- **All concepts in code** (37): billiards, caustic_cup, chaos_game, chladni, collatz_coral, color_race, double_pendulum, doubling_race, dragon_fold, escape_clone, fourier_draw, gate_maze, gear_bloom, harmonograph, hilbert_line, koch_snowflake, langtons_ant, lorenz, melody_escape, newton_cradle, pendulum_wave, pi_blocks, planet_orbits, polygon_flips, pythagoras_tree, recaman, ring_countdown, ring_tunnel, shape_cages, sierpinski_carpet, snowflake, spirograph, sunflower, times_table, torus_knot, tune_rings, ulam_primes
 
 **Queue (next videos, in order):**
 
@@ -504,6 +504,8 @@ _Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
 - 0019_gate_maze — gate_maze — Math Race: Same Gates, Different Order
 - 0020_ring_tunnel — ring_tunnel — One Ball vs 630 Octagons: Guess The Tune
 - 0021_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
+- Escape_1794 — ring_countdown — Can It Escape 1,794 Rings?
+- Escape_2048 — tune_rings — Can You Name This Tune? 2,048 Rings
 
 **Last uploads (recipes/done):**
 
@@ -516,6 +518,9 @@ _Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- bc6ebbc 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs2
+- 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
+- abb7f6d 2026-12-19 Owner's brief patterns into daily uploads: ring_countdown + tune_rings (brief renderers, varied per video); queue the two approved brief videos as-is
 - 1abd60c 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs
 - ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
 - 919dc29 2026-12-19 Daily Short: update recipe queue
@@ -523,17 +528,14 @@ _Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
 - ddef65f 2026-12-19 Daily Short: update recipe queue
 - 6cdbb47 2026-12-19 Merge remote-tracking branch 'origin/main' into cron
 - 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
-- 0ecf498 2026-12-18 Daily Short: update recipe queue
-- 6927da1 2026-12-18 Daily Short: update recipe queue
-- 3c752b6 2026-12-18 Merge remote-tracking branch 'origin/main' into reuse
 
 **Branches:**
 
 - briefs — 0 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
-- briefs2 — 2 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
+- briefs2 — 0 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 055163a 2026-12-19 Update MEMORY.md (auto)
+- main — bc6ebbc 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs2
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -541,7 +543,8 @@ _Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-19T13:55 Tests (briefs2) — 
+- 2026-12-19T13:59 Tests (main) — 
+- 2026-12-19T13:55 Tests (briefs2) — success
 - 2026-12-19T13:49 Tests (briefs2) — success
 - 2026-12-19T13:37 Render brief (main) — success
 - 2026-12-19T13:33 Tests (main) — success
@@ -550,5 +553,4 @@ _Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
 - 2026-12-19T09:14 Daily Short (main) — success
 - 2026-12-19T08:43 Daily Short (main) — success
 - 2026-12-19T06:32 Tests (main) — success
-- 2026-12-19T06:27 Tests (cron) — success
 <!-- AUTO:END -->
