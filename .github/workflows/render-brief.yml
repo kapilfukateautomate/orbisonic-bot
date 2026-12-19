@@ -1,0 +1,92 @@
+# Renders an owner-supplied video brief (briefs/<name>/: the renderer exactly as given) on
+# GitHub, checks it (briefs/check.py) and saves the MP4 in Drive "Orbisonic/finished/".
+# Never uploads to YouTube. GitHub → Actions → "Render brief" → Run workflow.
+name: Render brief
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: "Which brief"
+        type: choice
+        options: [both, escape_1794, escape_2048]
+        default: both
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        run: |
+          if [ "${{ inputs.brief }}" = "both" ]; then
+            echo 'list=["escape_1794","escape_2048"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'list=["${{ inputs.brief }}"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        brief: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bot
+      - name: Open Sans (the briefs' lettering)
+        run: |
+          sudo apt-get install -y -qq fonts-open-sans > /dev/null
+          ls /usr/share/fonts/truetype/open-sans/
+          for f in Bold ExtraBold; do
+            test -f "/usr/share/fonts/truetype/open-sans/OpenSans-$f.ttf" || { echo "::error::OpenSans-$f.ttf missing"; exit 1; }
+          done
+      - name: Preview
+        working-directory: briefs/${{ matrix.brief }}
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "${{ matrix.brief }}" = "escape_1794" ]; then python render.py preview; else python rings.py preview; fi
+      - name: Render the video
+        working-directory: briefs/${{ matrix.brief }}
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          start=$(date +%s)
+          if [ "${{ matrix.brief }}" = "escape_1794" ]; then python render.py; else python rings.py; fi
+          echo "rendered in $(( $(date +%s) - start )) s"
+      - name: Check it (count, size, fps, length, audio)
+        working-directory: briefs/${{ matrix.brief }}
+        run: python ../check.py "${{ matrix.brief }}"
+      - name: Save in Drive
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN_DRIVE: ${{ secrets.GOOGLE_REFRESH_TOKEN_DRIVE }}
+          SHARED_QUOTA_FOLDER: ${{ secrets.SHARED_QUOTA_FOLDER }}
+        run: |
+          python - <<'EOF'
+          import glob
+          from bot import drive
+          service = drive.connect()
+          folders = drive.setup_folders(service)
+          mp4 = glob.glob("briefs/${{ matrix.brief }}/*.mp4")[0]
+          fid = drive.upload_id(service, mp4, folders["finished"], "video/mp4")
+          print(f"Saved in Drive: Orbisonic/finished/{mp4.split('/')[-1]} - https://drive.google.com/file/d/{fid}/view")
+          EOF
+      - name: Keep preview + check frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: look-${{ matrix.brief }}
+          path: |
+            briefs/${{ matrix.brief }}/*.jpg
+          retention-days: 7
+      - name: Keep the video on this run page (7 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.brief }}
+          path: briefs/${{ matrix.brief }}/*.mp4
+          retention-days: 7

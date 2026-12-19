@@ -390,6 +390,13 @@ Run `git pull` there to refresh it.
   1:40 PM IST books tomorrow's 4:30 AM, 2:15 PM IST books tomorrow's 2:00 PM; 5 PM and 11 PM IST
   are backups (11 AM run removed: end of the quota day, always short). The missed shape_cages test
   video is next in the queue (4:30 AM 20 Dec).
+- **19 Dec 2026: owner added two briefs (Escape 1,794 rings, 20 s; Escape 2,048 rings "Can you
+  name this tune?" Ode to Joy, 41 s; each a complete Python renderer) and asked to make the videos
+  from them.** Renderers copied UNCHANGED into `briefs/escape_1794/` and `briefs/escape_2048/`
+  (checked identical to the briefs). New workflow "Render brief" renders them on GitHub (never on
+  the laptop), checks them (`briefs/check.py`: count only goes down, never below 0, the brief's
+  key numbers, 720x1280 60 fps, length, frames, AAC) and saves the MP4 in Drive
+  Orbisonic/finished/. Not uploaded to YouTube until the owner says so.
 
 ## Open items (next steps)
 
