@@ -397,6 +397,19 @@ Run `git pull` there to refresh it.
   the laptop), checks them (`briefs/check.py`: count only goes down, never below 0, the brief's
   key numbers, 720x1280 60 fps, length, frames, AAC) and saves the MP4 in Drive
   Orbisonic/finished/. Not uploaded to YouTube until the owner says so.
+- **19 Dec 2026: owner watched both brief videos: "add this both patterns to our daily uploads on
+  yt".** Two new ACTIVE patterns (family escapes, so they share the every-other-video escape
+  rotation): `ring_countdown` (brief Escape_1794) and `tune_rings` (brief Escape_2048). FORMAT
+  "script": the renderer is the brief's own code in `bot/scripted/` (countdown.py, tune.py +
+  common.py; 720x1280 60 fps, own sound), driven by environment variables that the concept
+  module sets per video: ring_countdown = rings 1,100-2,499, colour turn, key, start angle;
+  tune_rings = rings 1,200-2,699, tune (Ode to Joy 30%, else another public-domain tune from
+  melodies.py, moved to the brief's range), order of runs/bounces (same totals, so longest run
+  at 32 s, gold last ring at 37 s, out at 39.5 s), colours, star field. With no variables set
+  they draw exactly the brief's frames (tests/test_scripted.py checks this against `briefs/`).
+  make_video runs them through `bot/scripted.run`. Open Sans font added to setup-bot. The two
+  approved brief videos themselves go out first, unchanged: queue recipes `Escape_1794.json` /
+  `Escape_2048.json` (named like their Drive files, so the finished MP4s are uploaded as-is).
 
 ## Open items (next steps)
 

@@ -59,6 +59,13 @@ S2_TITLES = {
     "ring_tunnel": ["One Ball vs {final:,} {shapes}: Guess The Tune",
                     "{final:,} {shapes}, One Ball, One Hidden Song",
                     "{shape} Breaker: Every Bounce Plays A Note"],
+    # the owner's own designs (briefs, 19 Dec 2026)
+    "ring_countdown": ["Can It Escape {final:,} Rings?",
+                       "{final:,} Rings Left: Can The Ball Escape?",
+                       "One Ball vs {final:,} Spinning Rings"],
+    "tune_rings": ["Can You Name This Tune? {final:,} Rings",
+                   "{final:,} Rings, One Ball: Name The Tune",
+                   "Name This Tune Before The Ball Escapes"],
 }
 
 S2_DESCRIPTIONS = {
@@ -145,6 +152,15 @@ S2_DESCRIPTIONS = {
         "public-domain tune. When it fits through a gap, that ring breaks. Where the gaps happen to "
         "line up it smashes many rings in a row; where they do not, it is trapped for a while. "
         "Did you name the tune before it broke out?"),
+    "ring_countdown": (
+        "Headphones on. One ball inside a stack of spinning rings, each with one gap, and the "
+        "counter shows how many are left. It bounces around the inside until the gaps line up, then "
+        "tears through hundreds of rings in one run. Seven runs, one ring left... can it escape?"),
+    "tune_rings": (
+        "Headphones on. One ball inside thousands of thin spinning rings, each with one gap. Every "
+        "bounce knocks, every broken ring clicks, and the music is a famous tune (public domain). "
+        "The longest run comes near the end, then the last gold ring. Can you name the tune? "
+        "Answer in the comments \U0001F447"),
 }
 
 S2_TAGS = {
@@ -168,6 +184,8 @@ S2_TAGS = {
     "ulam_primes": ["prime numbers", "ulam spiral", "primes", "number theory", "math"],
     "langtons_ant": ["langtons ant", "cellular automaton", "chaos", "emergence", "math"],
     "ring_tunnel": ["ball escape", "rings", "guess the song", "bouncing ball", "satisfying"],
+    "ring_countdown": ["ball escape", "rings", "can it escape", "bouncing ball", "satisfying"],
+    "tune_rings": ["ball escape", "rings", "guess the song", "name the tune", "satisfying"],
 }
 
 S2_HASHTAGS = {
@@ -190,4 +208,6 @@ S2_HASHTAGS = {
     "ulam_primes": "#shorts #math #primes #numbers #satisfying",
     "langtons_ant": "#shorts #math #chaos #emergence #satisfying",
     "ring_tunnel": "#shorts #satisfying #guessthesong #physics #simulation",
+    "ring_countdown": "#shorts #satisfying #ballescape #physics #simulation",
+    "tune_rings": "#shorts #satisfying #guessthesong #physics #simulation",
 }

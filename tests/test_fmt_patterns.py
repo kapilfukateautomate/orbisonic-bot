@@ -8,7 +8,7 @@ import pytest
 from bot.sim import concepts, fmt, theme
 
 W, H, FPS = 270, 480, 30
-NAMES = sorted(n for n, m in concepts.ALL.items() if getattr(m, "FORMAT", "build") != "event")
+NAMES = sorted(n for n, m in concepts.ALL.items() if getattr(m, "FORMAT", "build") not in ("event", "script"))
 
 
 def recipe_for(name, seed=7, duration=40):

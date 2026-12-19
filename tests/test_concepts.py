@@ -4,6 +4,8 @@ import pytest
 from bot.sim import concepts, fmt
 
 W, H, FPS = 270, 480, 30
+# the owner's brief patterns render with their own scripts (tests/test_scripted.py)
+BUILT = [n for n, m in concepts.ALL.items() if getattr(m, "FORMAT", "build") != "script"]
 
 
 def recipe_for(name, seed=7, duration=20):
@@ -13,7 +15,7 @@ def recipe_for(name, seed=7, duration=20):
     return r
 
 
-@pytest.mark.parametrize("name", list(concepts.ALL))
+@pytest.mark.parametrize("name", BUILT)
 def test_every_concept_makes_valid_frames_and_sorted_events(name):
     scene = concepts.build(recipe_for(name), W, H, FPS)
     assert scene.n_frames == 20 * FPS
@@ -35,7 +37,7 @@ def test_every_concept_makes_valid_frames_and_sorted_events(name):
             assert spec.question and spec.counter
 
 
-@pytest.mark.parametrize("name", list(concepts.ALL))
+@pytest.mark.parametrize("name", BUILT)
 def test_first_frame_is_not_empty_and_has_music(name):
     scene = concepts.build(recipe_for(name, duration=40), W, H, FPS)
     first = scene.frame(0)

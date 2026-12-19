@@ -1,4 +1,4 @@
-# Shared setup: Python (with pip cache), ffmpeg, a bold font, Python packages.
+# Shared setup: Python (with pip cache), ffmpeg, fonts (Open Sans: the owner's brief patterns), Python packages.
 name: Set up the Orbisonic bot
 description: Python, ffmpeg, fonts and packages
 runs:
@@ -15,7 +15,7 @@ runs:
       shell: bash
       run: |
         sudo apt-get update -qq
-        sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+        sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-open-sans > /dev/null
 
     - name: Install Python packages
       shell: bash

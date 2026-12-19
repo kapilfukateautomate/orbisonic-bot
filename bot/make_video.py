@@ -43,14 +43,21 @@ def produce(recipe, stem, out_dir, w, h):
     """Render the video. Returns (mp4_path, preview_path, meta_path)."""
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
-    scene = concepts.build(recipe, w, h, FPS)
-    wav = sound.make_wav(scene.events, scene.duration, os.path.join(out_dir, f"{stem}.wav"),
-                         music=scene.music)
-    print(f"Sound ready ({len(scene.events):,} sound events, {time.time() - t0:.0f}s).")
-    mp4 = os.path.join(out_dir, f"{stem}.mp4")
-    preview = os.path.join(out_dir, f"{stem}_preview.jpg")
-    secs = render.render_video(scene, wav, mp4, w, h, preview_path=preview)
-    os.remove(wav)
+    mod = concepts.get(recipe["concept"])
+    if getattr(mod, "FORMAT", "") == "script":          # the owner's brief patterns (bot/scripted/)
+        from . import scripted
+        mp4, preview, secs = scripted.run(mod.SCRIPT, mod.env(recipe), out_dir, stem)
+        frames = mod.DURATION * FPS
+    else:
+        scene = concepts.build(recipe, w, h, FPS)
+        wav = sound.make_wav(scene.events, scene.duration, os.path.join(out_dir, f"{stem}.wav"),
+                             music=scene.music)
+        print(f"Sound ready ({len(scene.events):,} sound events, {time.time() - t0:.0f}s).")
+        mp4 = os.path.join(out_dir, f"{stem}.mp4")
+        preview = os.path.join(out_dir, f"{stem}_preview.jpg")
+        secs = render.render_video(scene, wav, mp4, w, h, preview_path=preview)
+        os.remove(wav)
+        frames = scene.n_frames
     pkg = texts.package(recipe)
     meta = os.path.join(out_dir, f"{stem}_metadata.txt")
     with open(meta, "w", encoding="utf-8") as fh:
@@ -58,7 +65,7 @@ def produce(recipe, stem, out_dir, w, h):
                  f"TAGS: {', '.join(pkg['tags'])}\n\nRECIPE:\n{json.dumps(recipe, indent=2)}\n")
     size = os.path.getsize(mp4) / 1024 / 1024
     summary(f"## 🎬 {pkg['title']}\n\nConcept **{recipe['concept']}** · rendered in "
-            f"**{secs / 60:.1f} min** ({secs / scene.n_frames:.3f} s per frame) · {size:.1f} MB")
+            f"**{secs / 60:.1f} min** ({secs / frames:.3f} s per frame) · {size:.1f} MB")
     return mp4, preview, meta
 
 
