@@ -469,7 +469,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 06:33 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-19 13:29 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -477,26 +477,28 @@ _Refreshed automatically 2026-12-19 06:33 UTC. Do not edit this part by hand._
 
 **Queue (next videos, in order):**
 
-- 0014_ring_tunnel — ring_tunnel — Ring Breaker: Every Bounce Plays A Note
 - 0015_koch_snowflake — koch_snowflake — Fractal Snowflake With An Endless Edge
 - 0016_melody_escape — melody_escape — Bouncing Ball Plays A Famous Song: Name It?
 - 0017_chladni — chladni — Chladni Plate: Sound Draws With Sand
 - 0018_shape_cages — shape_cages — Spinning Shapes Escape: Every Run Is New
 - 0019_gate_maze — gate_maze — Math Race: Same Gates, Different Order
 - 0020_ring_tunnel — ring_tunnel — One Ball vs 630 Octagons: Guess The Tune
-- test_shape_cages_231430 — shape_cages — Spinning Shapes Escape: Every Run Is New
+- 0021_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
 
 **Last uploads (recipes/done):**
 
-- 0011_shape_cages — shape_cages — https://youtu.be/CmaU5qFXRZc
-- 0012_polygon_flips — polygon_flips — https://youtu.be/vjMz3TN5kt4
 - 0013_pendulum_wave — pendulum_wave — https://youtu.be/MJQ343tvDYQ
+- 0014_ring_tunnel — ring_tunnel — https://youtu.be/6pxw5xHL-rs
 - test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
 - test_ring_tunnel_164129 — ring_tunnel — https://youtu.be/sFn4i1a9WN0
 - test_ring_tunnel_799325 — ring_tunnel — https://youtu.be/SY-HMjpLO3U
+- test_shape_cages_231430 — shape_cages — https://youtu.be/_Xv0WuN6rCQ
 
 **Recent commits on main:**
 
+- 919dc29 2026-12-19 Daily Short: update recipe queue
+- 0916db8 2026-12-19 Daily Short: update recipe queue
+- ddef65f 2026-12-19 Daily Short: update recipe queue
 - 6cdbb47 2026-12-19 Merge remote-tracking branch 'origin/main' into cron
 - 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - 0ecf498 2026-12-18 Daily Short: update recipe queue
@@ -504,15 +506,13 @@ _Refreshed automatically 2026-12-19 06:33 UTC. Do not edit this part by hand._
 - 3c752b6 2026-12-18 Merge remote-tracking branch 'origin/main' into reuse
 - e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - f8f4687 2026-12-18 Merge remote-tracking branch 'origin/main' into twoaday
-- 6d7eb27 2026-12-18 Quota: sister channel now 2 videos a day (2 x 2,255), margin 400, Orbisonic 2 a day; one-off 4:30 PM slot on 18 Dec
-- 01f269a 2026-12-18 Merge remote-tracking branch 'origin/main' into quota
-- dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 
 **Branches:**
 
+- briefs — 1 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 6cdbb47 2026-12-19 Merge remote-tracking branch 'origin/main' into cron
+- main — 919dc29 2026-12-19 Daily Short: update recipe queue
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -520,14 +520,14 @@ _Refreshed automatically 2026-12-19 06:33 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-19T06:32 Tests (main) — 
+- 2026-12-19T13:29 Tests (briefs) — 
+- 2026-12-19T11:57 Daily Short (main) — success
+- 2026-12-19T09:14 Daily Short (main) — success
+- 2026-12-19T08:43 Daily Short (main) — success
+- 2026-12-19T06:32 Tests (main) — success
 - 2026-12-19T06:27 Tests (cron) — success
 - 2026-12-19T05:56 Daily Short (main) — success
 - 2026-12-18T17:57 Daily Short (main) — success
 - 2026-12-18T12:06 Daily Short (main) — success
 - 2026-12-18T07:49 Daily Short (main) — success
-- 2026-12-18T07:49 Tests (main) — success
-- 2026-12-18T07:43 Tests (reuse) — success
-- 2026-12-18T07:35 Daily Short (main) — cancelled
-- 2026-12-18T07:35 Tests (main) — success
 <!-- AUTO:END -->
