@@ -469,7 +469,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 06:27 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-19 06:33 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -497,6 +497,8 @@ _Refreshed automatically 2026-12-19 06:27 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 6cdbb47 2026-12-19 Merge remote-tracking branch 'origin/main' into cron
+- 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - 0ecf498 2026-12-18 Daily Short: update recipe queue
 - 6927da1 2026-12-18 Daily Short: update recipe queue
 - 3c752b6 2026-12-18 Merge remote-tracking branch 'origin/main' into reuse
@@ -505,14 +507,12 @@ _Refreshed automatically 2026-12-19 06:27 UTC. Do not edit this part by hand._
 - 6d7eb27 2026-12-18 Quota: sister channel now 2 videos a day (2 x 2,255), margin 400, Orbisonic 2 a day; one-off 4:30 PM slot on 18 Dec
 - 01f269a 2026-12-18 Merge remote-tracking branch 'origin/main' into quota
 - dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
-- fc8a488 2026-12-17 Daily Short: update recipe queue
-- 6b5bf10 2026-12-17 Queue: drop the 6 auto-made recipes from the old rotation; the next run refills it (every other video an escape)
 
 **Branches:**
 
-- cron — 1 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
+- cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — dc04e4d 2026-12-18 Update MEMORY.md (auto)
+- main — 6cdbb47 2026-12-19 Merge remote-tracking branch 'origin/main' into cron
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -520,7 +520,8 @@ _Refreshed automatically 2026-12-19 06:27 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-19T06:27 Tests (cron) — 
+- 2026-12-19T06:32 Tests (main) — 
+- 2026-12-19T06:27 Tests (cron) — success
 - 2026-12-19T05:56 Daily Short (main) — success
 - 2026-12-18T17:57 Daily Short (main) — success
 - 2026-12-18T12:06 Daily Short (main) — success
@@ -529,5 +530,4 @@ _Refreshed automatically 2026-12-19 06:27 UTC. Do not edit this part by hand._
 - 2026-12-18T07:43 Tests (reuse) — success
 - 2026-12-18T07:35 Daily Short (main) — cancelled
 - 2026-12-18T07:35 Tests (main) — success
-- 2026-12-18T07:31 Tests (twoaday) — success
 <!-- AUTO:END -->
