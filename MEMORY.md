@@ -476,7 +476,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 13:29 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-19 13:34 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -503,6 +503,8 @@ _Refreshed automatically 2026-12-19 13:29 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 1abd60c 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs
+- ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
 - 919dc29 2026-12-19 Daily Short: update recipe queue
 - 0916db8 2026-12-19 Daily Short: update recipe queue
 - ddef65f 2026-12-19 Daily Short: update recipe queue
@@ -511,15 +513,13 @@ _Refreshed automatically 2026-12-19 13:29 UTC. Do not edit this part by hand._
 - 0ecf498 2026-12-18 Daily Short: update recipe queue
 - 6927da1 2026-12-18 Daily Short: update recipe queue
 - 3c752b6 2026-12-18 Merge remote-tracking branch 'origin/main' into reuse
-- e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
-- f8f4687 2026-12-18 Merge remote-tracking branch 'origin/main' into twoaday
 
 **Branches:**
 
-- briefs — 1 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
+- briefs — 0 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 919dc29 2026-12-19 Daily Short: update recipe queue
+- main — 1abd60c 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -527,7 +527,8 @@ _Refreshed automatically 2026-12-19 13:29 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-19T13:29 Tests (briefs) — 
+- 2026-12-19T13:33 Tests (main) — 
+- 2026-12-19T13:29 Tests (briefs) — success
 - 2026-12-19T11:57 Daily Short (main) — success
 - 2026-12-19T09:14 Daily Short (main) — success
 - 2026-12-19T08:43 Daily Short (main) — success
@@ -536,5 +537,4 @@ _Refreshed automatically 2026-12-19 13:29 UTC. Do not edit this part by hand._
 - 2026-12-19T05:56 Daily Short (main) — success
 - 2026-12-18T17:57 Daily Short (main) — success
 - 2026-12-18T12:06 Daily Short (main) — success
-- 2026-12-18T07:49 Daily Short (main) — success
 <!-- AUTO:END -->
