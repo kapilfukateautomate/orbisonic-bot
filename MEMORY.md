@@ -476,7 +476,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 13:49 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-19 13:55 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel
@@ -517,10 +517,10 @@ _Refreshed automatically 2026-12-19 13:49 UTC. Do not edit this part by hand._
 **Branches:**
 
 - briefs — 0 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
-- briefs2 — 1 commits not on main — abb7f6d 2026-12-19 Owner's brief patterns into daily uploads: ring_countdown + tune_rings (brief renderers, varied per video); queue the two approved brief videos as-is
+- briefs2 — 2 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — afe437a 2026-12-19 Update MEMORY.md (auto)
+- main — 055163a 2026-12-19 Update MEMORY.md (auto)
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -528,7 +528,8 @@ _Refreshed automatically 2026-12-19 13:49 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-19T13:49 Tests (briefs2) — 
+- 2026-12-19T13:55 Tests (briefs2) — 
+- 2026-12-19T13:49 Tests (briefs2) — success
 - 2026-12-19T13:37 Render brief (main) — success
 - 2026-12-19T13:33 Tests (main) — success
 - 2026-12-19T13:29 Tests (briefs) — success
@@ -537,5 +538,4 @@ _Refreshed automatically 2026-12-19 13:49 UTC. Do not edit this part by hand._
 - 2026-12-19T08:43 Daily Short (main) — success
 - 2026-12-19T06:32 Tests (main) — success
 - 2026-12-19T06:27 Tests (cron) — success
-- 2026-12-19T05:56 Daily Short (main) — success
 <!-- AUTO:END -->
