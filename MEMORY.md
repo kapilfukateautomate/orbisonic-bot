@@ -489,7 +489,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 13:59 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel, ring_countdown, tune_rings
@@ -535,7 +535,7 @@ _Refreshed automatically 2026-12-19 13:59 UTC. Do not edit this part by hand._
 - briefs2 — 0 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — bc6ebbc 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs2
+- main — 66150c5 2026-12-19 Update MEMORY.md (auto)
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -543,7 +543,8 @@ _Refreshed automatically 2026-12-19 13:59 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
-- 2026-12-19T13:59 Tests (main) — 
+- 2026-12-19T17:54 Daily Short (main) — success
+- 2026-12-19T13:59 Tests (main) — success
 - 2026-12-19T13:55 Tests (briefs2) — success
 - 2026-12-19T13:49 Tests (briefs2) — success
 - 2026-12-19T13:37 Render brief (main) — success
@@ -552,5 +553,4 @@ _Refreshed automatically 2026-12-19 13:59 UTC. Do not edit this part by hand._
 - 2026-12-19T11:57 Daily Short (main) — success
 - 2026-12-19T09:14 Daily Short (main) — success
 - 2026-12-19T08:43 Daily Short (main) — success
-- 2026-12-19T06:32 Tests (main) — success
 <!-- AUTO:END -->
