@@ -131,7 +131,7 @@ def test_tune_only_goes_down_longest_run_at_32s_and_out_at_39_5(seed, monkeypatc
     assert longest[0] == pytest.approx(32.0) and longest[1] == pytest.approx(5.0)
     assert shown_tune(g, 37.0) == 1 and shown_tune(g, 39.4) == 1 and shown_tune(g, 39.6) == 0
     notes, roots = g["tune"]()
-    assert len(notes) == 80 and len(roots) == 32
+    assert len(notes) == (82 if r["tune"] == "ode_to_joy" else 80) and len(roots) == 32   # the brief's rhythm: 82
     g["draw"](37.0)
 
 
