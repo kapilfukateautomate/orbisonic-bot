@@ -489,7 +489,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-20 18:51 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel, ring_countdown, tune_rings
@@ -504,13 +504,11 @@ _Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
 - 0019_gate_maze — gate_maze — Math Race: Same Gates, Different Order
 - 0020_ring_tunnel — ring_tunnel — One Ball vs 630 Octagons: Guess The Tune
 - 0021_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
-- Escape_1794 — ring_countdown — Can It Escape 1,794 Rings?
-- Escape_2048 — tune_rings — Can You Name This Tune? 2,048 Rings
 
 **Last uploads (recipes/done):**
 
-- 0013_pendulum_wave — pendulum_wave — https://youtu.be/MJQ343tvDYQ
-- 0014_ring_tunnel — ring_tunnel — https://youtu.be/6pxw5xHL-rs
+- Escape_1794 — ring_countdown — https://youtu.be/5AnislGH_g8
+- Escape_2048 — tune_rings — https://youtu.be/GYZ_L4RoqMA
 - test_gear_bloom_328737 — gear_bloom — https://youtu.be/tjyxhPHLhPc
 - test_ring_tunnel_164129 — ring_tunnel — https://youtu.be/sFn4i1a9WN0
 - test_ring_tunnel_799325 — ring_tunnel — https://youtu.be/SY-HMjpLO3U
@@ -518,6 +516,8 @@ _Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 742f2f9 2026-12-20 Daily Short: update recipe queue
+- 98bca3a 2026-12-20 Daily Short: update recipe queue
 - bc6ebbc 2026-12-19 Merge remote-tracking branch 'origin/main' into briefs2
 - 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - abb7f6d 2026-12-19 Owner's brief patterns into daily uploads: ring_countdown + tune_rings (brief renderers, varied per video); queue the two approved brief videos as-is
@@ -526,8 +526,6 @@ _Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
 - 919dc29 2026-12-19 Daily Short: update recipe queue
 - 0916db8 2026-12-19 Daily Short: update recipe queue
 - ddef65f 2026-12-19 Daily Short: update recipe queue
-- 6cdbb47 2026-12-19 Merge remote-tracking branch 'origin/main' into cron
-- 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 
 **Branches:**
 
@@ -535,7 +533,7 @@ _Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
 - briefs2 — 0 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 66150c5 2026-12-19 Update MEMORY.md (auto)
+- main — 742f2f9 2026-12-20 Daily Short: update recipe queue
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 0 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -543,14 +541,14 @@ _Refreshed automatically 2026-12-19 18:43 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
+- 2026-12-20T18:06 Daily Short (main) — success
+- 2026-12-20T11:57 Daily Short (main) — success
+- 2026-12-20T09:14 Daily Short (main) — success
+- 2026-12-20T08:46 Daily Short (main) — success
 - 2026-12-19T17:54 Daily Short (main) — success
 - 2026-12-19T13:59 Tests (main) — success
 - 2026-12-19T13:55 Tests (briefs2) — success
 - 2026-12-19T13:49 Tests (briefs2) — success
 - 2026-12-19T13:37 Render brief (main) — success
 - 2026-12-19T13:33 Tests (main) — success
-- 2026-12-19T13:29 Tests (briefs) — success
-- 2026-12-19T11:57 Daily Short (main) — success
-- 2026-12-19T09:14 Daily Short (main) — success
-- 2026-12-19T08:43 Daily Short (main) — success
 <!-- AUTO:END -->
