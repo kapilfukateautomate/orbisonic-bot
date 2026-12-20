@@ -1,0 +1,36 @@
+{
+  "concept": "tune_rings",
+  "seed": 2048,
+  "duration_s": 41,
+  "rings": 2048,
+  "tune": "ode_to_joy",
+  "runs": [
+    4,
+    6,
+    3,
+    8,
+    5,
+    7,
+    4,
+    5,
+    10,
+    0
+  ],
+  "miss": [
+    3,
+    2,
+    3,
+    1,
+    3,
+    2,
+    2,
+    3,
+    2,
+    5
+  ],
+  "pal": 0,
+  "stars": 78,
+  "title": "Can You Name This Tune? 2,048 Rings",
+  "reuse_finished_video": true,
+  "youtube_video_id": "GYZ_L4RoqMA"
+}
