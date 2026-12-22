@@ -1,0 +1,10 @@
+{
+  "concept": "caustic_cup",
+  "seed": 48795,
+  "duration_s": 32,
+  "palette": "sunset",
+  "bounces": 4,
+  "rays": 180,
+  "sides": 3,
+  "title": "Light In A Round Mirror Draws This"
+}
