@@ -1,0 +1,35 @@
+{
+  "concept": "tune_rings",
+  "seed": 328240,
+  "duration_s": 41,
+  "palette": "cyber",
+  "rings": 2424,
+  "tune": "mountain_king",
+  "runs": [
+    4,
+    7,
+    6,
+    5,
+    8,
+    5,
+    4,
+    3,
+    10,
+    0
+  ],
+  "miss": [
+    1,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    5
+  ],
+  "pal": 5,
+  "stars": 692,
+  "title": "2,424 Rings, One Ball: Name The Tune"
+}
