@@ -489,7 +489,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-23 18:55 UTC. Do not edit this part by hand._
+_Refreshed automatically 2026-12-24 18:52 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel, ring_countdown, tune_rings
@@ -497,13 +497,13 @@ _Refreshed automatically 2026-12-23 18:55 UTC. Do not edit this part by hand._
 
 **Queue (next videos, in order):**
 
-- 0021_doubling_race — doubling_race — Exponential Growth: 20 Gates, A Million Balls
-- 0022_ring_countdown — ring_countdown — 2,141 Rings Left: Can The Ball Escape?
 - 0023_dragon_fold — dragon_fold — Dragon Curve: Fold A Paper Strip And Unfold
 - 0024_tune_rings — tune_rings — 2,424 Rings, One Ball: Name The Tune
 - 0025_caustic_cup — caustic_cup — Light In A Round Mirror Draws This
 - 0026_melody_escape — melody_escape — Guess The Song: Every Bounce Is A Note
 - 0027_color_race — color_race — Color Race: 3 Balls, 11 Spinning Rings
+- 0028_shape_cages — shape_cages — Ball Escapes 11 Spinning Shapes
+- 0029_pythagoras_tree — pythagoras_tree — Fractal Tree Made Only Of Squares
 
 **Last uploads (recipes/done):**
 
@@ -516,6 +516,9 @@ _Refreshed automatically 2026-12-23 18:55 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- ebe7355 2026-12-24 Daily Short: update recipe queue
+- 2a2a4d2 2026-12-24 Daily Short: update recipe queue
+- f62a132 2026-12-24 Daily Short: update recipe queue
 - d3027bc 2026-12-23 Daily Short: update recipe queue
 - e3b79b3 2026-12-23 Daily Short: update recipe queue
 - d226a07 2026-12-23 Daily Short: update recipe queue
@@ -523,17 +526,14 @@ _Refreshed automatically 2026-12-23 18:55 UTC. Do not edit this part by hand._
 - bb5a6ce 2026-12-22 Daily Short: update recipe queue
 - da24191 2026-12-22 Daily Short: update recipe queue
 - f9b7fee 2026-12-21 Daily Short: update recipe queue
-- 1665cbd 2026-12-21 Daily Short: update recipe queue
-- 7305257 2026-12-21 Daily Short: update recipe queue
-- 742f2f9 2026-12-20 Daily Short: update recipe queue
 
 **Branches:**
 
 - briefs — 0 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
 - briefs2 — 0 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - cron — 0 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
-- funny — 0 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — d3027bc 2026-12-23 Daily Short: update recipe queue
+- funny — 27 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
+- main — ebe7355 2026-12-24 Daily Short: update recipe queue
 - quota — 0 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 0 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 21 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -541,14 +541,14 @@ _Refreshed automatically 2026-12-23 18:55 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
+- 2026-12-24T18:04 Daily Short (main) — success
+- 2026-12-24T12:08 Daily Short (main) — success
+- 2026-12-24T09:27 Daily Short (main) — success
+- 2026-12-24T08:57 Daily Short (main) — success
 - 2026-12-23T18:07 Daily Short (main) — success
 - 2026-12-23T12:08 Daily Short (main) — success
 - 2026-12-23T09:28 Daily Short (main) — success
 - 2026-12-23T08:56 Daily Short (main) — success
 - 2026-12-22T18:06 Daily Short (main) — success
 - 2026-12-22T12:10 Daily Short (main) — success
-- 2026-12-22T09:26 Daily Short (main) — success
-- 2026-12-22T08:55 Daily Short (main) — success
-- 2026-12-21T18:04 Daily Short (main) — success
-- 2026-12-21T12:14 Daily Short (main) — success
 <!-- AUTO:END -->
