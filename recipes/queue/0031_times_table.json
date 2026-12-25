@@ -1,0 +1,11 @@
+{
+  "concept": "times_table",
+  "seed": 632325,
+  "duration_s": 32,
+  "palette": "cyber",
+  "points": 300,
+  "path": "fibonacci",
+  "question": "Join every dot n to dot n \u00d7 k.",
+  "answer": "Just one rule: n \u00d7 k.",
+  "title": "Times Table Circle Draws This \ud83e\udd2f"
+}
