@@ -1,0 +1,11 @@
+{
+  "concept": "double_pendulum",
+  "seed": 552318,
+  "duration_s": 32,
+  "palette": "electric",
+  "pendulums": 300,
+  "gap_deg": 1e-05,
+  "start_deg": 120,
+  "answer": "Tiny difference. Total chaos.",
+  "title": "Why Nobody Can Predict A Double Pendulum"
+}
