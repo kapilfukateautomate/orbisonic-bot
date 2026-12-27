@@ -1,0 +1,35 @@
+{
+  "concept": "tune_rings",
+  "seed": 797681,
+  "duration_s": 41,
+  "palette": "electric",
+  "rings": 1348,
+  "tune": "ode_to_joy",
+  "runs": [
+    8,
+    4,
+    5,
+    7,
+    4,
+    5,
+    3,
+    6,
+    10,
+    0
+  ],
+  "miss": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    1,
+    5
+  ],
+  "pal": 5,
+  "stars": 817,
+  "title": "Can You Name This Tune? 1,348 Rings"
+}
