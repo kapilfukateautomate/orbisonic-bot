@@ -1,0 +1,19 @@
+{
+  "concept": "harmonograph",
+  "seed": 646525,
+  "duration_s": 32,
+  "palette": "aurora",
+  "ratio": [
+    1,
+    2,
+    3
+  ],
+  "detune": 0.005,
+  "phases": [
+    0.49,
+    5.68,
+    0.05
+  ],
+  "answer": "Three swings. One drawing.",
+  "title": "Pendulum Drawing Machine Makes This"
+}
