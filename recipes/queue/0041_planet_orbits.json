@@ -1,0 +1,10 @@
+{
+  "concept": "planet_orbits",
+  "seed": 92670,
+  "duration_s": 32,
+  "palette": "electric",
+  "pair": "Earth-Mars",
+  "years": 15,
+  "answer": "Real orbit times drew this.",
+  "title": "Two Real Planets Draw This Pattern"
+}
