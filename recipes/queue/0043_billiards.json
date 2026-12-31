@@ -1,0 +1,12 @@
+{
+  "concept": "billiards",
+  "seed": 398405,
+  "duration_s": 32,
+  "palette": "toxic",
+  "room": "circle",
+  "balls": 500,
+  "spread_deg": 0.05,
+  "angle_deg": 23,
+  "answer": "Same balls. The shape decides: order or chaos.",
+  "title": "500 Billiard Balls: Order vs Chaos"
+}
