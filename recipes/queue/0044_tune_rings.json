@@ -1,0 +1,35 @@
+{
+  "concept": "tune_rings",
+  "seed": 15423,
+  "duration_s": 41,
+  "palette": "sunset",
+  "rings": 2498,
+  "tune": "ode_to_joy",
+  "runs": [
+    4,
+    5,
+    4,
+    3,
+    6,
+    8,
+    5,
+    7,
+    10,
+    0
+  ],
+  "miss": [
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    1,
+    2,
+    3,
+    5
+  ],
+  "pal": 5,
+  "stars": 316,
+  "title": "2,498 Rings, One Ball: Name The Tune"
+}
