@@ -489,7 +489,7 @@ All are `https://drive.google.com/file/d/<id>/view`:
 ## Live status (automatic)
 
 <!-- AUTO:START -->
-_Refreshed automatically 2026-12-31 18:51 UTC. Do not edit this part by hand._
+_Refreshed automatically 2027-01-01 18:51 UTC. Do not edit this part by hand._
 
 - **UPLOAD_ENABLED** (daily uploads): `true`
 - **ACTIVE patterns** (daily rotation): sunflower, billiards, lorenz, harmonograph, times_table, torus_knot, double_pendulum, recaman, planet_orbits, snowflake, pendulum_wave, fourier_draw, chaos_game, chladni, pythagoras_tree, doubling_race, dragon_fold, koch_snowflake, color_race, melody_escape, shape_cages, polygon_flips, caustic_cup, gate_maze, hilbert_line, sierpinski_carpet, ring_tunnel, ring_countdown, tune_rings
@@ -497,13 +497,13 @@ _Refreshed automatically 2026-12-31 18:51 UTC. Do not edit this part by hand._
 
 **Queue (next videos, in order):**
 
-- 0037_harmonograph — harmonograph — Pendulum Drawing Machine Makes This
-- 0038_shape_cages — shape_cages — Can The Ball Escape The Spinning Shapes?
 - 0039_sunflower — sunflower — Fibonacci Spirals In A Sunflower
 - 0040_ring_tunnel — ring_tunnel — 530 Squares, One Ball, One Hidden Song
 - 0041_planet_orbits — planet_orbits — Two Real Planets Draw This Pattern
 - 0042_ring_countdown — ring_countdown — 1,651 Rings Left: Can The Ball Escape?
 - 0043_billiards — billiards — 500 Billiard Balls: Order vs Chaos
+- 0044_tune_rings — tune_rings — 2,498 Rings, One Ball: Name The Tune
+- 0045_recaman — recaman — Recamán Sequence: Math Nobody Can Solve 🤯
 
 **Last uploads (recipes/done):**
 
@@ -516,6 +516,9 @@ _Refreshed automatically 2026-12-31 18:51 UTC. Do not edit this part by hand._
 
 **Recent commits on main:**
 
+- 34ebc09 2027-01-01 Daily Short: update recipe queue
+- fc76df2 2027-01-01 Daily Short: update recipe queue
+- e82ec9f 2027-01-01 Daily Short: update recipe queue
 - 32bf842 2026-12-31 Daily Short: update recipe queue
 - dc8dbc2 2026-12-31 Daily Short: update recipe queue
 - 1276241 2026-12-31 Daily Short: update recipe queue
@@ -523,17 +526,14 @@ _Refreshed automatically 2026-12-31 18:51 UTC. Do not edit this part by hand._
 - 4c276c9 2026-12-30 Daily Short: update recipe queue
 - 5137fa7 2026-12-30 Daily Short: update recipe queue
 - f9c9592 2026-12-29 Daily Short: update recipe queue
-- 53d4dac 2026-12-29 Daily Short: update recipe queue
-- a4d266e 2026-12-29 Daily Short: update recipe queue
-- bd76cae 2026-12-28 Daily Short: update recipe queue
 
 **Branches:**
 
 - briefs — 58 commits not on main — ac9138d 2026-12-19 Owner briefs: Escape 1794 + Escape 2048 renderers (unchanged), checker, Render brief workflow
-- briefs2 — 0 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
+- briefs2 — 63 commits not on main — 110c4f5 2026-12-19 test_scripted: Ode to Joy keeps the brief's 82-note rhythm
 - cron — 51 commits not on main — 15ef4e2 2026-12-19 Daily runs right after the YouTube quota day resets (1:40 PM + 2:15 PM IST), before the sister channel's extra jobs
 - funny — 27 commits not on main — 1fee0af 2026-12-17 Rotation test: 60 recipes (every other one is an escape)
-- main — 32bf842 2026-12-31 Daily Short: update recipe queue
+- main — 34ebc09 2027-01-01 Daily Short: update recipe queue
 - quota — 36 commits not on main — dd0971d 2026-12-18 YouTube quota: optional own Google Cloud project for Orbisonic (2 videos a day), 2 PM slot filled first
 - reuse — 44 commits not on main — e9a885e 2026-12-18 Queue the 3 approved test videos (squares ring, 643 rings, shape cages zoom) to upload as they are
 - ringtunnel — 21 commits not on main — a7aa152 2026-12-17 Ring tunnel: never a break after the planned end; melody test measures through the follow camera
@@ -541,14 +541,14 @@ _Refreshed automatically 2026-12-31 18:51 UTC. Do not edit this part by hand._
 
 **Recent workflow runs:**
 
+- 2027-01-01T17:58 Daily Short (main) — success
+- 2027-01-01T12:06 Daily Short (main) — success
+- 2027-01-01T09:29 Daily Short (main) — success
+- 2027-01-01T08:54 Daily Short (main) — success
 - 2026-12-31T18:04 Daily Short (main) — success
 - 2026-12-31T12:07 Daily Short (main) — success
 - 2026-12-31T09:28 Daily Short (main) — success
 - 2026-12-31T08:54 Daily Short (main) — success
 - 2026-12-30T18:05 Daily Short (main) — success
 - 2026-12-30T12:07 Daily Short (main) — success
-- 2026-12-30T09:26 Daily Short (main) — success
-- 2026-12-30T08:56 Daily Short (main) — success
-- 2026-12-29T18:06 Daily Short (main) — success
-- 2026-12-29T12:11 Daily Short (main) — success
 <!-- AUTO:END -->
